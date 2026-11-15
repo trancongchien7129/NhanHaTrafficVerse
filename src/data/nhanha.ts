@@ -87,7 +87,7 @@ export function namedRoads() {
 export function roadLengthKm(segments: MajorRoad[]) {
   let m = 0;
   for (const s of segments) {
-    for (let i = 1; i < s.coords.length; i++) m += haversine(s.coords[i - 1], s.coords[i]);
+    for (let i = 1; i < s.coords.length; i++) m += haversine(s.coords[i - 1]!, s.coords[i]!);
   }
   return m / 1000;
 }

@@ -122,7 +122,8 @@ function MapPage() {
       out.push({ id: `junction/${i}`, kind: "junction", name, category: "junction", position: [j.lat, j.lon], area: null, data: { roads: j.roads } });
     });
     for (const r of namedRoads()) {
-      const mid = r.segments[0].coords[Math.floor(r.segments[0].coords.length / 2)];
+      const first = r.segments[0]!;
+      const mid = first.coords[Math.floor(first.coords.length / 2)] ?? first.coords[0]!;
       out.push({ id: `road/${r.name}`, kind: "road", name: r.name, category: "road", position: mid, area: null, data: { ref: r.ref, class: r.class, km: roadLengthKm(r.segments), segments: r.segments.length } });
     }
     for (const h of hazardsQ.data ?? []) {
@@ -211,7 +212,7 @@ function MapPage() {
           .map((f) => ({
             id: f.id,
             position: f.position,
-            color: f.kind === "hazard" && (f.data as HazardReport).status !== "approved" ? resolveColor("--warning") : colors[f.category],
+            color: f.kind === "hazard" && (f.data as HazardReport).status !== "approved" ? resolveColor("--warning") : (colors[f.category] ?? ""),
             iconSvg: CATEGORY_SVG[f.category],
             title: f.name,
             active: f.id === selectedId,
@@ -460,7 +461,8 @@ function LayerMenu({
 function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () => void }) {
   const catLabel = f.category === "hazard" ? "Điểm cộng đồng báo cáo" : CATEGORIES[f.category].label;
   const colorVar = f.category === "hazard" ? "--cat-hazard" : CATEGORIES[f.category].colorVar;
-  const d = f.data as Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const d = f.data as any;
   const osmUrl = f.kind === "poi" ? `https://www.openstreetmap.org/${f.id}` : null;
 
   return (

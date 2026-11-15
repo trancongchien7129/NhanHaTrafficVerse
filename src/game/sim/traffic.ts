@@ -97,7 +97,7 @@ export const AXIS_OF: Record<LaneId, Axis> = { E: "EW", W: "EW", N: "NS", S: "NS
 export function lightAt(time: number): { ns: LightColor; ew: LightColor; phaseIndex: number; remaining: number } {
   let t = ((time % CYCLE) + CYCLE) % CYCLE;
   for (let i = 0; i < PHASES.length; i++) {
-    const p = PHASES[i];
+    const p = PHASES[i]!;
     if (t < p.dur) return { ns: p.ns, ew: p.ew, phaseIndex: i, remaining: p.dur - t };
     t -= p.dur;
   }
@@ -183,7 +183,7 @@ const MIX: VehicleKind[] = ["moto", "moto", "moto", "moto", "car", "moto", "bike
 function trySpawn(s: SimState, lane: LaneId) {
   const last = s.vehicles.filter((v) => v.lane === lane).sort((a, b) => a.s - b.s)[0];
   if (last && last.s - last.length / 2 < 8) return false;
-  const kind = MIX[Math.floor(rand(s) * MIX.length)];
+  const kind = MIX[Math.floor(rand(s) * MIX.length)]!;
   const v = makeVehicle(s, lane, kind, 0);
   if (s.scenario === "red-light" && lane === "W" && !s.vehicles.some((x) => x.runsRed) && kind === "moto") {
     v.runsRed = true;
@@ -222,8 +222,8 @@ export function step(s: SimState, dtIn: number) {
   for (const lane of Object.keys(byLane) as LaneId[]) {
     const list = byLane[lane];
     for (let i = 0; i < list.length; i++) {
-      const v = list[i];
-      const leader = i > 0 ? list[i - 1] : null;
+      const v = list[i]!;
+      const leader = i > 0 ? list[i - 1]! : null;
       let target = v.maxSpeed;
 
       // car following
