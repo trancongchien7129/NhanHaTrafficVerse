@@ -485,10 +485,10 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
               {f.area ?? "Toàn xã"}
               {d.areaBasis === "nearest" && <span className="block text-xs text-muted-foreground">Ước tính theo khu dân cư gần nhất</span>}
             </dd>
-            {typeof (d.tags as Record<string, string>)?.grades === "string" && (
+            {typeof (d.tags as Record<string, string> | undefined)?.["grades"] === "string" && (
               <>
                 <dt className="text-muted-foreground">Khối lớp</dt>
-                <dd>{(d.tags as Record<string, string>).grades.replace("-", " – ")}</dd>
+                <dd>{String((d.tags as Record<string, string>)["grades"]).replace("-", " – ")}</dd>
               </>
             )}
             {(d.tags as Record<string, string>)?.["addr:street"] && (
