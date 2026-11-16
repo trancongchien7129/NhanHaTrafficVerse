@@ -544,7 +544,7 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {f.category === "junction" && (
-          <Button asChild size="sm" variant="subtle"><Link to="/3d">Mô phỏng nút giao 3D</Link></Button>
+          <Button asChild size="sm" variant="subtle"><Link to="/learning/$slug" params={{ slug: "nut-giao-va-den-tin-hieu" }}>Bài học: Nút giao</Link></Button>
         )}
         {f.category === "school" && (
           <Button asChild size="sm" variant="subtle"><Link to="/learning/$slug" params={{ slug: "di-bo-an-toan" }}>Bài học: Đi bộ an toàn</Link></Button>
