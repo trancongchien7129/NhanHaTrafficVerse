@@ -27,7 +27,7 @@ export function TopNavigation() {
           <Logo />
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-0.5 xl:flex" aria-label="Điều hướng chính">
+        <nav className="ml-4 hidden items-center gap-0.5 lg:flex" aria-label="Điều hướng chính">
           {NAV_ITEMS.slice(1).map((item) => (
             <Link
               key={item.to}
@@ -84,7 +84,7 @@ export function TopNavigation() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Mở menu">
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Mở menu">
                 <Menu />
               </Button>
             </SheetTrigger>

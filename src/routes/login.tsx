@@ -13,9 +13,8 @@ function safePath(p: string | undefined) {
 }
 
 export const Route = createFileRoute("/login")({
-  validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({
-    redirect: typeof s["redirect"] === "string" ? (s["redirect"] as string) : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): { redirect?: string } =>
+    typeof s["redirect"] === "string" ? { redirect: s["redirect"] } : {},
   head: () => ({
     meta: [
       { title: "Đăng nhập — Nhân Hà 3D Trafficverse" },

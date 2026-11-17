@@ -12,6 +12,8 @@ export type Lesson = {
   scenario?: ScenarioId;
   quizId?: string;
   localContext?: string;
+  /** Search text that opens the map filtered to related places. */
+  mapQuery?: string;
 };
 
 export const LESSONS: Lesson[] = [
@@ -28,6 +30,7 @@ export const LESSONS: Lesson[] = [
     ],
     scenario: "school-crossing",
     quizId: "nguoi-di-bo",
+    mapQuery: "Trường học",
     localContext:
       "Cụm Trường Tiểu học, THCS Nhân Mỹ và THPT Nam Cao nằm gần nhau, nên giờ tan trường có rất nhiều học sinh đi bộ và đi xe đạp cùng lúc.",
     body: `## Đi bộ ở đâu?
@@ -69,6 +72,9 @@ Trẻ em thấp hơn xe ô tô, nên người lái xe khó nhìn thấy, và ch�
     ],
     scenario: "blind-spot",
     quizId: "xe-dap",
+    mapQuery: "Tuyến đường",
+    localContext:
+      "Nhiều học sinh đạp xe đến trường qua các tuyến đường tỉnh, đường huyện và đường liên thôn của xã. Mở Bản đồ để xem tuyến đường em đi qua hằng ngày.",
     body: `## Trước khi đi
 
 - Kiểm tra **phanh**, **lốp**, **xích** và **chuông**.
@@ -92,7 +98,7 @@ Trẻ em thấp hơn xe ô tô, nên người lái xe khó nhìn thấy, và ch�
 
 ## Cẩn thận với xe lớn
 
-Xe tải, xe khách có **điểm mù** rất lớn. Đừng bao giờ dừng sát bên phải hoặc ngay trước đầu xe tải — hãy thử trong **Phòng thực hành → Điểm mù xe tải**.`,
+Xe tải, xe khách có **điểm mù** rất lớn. Đừng bao giờ dừng sát bên phải hoặc ngay trước đầu xe tải — xem sơ đồ các vùng điểm mù trong bài **Điểm mù của xe tải, xe khách**.`,
   },
   {
     slug: "mu-bao-hiem",
@@ -173,6 +179,7 @@ Khi cùng lúc có nhiều hiệu lệnh, người tham gia giao thông tuân th
     ],
     scenario: "red-light",
     quizId: "nut-giao",
+    mapQuery: "Nút giao",
     localContext:
       "Trên địa bàn xã có nhiều nút giao giữa các tuyến đường chính và đường liên thôn. Hãy mở Bản đồ, bật danh mục \"Nút giao\" để xem vị trí cụ thể.",
     body: `## Đèn tín hiệu giao thông
@@ -183,7 +190,7 @@ Khi cùng lúc có nhiều hiệu lệnh, người tham gia giao thông tuân th
 
 ## Vì sao vượt đèn đỏ rất nguy hiểm?
 
-Khi hướng của em đèn đỏ thì **hướng cắt ngang đang đèn xanh**. Người lái xe hướng đó không chờ đợi có ai xuất hiện, nên không kịp phanh. Va chạm kiểu này thường xảy ra ở **giữa nút giao** và rất nghiêm trọng. Hãy xem mô phỏng **"Hậu quả khi vượt đèn đỏ"** trong Không gian 3D.
+Khi hướng của em đèn đỏ thì **hướng cắt ngang đang đèn xanh**. Người lái xe hướng đó không chờ đợi có ai xuất hiện, nên không kịp phanh. Va chạm kiểu này thường xảy ra ở **giữa nút giao** và rất nghiêm trọng.
 
 ## Nút giao không có đèn
 
@@ -209,6 +216,7 @@ Quan sát → bật xi nhan (hoặc giơ tay khi đi xe đạp) → giảm tốc
     ],
     scenario: "blind-spot",
     quizId: "xe-dap",
+    mapQuery: "Tuyến đường",
     localContext:
       "Các tuyến quốc lộ và đường tỉnh đi qua xã có xe tải, xe khách lưu thông. Học sinh đi xe đạp trên các tuyến này cần đặc biệt chú ý.",
     body: `## Điểm mù là gì?
@@ -228,7 +236,7 @@ Là những vùng quanh xe mà người lái **không nhìn thấy** dù đã nh
 - Không vượt xe tải bên phải.
 - Khi xe tải bật xi nhan rẽ: **dừng lại, chờ xe rẽ xong**.
 
-Thử kéo chiếc xe đạp quanh xe tải trong **Phòng thực hành → Điểm mù xe tải** để thấy rõ các vùng này.`,
+Nhìn lại sơ đồ phía trên: vùng tô đỏ là nơi tài xế không nhìn thấy em. Hãy luôn ở ngoài các vùng đó.`,
   },
 ];
 

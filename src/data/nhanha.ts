@@ -110,3 +110,29 @@ export const HAZARD_CATEGORIES = [
   { id: "school", label: "Ùn tắc cổng trường" },
   { id: "other", label: "Khác" },
 ] as const;
+
+/** The three kinds of data shown in the app, so users can tell base map, derived and verified data apart. */
+export const DATA_TIERS = [
+  {
+    id: "base",
+    label: "Bản đồ nền",
+    source: "OpenStreetMap",
+    description:
+      "Ranh giới xã, tuyến đường, trường học, chợ, trụ sở lấy nguyên từ OpenStreetMap. Dự án không tự sửa tọa độ hay địa giới.",
+  },
+  {
+    id: "derived",
+    label: "Dự án tổng hợp",
+    source: "Tính từ dữ liệu OSM",
+    description:
+      "Nút giao được tính tự động từ giao điểm các tuyến đường chính. Vùng địa phương cũ ước tính theo khu dân cư gần nhất. Lưu ý an toàn biên soạn theo quy tắc giao thông chung.",
+  },
+  {
+    id: "verified",
+    label: "Đã xác minh",
+    source: "Cộng đồng báo cáo, quản trị viên duyệt",
+    description:
+      "Điểm cần chú ý do người dùng gửi chỉ hiển thị công khai sau khi quản trị viên kiểm tra và duyệt. Dự án không tự tạo điểm nguy hiểm.",
+  },
+] as const;
+export type DataTierId = (typeof DATA_TIERS)[number]["id"];

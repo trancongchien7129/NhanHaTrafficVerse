@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  BookOpen,
   Crosshair,
   ExternalLink,
   Flag,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { DataTiers, TierTag } from "@/components/common/DataTiers";
 import { CATEGORY_SVG } from "@/components/map/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,6 +47,8 @@ import { normalizeVi } from "@/lib/text";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/map")({
+  validateSearch: (s: Record<string, unknown>): { q?: string } =>
+    typeof s["q"] === "string" ? { q: s["q"] } : {},
   head: () => ({
     meta: [
       { title: "Bản đồ số Nhân Hà — Nhân Hà 3D Trafficverse" },
@@ -66,6 +70,17 @@ type Feature = {
   position: LatLng;
   area: AreaId | null;
   data: Record<string, unknown>;
+};
+
+/** Lesson that teaches the skills most needed around each kind of place. */
+const RELATED_LESSON: Partial<Record<CategoryId | "hazard", { slug: string; label: string }>> = {
+  school: { slug: "di-bo-an-toan", label: "Đi bộ và qua đường an toàn" },
+  junction: { slug: "nut-giao-va-den-tin-hieu", label: "Nút giao và đèn tín hiệu" },
+  road: { slug: "diem-mu-xe-lon", label: "Điểm mù của xe tải, xe khách" },
+  market: { slug: "di-bo-an-toan", label: "Đi bộ và qua đường an toàn" },
+  residential: { slug: "xe-dap-an-toan", label: "Đi xe đạp an toàn" },
+  public: { slug: "bien-bao-co-ban", label: "Nhận biết biển báo đường bộ" },
+  hazard: { slug: "nut-giao-va-den-tin-hieu", label: "Nút giao và đèn tín hiệu" },
 };
 
 const SAFETY_TIPS: Record<CategoryId | "hazard", string[]> = {
@@ -101,7 +116,8 @@ function MapPage() {
   const mapEl = useRef<HTMLDivElement>(null);
   const ctrl = useRef<MapController | null>(null);
   const [ready, setReady] = useState(false);
-  const [query, setQuery] = useState("");
+  const search = Route.useSearch();
+  const [query, setQuery] = useState(search.q ?? "");
   const [cats, setCats] = useState<Set<CategoryId>>(() => new Set(Object.keys(CATEGORIES) as CategoryId[]));
   const [area, setArea] = useState<AreaId | "all">("all");
   const [layers, setLayers] = useState({ boundary: true, local: true, hazards: true, light: false });
@@ -139,7 +155,12 @@ function MapPage() {
         if (!layers.hazards) return false;
       } else if (!cats.has(f.category as CategoryId)) return false;
       if (area !== "all" && f.area !== area) return false;
-      if (q && !normalizeVi(f.name).includes(q)) return false;
+      if (q) {
+        const label = f.category === "hazard" ? "diem nguy hiem bao cao" : normalizeVi(CATEGORIES[f.category].label);
+        const ref = typeof f.data["ref"] === "string" ? normalizeVi(f.data["ref"]) : "";
+        const hay = `${normalizeVi(f.name)} ${label} ${f.area ? normalizeVi(f.area) : ""} ${ref}`;
+        if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
       return true;
     });
   }, [features, query, cats, area, layers.hazards]);
@@ -171,12 +192,7 @@ function MapPage() {
     if (layers.boundary) {
       c.setLayer("boundary", { polygons: [{ id: "b", path: OSM.boundary, color: resolveColor("--primary"), fillOpacity: 0.04 }] });
     } else c.clearLayer("boundary");
-    if (layers.local) {
-      c.setLayer("local", {
-        polylines: OSM.localRoads.map((p, i) => ({ id: `l${i}`, path: p, color: resolveColor("--muted-foreground"), weight: 1.4, opacity: 0.45 })),
-      });
-    } else c.clearLayer("local");
-  }, [ready, layers.boundary, layers.local, layers.light]);
+  }, [ready, layers.boundary, layers.light]);
 
   // roads + markers
   useEffect(() => {
@@ -186,6 +202,24 @@ function MapPage() {
     const activeColor = resolveColor("--primary");
     const showRoads = cats.has("road") && area === "all";
     const selRoad = selected?.kind === "road" ? selected.name : null;
+    const roadWeight = (cls: string) => (cls === "primary" || cls === "trunk" ? 5 : cls === "secondary" ? 4 : 3);
+    // Draw order: local roads, then a dark casing, then major roads, so main routes stand out.
+    if (layers.local) {
+      c.setLayer("local", {
+        polylines: OSM.localRoads.map((p, i) => ({ id: `l${i}`, path: p, color: resolveColor("--muted-foreground"), weight: 1.4, opacity: 0.45 })),
+      });
+    } else c.clearLayer("local");
+    c.setLayer("roads-casing", {
+      polylines: showRoads
+        ? OSM.majorRoads.map((r) => ({
+            id: `casing/${r.id}`,
+            path: r.coords,
+            color: resolveColor("--background"),
+            weight: roadWeight(r.class) + (r.name && r.name === selRoad ? 7 : 3),
+            opacity: 0.85,
+          }))
+        : [],
+    });
     c.setLayer(
       "roads",
       {
@@ -194,7 +228,7 @@ function MapPage() {
               id: r.name ? `road/${r.name}` : `road-unnamed/${r.id}`,
               path: r.coords,
               color: r.name && r.name === selRoad ? activeColor : roadColor,
-              weight: r.class === "primary" ? 5 : r.class === "secondary" ? 4 : 3,
+              weight: roadWeight(r.class) + (r.name && r.name === selRoad ? 3 : 0),
               opacity: r.name ? 0.95 : 0.6,
             }))
           : [],
@@ -221,7 +255,7 @@ function MapPage() {
       { onClick: select },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, visible, selectedId, cats, area]);
+  }, [ready, visible, selectedId, cats, area, layers.local]);
 
   // report click handler
   useEffect(() => {
@@ -276,10 +310,23 @@ function MapPage() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm trường, chợ, tuyến đường…"
-            className="pl-9"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && visible[0]) select(visible[0].id);
+            }}
+            placeholder="Tìm trường, chợ, tuyến đường, nút giao…"
+            className="pl-9 pr-9"
             aria-label="Tìm địa điểm"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"
+              aria-label="Xóa tìm kiếm"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
         <div>
           <p className="label-mono mb-2 flex items-center gap-1.5"><ListFilter className="h-3 w-3" /> Danh mục</p>
@@ -322,7 +369,20 @@ function MapPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-2">
         <p className="label-mono px-2 py-2">{visible.length} kết quả</p>
         {visible.length === 0 && (
-          <p className="px-2 text-sm text-muted-foreground">Không có địa điểm phù hợp. Thử bỏ bớt bộ lọc.</p>
+          <div className="px-2 text-sm text-muted-foreground">
+            <p>Không có địa điểm phù hợp với “{query || "bộ lọc hiện tại"}”.</p>
+            <button
+              type="button"
+              className="mt-2 text-primary"
+              onClick={() => {
+                setQuery("");
+                setArea("all");
+                setCats(new Set(Object.keys(CATEGORIES) as CategoryId[]));
+              }}
+            >
+              Xóa tìm kiếm và bộ lọc
+            </button>
+          </div>
         )}
         <ul className="space-y-0.5">
           {visible.map((f) => (
@@ -350,8 +410,12 @@ function MapPage() {
           ))}
         </ul>
       </div>
-      <div className="border-t border-border p-3 text-[0.68rem] text-muted-foreground">
-        Dữ liệu: © OpenStreetMap contributors, tải ngày {OSM.fetchedAt.split("-").reverse().join("/")}. Bản đồ mang tính học tập, không phải dữ liệu chính thức.
+      <div className="space-y-2 border-t border-border p-3">
+        <p className="label-mono">Nguồn dữ liệu</p>
+        <DataTiers compact />
+        <p className="text-[0.68rem] text-muted-foreground">
+          © OpenStreetMap contributors, tải ngày {OSM.fetchedAt.split("-").reverse().join("/")}. Bản đồ mang tính học tập, không phải dữ liệu chính thức.
+        </p>
       </div>
     </div>
   );
@@ -464,6 +528,16 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const d = f.data as any;
   const osmUrl = f.kind === "poi" ? `https://www.openstreetmap.org/${f.id}` : null;
+  const related = RELATED_LESSON[f.category];
+  const tier = f.kind === "junction" ? "derived" : f.kind === "hazard" ? (d.status === "approved" ? "verified" : null) : "base";
+  const sourceNote =
+    f.kind === "junction"
+      ? "Tính tự động từ giao điểm các tuyến đường trên OpenStreetMap."
+      : f.kind === "hazard"
+        ? d.status === "approved"
+          ? "Người dùng báo cáo, quản trị viên đã kiểm tra và duyệt."
+          : "Báo cáo của bạn, chưa được duyệt — chỉ bạn nhìn thấy."
+        : "Lấy nguyên từ OpenStreetMap.";
 
   return (
     <aside className="absolute bottom-3 left-3 right-3 z-[550] max-h-[60%] overflow-y-auto rounded-lg glass-strong p-5 animate-rise md:bottom-auto md:left-auto md:top-16 md:w-[360px] md:max-h-[calc(100%-5rem)]">
@@ -473,6 +547,9 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
             <MapPin className="h-3.5 w-3.5" /> {catLabel}
           </span>
           <h2 className="mt-1 text-xl font-semibold leading-tight">{f.name}</h2>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {tier ? <TierTag tier={tier} /> : <Badge variant="warning">Chờ duyệt</Badge>}
+          </div>
         </div>
         <Button variant="ghost" size="icon" onClick={onClose} aria-label="Đóng chi tiết"><X /></Button>
       </div>
@@ -529,12 +606,14 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
             ) : null}
           </>
         )}
+        <dt className="text-muted-foreground">Nguồn</dt>
+        <dd className="text-xs text-muted-foreground">{sourceNote}</dd>
         <dt className="text-muted-foreground">Tọa độ</dt>
         <dd className="font-mono text-xs">{f.position[0].toFixed(5)}, {f.position[1].toFixed(5)}</dd>
       </dl>
 
       <div className="mt-5 rounded-md border border-border bg-background/40 p-3">
-        <p className="label-mono text-primary">Lưu ý an toàn</p>
+        <p className="label-mono text-primary">Lưu ý an toàn khi đi qua</p>
         <ul className="mt-2 space-y-1.5 text-sm">
           {SAFETY_TIPS[f.category].map((t) => (
             <li key={t} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />{t}</li>
@@ -543,11 +622,10 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {f.category === "junction" && (
-          <Button asChild size="sm" variant="subtle"><Link to="/learning/$slug" params={{ slug: "nut-giao-va-den-tin-hieu" }}>Bài học: Nút giao</Link></Button>
-        )}
-        {f.category === "school" && (
-          <Button asChild size="sm" variant="subtle"><Link to="/learning/$slug" params={{ slug: "di-bo-an-toan" }}>Bài học: Đi bộ an toàn</Link></Button>
+        {related && (
+          <Button asChild size="sm" variant="signal">
+            <Link to="/learning/$slug" params={{ slug: related.slug }}><BookOpen /> Học bài: {related.label}</Link>
+          </Button>
         )}
         {osmUrl && (
           <Button asChild size="sm" variant="ghost">

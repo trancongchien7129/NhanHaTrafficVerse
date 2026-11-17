@@ -188,7 +188,7 @@ export const QUIZZES: Quiz[] = [
         q: "Một xe máy chạy 40 km/h cần khoảng bao xa để dừng hẳn trên đường khô (tính cả thời gian phản xạ 1 giây)?",
         options: ["Khoảng 3 mét", "Khoảng 20 mét", "Khoảng 100 mét", "Dừng ngay lập tức"],
         answer: 1,
-        explain: "Khoảng 11 m trong 1 giây phản xạ cộng khoảng 9 m phanh ≈ 20 m. Hãy thử trong Phòng thực hành.",
+        explain: "Khoảng 11 m trong 1 giây phản xạ cộng khoảng 9 m phanh ≈ 20 m.",
       },
     ],
   },
@@ -203,4 +203,9 @@ export function scoreQuiz(quiz: Quiz, answers: (number | null)[]) {
   const score = quiz.questions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0);
   const total = quiz.questions.length;
   return { score, total, passed: total > 0 && score / total >= PASS_RATIO };
+}
+
+/** Smallest number of correct answers that passes a quiz with `total` questions. */
+export function passMark(total: number) {
+  return Math.ceil(PASS_RATIO * total - 1e-9);
 }
