@@ -23,6 +23,7 @@ export type Database = {
           id: string
           lat: number
           lng: number
+          photo_path: string | null
           reviewed_at: string | null
           status: Database["public"]["Enums"]["report_status"]
           title: string
@@ -36,6 +37,7 @@ export type Database = {
           id?: string
           lat: number
           lng: number
+          photo_path?: string | null
           reviewed_at?: string | null
           status?: Database["public"]["Enums"]["report_status"]
           title: string
@@ -49,6 +51,7 @@ export type Database = {
           id?: string
           lat?: number
           lng?: number
+          photo_path?: string | null
           reviewed_at?: string | null
           status?: Database["public"]["Enums"]["report_status"]
           title?: string
@@ -167,6 +170,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      hazard_photo_is_public: { Args: { _path: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
