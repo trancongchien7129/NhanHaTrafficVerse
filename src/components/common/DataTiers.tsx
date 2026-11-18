@@ -1,10 +1,11 @@
-import { Database, ShieldCheck, Workflow } from "lucide-react";
+import { BookMarked, Database, ShieldCheck, Workflow } from "lucide-react";
 
 import { DATA_TIERS, type DataTierId } from "@/data/nhanha";
 import { cn } from "@/lib/utils";
 
 export const TIER_STYLE: Record<DataTierId, { icon: typeof Database; colorVar: string }> = {
   base: { icon: Database, colorVar: "--cat-road" },
+  reference: { icon: BookMarked, colorVar: "--cat-school" },
   derived: { icon: Workflow, colorVar: "--cat-junction" },
   verified: { icon: ShieldCheck, colorVar: "--success" },
 };
@@ -36,7 +37,7 @@ export function DataTiers({ compact = false }: { compact?: boolean }) {
     );
   }
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {DATA_TIERS.map((t, i) => {
         const { icon: Icon, colorVar } = TIER_STYLE[t.id];
         return (
