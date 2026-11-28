@@ -30,8 +30,13 @@ import {
   CATEGORIES,
   HAZARD_CATEGORIES,
   NHAN_HA_CENTER,
+  ALL_POIS,
   OSM,
+  RISK_LABEL,
   ROAD_CLASS_LABEL,
+  junctionBaseName,
+  junctionRisk,
+  nearestPoi,
   namedRoads,
   roadLengthKm,
   type AreaId,
@@ -120,7 +125,7 @@ function MapPage() {
   const [query, setQuery] = useState(search.q ?? "");
   const [cats, setCats] = useState<Set<CategoryId>>(() => new Set(Object.keys(CATEGORIES) as CategoryId[]));
   const [area, setArea] = useState<AreaId | "all">("all");
-  const [layers, setLayers] = useState({ boundary: true, local: true, hazards: true, light: false });
+  const [layers, setLayers] = useState<LayerState>({ boundary: true, local: true, hazards: true, light: false, satellite: false, labels: true });
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [reportMode, setReportMode] = useState(false);
@@ -130,12 +135,25 @@ function MapPage() {
 
   const features = useMemo<Feature[]>(() => {
     const out: Feature[] = [];
-    for (const p of OSM.pois) {
+    for (const p of ALL_POIS) {
       out.push({ id: p.id, kind: "poi", name: p.name, category: p.category, position: [p.lat, p.lon], area: p.area, data: { ...p } });
     }
     OSM.intersections.forEach((j, i) => {
-      const name = j.roads.length >= 2 ? `Nút giao ${j.roads.join(" × ")}` : j.roads.length === 1 ? `Nút giao trên ${j.roads[0]}` : "Nút giao đường liên thôn";
-      out.push({ id: `junction/${i}`, kind: "junction", name, category: "junction", position: [j.lat, j.lon], area: null, data: { roads: j.roads } });
+      const pos: LatLng = [j.lat, j.lon];
+      const school = nearestPoi(pos, "school", 400);
+      const market = nearestPoi(pos, "market", 400);
+      const risk = junctionRisk(j, { school, market });
+      // Red = joins a national/provincial road or scores high attention.
+      const major = j.topClass === "primary" || j.topClass === "trunk" || j.topClass === "secondary";
+      out.push({
+        id: `junction/${i}`,
+        kind: "junction",
+        name: junctionBaseName(j),
+        category: "junction",
+        position: pos,
+        area: null,
+        data: { roads: j.roads, arms: j.arms, risk, major: major || risk.level === "high" },
+      });
     });
     for (const r of namedRoads()) {
       const first = r.segments[0]!;
@@ -188,11 +206,11 @@ function MapPage() {
   useEffect(() => {
     const c = ctrl.current;
     if (!ready || !c) return;
-    c.setBaseStyle(layers.light ? "light" : "dark");
+    c.setBaseStyle(layers.satellite ? "satellite" : layers.light ? "light" : "dark");
     if (layers.boundary) {
       c.setLayer("boundary", { polygons: [{ id: "b", path: OSM.boundary, color: resolveColor("--primary"), fillOpacity: 0.04 }] });
     } else c.clearLayer("boundary");
-  }, [ready, layers.boundary, layers.light]);
+  }, [ready, layers.boundary, layers.light, layers.satellite]);
 
   // roads + markers
   useEffect(() => {
@@ -246,16 +264,24 @@ function MapPage() {
           .map((f) => ({
             id: f.id,
             position: f.position,
-            color: f.kind === "hazard" && (f.data as HazardReport).status !== "approved" ? resolveColor("--warning") : (colors[f.category] ?? ""),
+            color:
+              f.kind === "hazard" && (f.data as HazardReport).status !== "approved"
+                ? resolveColor("--warning")
+                : f.kind === "junction" && f.data["major"]
+                  ? resolveColor("--destructive")
+                  : (colors[f.category] ?? ""),
             iconSvg: CATEGORY_SVG[f.category],
             title: f.name,
             active: f.id === selectedId,
+            ...(layers.labels && (f.kind === "poi" || (f.kind === "junction" && f.data["major"] && (f.data["roads"] as string[]).length > 0))
+              ? { label: f.name }
+              : {}),
           })),
       },
       { onClick: select },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, visible, selectedId, cats, area, layers.local]);
+  }, [ready, visible, selectedId, cats, area, layers.local, layers.labels]);
 
   // report click handler
   useEffect(() => {
@@ -489,18 +515,22 @@ function MapPage() {
   );
 }
 
+type LayerState = { boundary: boolean; local: boolean; hazards: boolean; light: boolean; satellite: boolean; labels: boolean };
+
 function LayerMenu({
   layers,
   setLayers,
 }: {
-  layers: { boundary: boolean; local: boolean; hazards: boolean; light: boolean };
-  setLayers: React.Dispatch<React.SetStateAction<{ boundary: boolean; local: boolean; hazards: boolean; light: boolean }>>;
+  layers: LayerState;
+  setLayers: React.Dispatch<React.SetStateAction<LayerState>>;
 }) {
   const [open, setOpen] = useState(false);
   const items: { key: keyof typeof layers; label: string }[] = [
     { key: "boundary", label: "Ranh giới xã" },
     { key: "local", label: "Đường dân sinh" },
     { key: "hazards", label: "Điểm cộng đồng báo cáo" },
+    { key: "satellite", label: "Ảnh vệ tinh" },
+    { key: "labels", label: "Hiện tên địa điểm" },
     { key: "light", label: "Nền bản đồ sáng" },
   ];
   return (
@@ -527,7 +557,7 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
   const colorVar = f.category === "hazard" ? "--cat-hazard" : CATEGORIES[f.category].colorVar;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const d = f.data as any;
-  const osmUrl = f.kind === "poi" ? `https://www.openstreetmap.org/${f.id}` : null;
+  const osmUrl = f.kind === "poi" && !f.id.startsWith("ref/") ? `https://www.openstreetmap.org/${f.id}` : null;
   const related = RELATED_LESSON[f.category];
   const tier = f.kind === "junction" ? "derived" : f.kind === "hazard" ? (d.status === "approved" ? "verified" : null) : "base";
   const sourceNote =
@@ -588,6 +618,14 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
           <>
             <dt className="text-muted-foreground">Các tuyến</dt>
             <dd>{(d.roads as string[]).length ? (d.roads as string[]).join(", ") : "Đường liên thôn"}</dd>
+            <dt className="text-muted-foreground">Mức chú ý</dt>
+            <dd>
+              {d.major ? <Badge variant="danger">{d.risk.level === "high" ? RISK_LABEL.high : "Nhập vào đường lớn"}</Badge> : <Badge variant="warning">{RISK_LABEL[d.risk.level as "medium"]}</Badge>}
+              <ul className="mt-1 list-disc pl-4 text-xs text-muted-foreground">
+                {(d.risk.reasons as string[]).map((r) => <li key={r}>{r}</li>)}
+              </ul>
+              <span className="text-xs text-muted-foreground">Ước tính theo đặc điểm bản đồ, không phải số liệu tai nạn.</span>
+            </dd>
           </>
         )}
         {f.kind === "hazard" && (
@@ -627,6 +665,16 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
             <Link to="/learning/$slug" params={{ slug: related.slug }}><BookOpen /> Học bài: {related.label}</Link>
           </Button>
         )}
+        <Button asChild size="sm" variant="subtle">
+          <a href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${f.position[0]},${f.position[1]}`} target="_blank" rel="noreferrer">
+            <ExternalLink /> Ảnh thực tế (Street View)
+          </a>
+        </Button>
+        <Button asChild size="sm" variant="ghost">
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.kind === "poi" ? f.name : `${f.position[0]},${f.position[1]}`)}`} target="_blank" rel="noreferrer">
+            <ExternalLink /> Ảnh trên Google Maps
+          </a>
+        </Button>
         {osmUrl && (
           <Button asChild size="sm" variant="ghost">
             <a href={osmUrl} target="_blank" rel="noreferrer"><ExternalLink /> Xem trên OSM</a>

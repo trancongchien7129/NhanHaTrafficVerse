@@ -7,10 +7,17 @@ import type { CreateMap, LayerSpec, MapController } from "./provider";
 export const createLeafletMap: CreateMap = async (el, opts) => {
   const map = L.map(el, { center: opts.center, zoom: opts.zoom, zoomControl: false, preferCanvas: true });
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
+  const satellite = L.layerGroup([
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Ảnh vệ tinh &copy; Esri, Maxar, Earthstar Geographics",
+    }),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }),
+  ]);
 
   const layers = new Map<string, L.LayerGroup>();
   let clickHandler: ((pos: [number, number]) => void) | null = null;
@@ -38,6 +45,7 @@ export const createLeafletMap: CreateMap = async (el, opts) => {
         });
         const marker = L.marker(m.position, { icon, title: m.title, keyboard: true, zIndexOffset: m.active ? 1000 : 0 });
         if (handlers?.onClick) marker.on("click", (e) => { L.DomEvent.stop(e); handlers.onClick?.(m.id); });
+        if (m.label) marker.bindTooltip(m.label, { permanent: true, direction: "right", offset: [14, 0], className: "th-label" });
         marker.addTo(group);
       }
       group.addTo(map);
@@ -55,6 +63,14 @@ export const createLeafletMap: CreateMap = async (el, opts) => {
     },
     setBaseStyle(style) {
       el.classList.toggle("map-light", style === "light");
+      el.classList.toggle("map-satellite", style === "satellite");
+      if (style === "satellite") {
+        street.remove();
+        satellite.addTo(map);
+      } else {
+        satellite.remove();
+        street.addTo(map);
+      }
     },
     onMapClick(handler) {
       clickHandler = handler;

@@ -12,6 +12,8 @@ export type MarkerSpec = {
   iconSvg: string;
   title: string;
   active?: boolean;
+  /** Name shown permanently next to the marker. */
+  label?: string;
 };
 
 export type PolylineSpec = { id: string; path: LatLng[]; color: string; weight: number; opacity?: number; dash?: string };
@@ -28,7 +30,7 @@ export interface MapController {
   clearLayer(name: string): void;
   flyTo(pos: LatLng, zoom?: number): void;
   fitBounds(path: LatLng[]): void;
-  setBaseStyle(style: "dark" | "light"): void;
+  setBaseStyle(style: "dark" | "light" | "satellite"): void;
   onMapClick(handler: ((pos: LatLng) => void) | null): void;
   showUserLocation(pos: LatLng, accuracyM: number): void;
   invalidateSize(): void;

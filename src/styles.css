@@ -237,7 +237,7 @@
 .leaflet-tile-pane {
   filter: invert(1) hue-rotate(185deg) brightness(0.88) contrast(0.88) saturate(0.55);
 }
-.map-light .leaflet-tile-pane { filter: none; }
+.map-light .leaflet-tile-pane, .map-satellite .leaflet-tile-pane { filter: none; }
 .leaflet-control-attribution {
   background: var(--glass-strong) !important;
   color: var(--color-muted-foreground) !important;
@@ -267,3 +267,14 @@
 }
 .th-marker svg { width: 14px; height: 14px; }
 .th-marker.is-active { transform: scale(1.25); }
+
+.leaflet-tooltip.th-label {
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+}
+.leaflet-tooltip.th-label::before { display: none; }
