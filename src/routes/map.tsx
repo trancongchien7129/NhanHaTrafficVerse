@@ -140,9 +140,12 @@ function MapPage() {
     }
     OSM.intersections.forEach((j, i) => {
       const pos: LatLng = [j.lat, j.lon];
-      const school = nearestPoi(pos, "school", 400);
-      const market = nearestPoi(pos, "market", 400);
-      const risk = junctionRisk(j, { school, market });
+      const s1 = nearestPoi(pos, "school", 400);
+      const m1 = nearestPoi(pos, "market", 400);
+      const risk = junctionRisk(j, {
+        school: s1 ? { name: s1.poi.name, m: s1.m } : null,
+        market: m1 ? { name: m1.poi.name, m: m1.m } : null,
+      });
       // Red = joins a national/provincial road or scores high attention.
       const major = j.topClass === "primary" || j.topClass === "trunk" || j.topClass === "secondary";
       out.push({
