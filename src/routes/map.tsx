@@ -1,3 +1,4 @@
+import { PlacePhoto } from "@/components/map/PlacePhoto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -653,6 +654,7 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
         <dd className="font-mono text-xs">{f.position[0].toFixed(5)}, {f.position[1].toFixed(5)}</dd>
       </dl>
 
+      <PlacePhoto key={f.id} lat={f.position[0]} lon={f.position[1]} name={f.name} />
       <div className="mt-5 rounded-md border border-border bg-background/40 p-3">
         <p className="label-mono text-primary">Lưu ý an toàn khi đi qua</p>
         <ul className="mt-2 space-y-1.5 text-sm">
