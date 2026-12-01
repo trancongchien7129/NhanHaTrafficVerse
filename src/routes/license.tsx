@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 
 import { PageHeader } from "@/components/common/states";
 import { Button } from "@/components/ui/button";
+import { LicenseVisual } from "@/components/learning/LicenseVisual";
 import { LICENSE_CHAPTERS, scoreLicense, type LicenseChapter } from "@/data/license";
 import { cn } from "@/lib/utils";
 
@@ -58,6 +59,7 @@ function Chapter({ ch }: { ch: LicenseChapter }) {
         <h2 className="text-2xl font-semibold">{ch.title}</h2>
         <p className="mt-1 text-muted-foreground">{ch.summary}</p>
       </div>
+      <LicenseVisual chapterId={ch.id} />
       <div className="grid gap-3 md:grid-cols-2">
         {ch.points.map((p) => (
           <div key={p.title} className="panel p-4">
