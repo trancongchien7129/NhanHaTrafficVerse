@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "B.2",
+    "code": "P.102",
+    "name": "Cấm xe ô tô / Cấm xe ô tô rẽ phải / Cấm xe ô tô rẽ trái",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-2.webp",
+    "page": 80
+  },
+  {
+    "id": "B.3",
+    "code": "P.103",
+    "name": "Cấm xe ô tô tải / Cấm các xe chở hàng nguy hiểm",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-3.webp",
+    "page": 81
+  },
+  {
+    "id": "B.5",
+    "code": "P.105",
+    "name": "Cấm xe ô tô tải / Cấm các xe chở hàng nguy hiểm",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-5.webp",
+    "page": 81
+  },
+  {
+    "id": "B.6",
+    "code": "P.106",
+    "name": "Cấm xe ô tô taxi",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-6.webp",
+    "page": 82
+  },
+  {
+    "id": "B.7a",
+    "code": "P.107a",
+    "name": "Cấm xe ô tô taxi",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-7a.webp",
+    "page": 82
+  },
+  {
+    "id": "B.7b",
+    "code": "P.107b",
+    "name": "Cấm xe ô tô taxi",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-7b.webp",
+    "page": 82
+  },
+  {
+    "id": "B.8",
+    "code": "P.108",
+    "name": "Cấm máy kéo",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-8.webp",
+    "page": 83
+  },
+  {
+    "id": "B.9",
+    "code": "P.109",
+    "name": "Cấm máy kéo",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-9.webp",
+    "page": 83
+  },
+  {
+    "id": "B.10",
+    "code": "P.110",
+    "name": "Cấm máy kéo",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-10.webp",
+    "page": 83
+  },
+  {
+    "id": "B.11",
+    "code": "P.111",
+    "name": "Cấm xe gắn máy / Cấm xe ba bánh loại có động cơ / Cấm xe ba bánh loại không có động cơ",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-11.webp",
+    "page": 84
+  },
+  {
+    "id": "B.13",
+    "code": "P.113 B.14 Biển số P.114 \"Cấm xe vật nuôi kéo\" Để báo đường cấm súc vật vận tải hàng hóa hoặc hành khách dù kéo xe hay chở trên lưng đi qua, đặt biển số P.114 \"Cấm xe vật nuôi kéo\"",
+    "name": "Cấm xe gắn máy / Cấm xe ba bánh loại có động cơ / Cấm xe ba bánh loại không có động cơ",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-13.webp",
+    "page": 84
+  },
+  {
+    "id": "B.14",
+    "code": "P.114",
+    "name": "Cấm xe gắn máy / Cấm xe ba bánh loại có động cơ / Cấm xe ba bánh loại không có động cơ",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-14.webp",
+    "page": 84
+  },
+  {
+    "id": "B.16",
+    "code": "P.116",
+    "name": "Hạn chế tải trọng trên trục xe",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-16.webp",
+    "page": 85
+  },
+  {
+    "id": "B.17",
+    "code": "P.117",
+    "name": "Hạn chế tải trọng trên trục xe",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-17.webp",
+    "page": 85
+  },
+  {
+    "id": "B.19",
+    "code": "P.119",
+    "name": "Hạn chế chiều dài xe",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-19.webp",
+    "page": 86
+  },
+  {
+    "id": "B.20",
+    "code": "P.120",
+    "name": "Hạn chế chiều dài xe",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-20.webp",
+    "page": 86
+  },
+  {
+    "id": "B.23",
+    "code": "P.123",
+    "name": "Cấm rẽ trái / Cấm rẽ phải",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-23.webp",
+    "page": 87
+  },
+  {
+    "id": "B.24",
+    "code": "P.124",
+    "name": "Cấm xe ô tô tải vượt",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-24.webp",
+    "page": 88
+  },
+  {
+    "id": "B.27b",
+    "code": "P.127",
+    "name": "P.127",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-27b.webp",
+    "page": 90
+  },
+  {
+    "id": "B.27d",
+    "code": "P.127b",
+    "name": "P.127b",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-27d.webp",
+    "page": 91
+  },
+  {
+    "id": "B.27d",
+    "code": "DP.127",
+    "name": "Kiểm tra",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-27d.webp",
+    "page": 93
+  },
+  {
+    "id": "B.28",
+    "code": "P.128",
+    "name": "Kiểm tra",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-28.webp",
+    "page": 93
+  },
+  {
+    "id": "B.31",
+    "code": "P.131",
+    "name": "P.131",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-31.webp",
+    "page": 94
+  },
+  {
+    "id": "B.33",
+    "code": "DP.133",
+    "name": "DP.133",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-33.webp",
+    "page": 95
+  },
+  {
+    "id": "B.34",
+    "code": "DP.134",
+    "name": "DP.134",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-34.webp",
+    "page": 95
+  },
+  {
+    "id": "B.36",
+    "code": "P.136",
+    "name": "Cấm rẽ trái, rẽ phải / Cấm đi thẳng, rẽ trái / Cấm đi thẳng, rẽ phải",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-36.webp",
+    "page": 96
+  },
+  {
+    "id": "B.37",
+    "code": "P.137",
+    "name": "Cấm rẽ trái, rẽ phải / Cấm đi thẳng, rẽ trái / Cấm đi thẳng, rẽ phải",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-37.webp",
+    "page": 96
+  },
+  {
+    "id": "B.38",
+    "code": "P.138",
+    "name": "Cấm rẽ trái, rẽ phải / Cấm đi thẳng, rẽ trái / Cấm đi thẳng, rẽ phải",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-38.webp",
+    "page": 96
+  },
+  {
+    "id": "B.39",
+    "code": "P.139",
+    "name": "P.139",
+    "group": "prohibition",
+    "image": "/src/assets/gplx/signs/B-39.webp",
+    "page": 97
+  },
+  {
+    "id": "C.1",
+    "code": "W.201 (a,b)",
+    "name": "Chỗ ngoặt nguy hiểm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-1.webp",
+    "page": 98
+  },
+  {
+    "id": "C.1a",
+    "code": "W.201 (c,d)",
+    "name": "Chỗ ngoặt nguy hiểm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-1a.webp",
+    "page": 98
+  },
+  {
+    "id": "C.2",
+    "code": "W.202 (a,b)",
+    "name": "Đường bị thu hẹp",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-2.webp",
+    "page": 99
+  },
+  {
+    "id": "C.3",
+    "code": "W.203 (a,b,c)",
+    "name": "Đường bị thu hẹp",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-3.webp",
+    "page": 99
+  },
+  {
+    "id": "C.5",
+    "code": "W.205",
+    "name": "Giao nhau chạy theo vòng xuyến",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-5.webp",
+    "page": 100
+  },
+  {
+    "id": "C.7",
+    "code": "W.207(a,b,c,d,e)",
+    "name": "W.207(a,b,c,d,e)",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-7.webp",
+    "page": 101
+  },
+  {
+    "id": "C.8",
+    "code": "W.207(f,g,h)",
+    "name": "W.207(f,g,h)",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-8.webp",
+    "page": 101
+  },
+  {
+    "id": "C.9",
+    "code": "W.207 (i,k,l)",
+    "name": "W.207 (i,k,l)",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-9.webp",
+    "page": 101
+  },
+  {
+    "id": "C.11",
+    "code": "W.209",
+    "name": "Giao nhau có tín hiệu đèn",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-11.webp",
+    "page": 102
+  },
+  {
+    "id": "C.12",
+    "code": "W.210",
+    "name": "Giao nhau có tín hiệu đèn",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-12.webp",
+    "page": 102
+  },
+  {
+    "id": "C.13",
+    "code": "W.211",
+    "name": "W.211",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-13.webp",
+    "page": 103
+  },
+  {
+    "id": "C.14",
+    "code": "W.212",
+    "name": "W.212",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-14.webp",
+    "page": 103
+  },
+  {
+    "id": "C.17",
+    "code": "W.215",
+    "name": "W.215",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-17.webp",
+    "page": 104
+  },
+  {
+    "id": "C.18",
+    "code": "W.216 C.17 Biển số W.217 \"Bến phà\" Để báo trước sắp đến bến phà, phải đặt biển số W.217 \"Bến phà\". Người tham gia giao thông phải tuân theo nội quy bến phà",
+    "name": "W.216 C.17 Biển số W.217 \"Bến phà\" Để báo trước sắp đến bến phà, phải đặt biển số W.217 \"Bến phà\". Người tham gia giao thông phải tuân theo nội quy bến phà",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-18.webp",
+    "page": 104
+  },
+  {
+    "id": "C.20",
+    "code": "W.218",
+    "name": "Dốc lên nguy hiểm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-20.webp",
+    "page": 105
+  },
+  {
+    "id": "C.21",
+    "code": "219",
+    "name": "Dốc lên nguy hiểm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-21.webp",
+    "page": 105
+  },
+  {
+    "id": "C.23",
+    "code": "W.221",
+    "name": "Đường không bằng phẳng",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-23.webp",
+    "page": 106
+  },
+  {
+    "id": "C.24",
+    "code": "W.222",
+    "name": "Đường không bằng phẳng",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-24.webp",
+    "page": 106
+  },
+  {
+    "id": "C.25",
+    "code": "W.223",
+    "name": "Trẻ em",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-25.webp",
+    "page": 107
+  },
+  {
+    "id": "C.26",
+    "code": "W.224",
+    "name": "Trẻ em",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-26.webp",
+    "page": 107
+  },
+  {
+    "id": "C.29",
+    "code": "W.227",
+    "name": "Đá lở / Sỏi đá bắn lên / Nền đường yếu",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-29.webp",
+    "page": 108
+  },
+  {
+    "id": "C.30",
+    "code": "W.228",
+    "name": "Thú rừng vượt qua đường",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-30.webp",
+    "page": 109
+  },
+  {
+    "id": "C.32",
+    "code": "W.230",
+    "name": "Thú rừng vượt qua đường",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-32.webp",
+    "page": 109
+  },
+  {
+    "id": "C.33",
+    "code": "W.231",
+    "name": "Thú rừng vượt qua đường",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-33.webp",
+    "page": 109
+  },
+  {
+    "id": "C.35",
+    "code": "W.233",
+    "name": "Nguy hiểm khác / Giao nhau với đường hai chiều / Đường đôi",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-35.webp",
+    "page": 110
+  },
+  {
+    "id": "C.36",
+    "code": "W.234",
+    "name": "Nguy hiểm khác / Giao nhau với đường hai chiều / Đường đôi",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-36.webp",
+    "page": 110
+  },
+  {
+    "id": "C.37",
+    "code": "W.235",
+    "name": "Nguy hiểm khác / Giao nhau với đường hai chiều / Đường đôi",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-37.webp",
+    "page": 110
+  },
+  {
+    "id": "C.39",
+    "code": "W.237",
+    "name": "Cầu vồng / Đường cao tốc phía trước / Đường cáp điện ở phía trên / Chiều cao tĩnh không thực tế",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-39.webp",
+    "page": 111
+  },
+  {
+    "id": "C.40",
+    "code": "W.238",
+    "name": "Cầu vồng / Đường cao tốc phía trước / Đường cáp điện ở phía trên / Chiều cao tĩnh không thực tế",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-40.webp",
+    "page": 111
+  },
+  {
+    "id": "C.41",
+    "code": "W.239 C.40 Biển số W.240 \"Đường hầm\" Để nhắc lái xe chú ý chuẩn bị đi vào hầm đường bộ, đặt biển số W.240 \"Đường hầm\"",
+    "name": "Nơi đường sắt giao không vuông góc với đường bộ",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-41.webp",
+    "page": 112
+  },
+  {
+    "id": "C.43",
+    "code": "W.241",
+    "name": "Nơi đường sắt giao không vuông góc với đường bộ",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-43.webp",
+    "page": 112
+  },
+  {
+    "id": "C.44",
+    "code": "W.242",
+    "name": "Nơi đường sắt giao không vuông góc với đường bộ",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-44.webp",
+    "page": 112
+  },
+  {
+    "id": "C.45",
+    "code": "W.243",
+    "name": "Đoạn đường hay xảy ra tai nạn / Đi chậm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-45.webp",
+    "page": 113
+  },
+  {
+    "id": "C.47",
+    "code": "W.245",
+    "name": "Đoạn đường hay xảy ra tai nạn / Đi chậm",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-47.webp",
+    "page": 113
+  },
+  {
+    "id": "C.48",
+    "code": "W.246",
+    "name": "Chú ý xe đỗ",
+    "group": "warning",
+    "image": "/src/assets/gplx/signs/C-48.webp",
+    "page": 114
+  },
+  {
+    "id": "D.2",
+    "code": "R.301(a,b,c,d)",
+    "name": "Hướng phải đi vòng chướng ngại vật",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-2.webp",
+    "page": 116
+  },
+  {
+    "id": "D.3",
+    "code": "R.301(e,f,g,h)",
+    "name": "Hướng phải đi vòng chướng ngại vật",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-3.webp",
+    "page": 116
+  },
+  {
+    "id": "D.5",
+    "code": "R.303",
+    "name": "Đường dành cho xe thô sơ",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-5.webp",
+    "page": 117
+  },
+  {
+    "id": "D.7",
+    "code": "R.305",
+    "name": "Hết tốc độ tối thiểu",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-7.webp",
+    "page": 118
+  },
+  {
+    "id": "D.8",
+    "code": "R.306",
+    "name": "Hết tốc độ tối thiểu",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-8.webp",
+    "page": 118
+  },
+  {
+    "id": "D.10",
+    "code": "R.308",
+    "name": "Ấn còi / Hướng đi phải theo cho các xe chở hàng nguy hiểm",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-10.webp",
+    "page": 119
+  },
+  {
+    "id": "D.12",
+    "code": "R.310",
+    "name": "Đường dành cho xe ô tô / Đường dành cho xe ô tô, xe máy / Đường dành cho xe buýt / Đường dành cho xe ô tô con / Đường dành cho xe máy / Đường dành cho xe máy và xe đạp / Đường dành cho xe chở hàng bốn bánh gắn động cơ / Đường dành cho xe chở người bốn bánh gắn động cơ / Đường dành cho xe chở hàng, xe chở người bốn bánh gắn động cơ",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-12.webp",
+    "page": 120
+  },
+  {
+    "id": "D.13",
+    "code": "R.403",
+    "name": "Hết đoạn đường dành cho xe ô tô / Hết đoạn đường dành cho xe ô tô, xe máy / Hết đoạn đường dành cho xe buýt / Hết đoạn đường dành cho xe ô tô con / Hết đoạn đường dành cho xe máy / Hết đoạn đường dành cho xe máy và xe đạp / Hết đoạn đường dành cho xe chở hàng bốn bánh gắn động cơ / Hết đoạn đường dành cho xe chở người bốn bánh gắn động cơ / Hết đoạn đường dành cho xe chở hàng, xe chở người bốn bánh gắn động cơ",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-13.webp",
+    "page": 121
+  },
+  {
+    "id": "D.14",
+    "code": "R.404",
+    "name": "Làn đường dành riêng cho từng loại xe hoặc nhóm xe",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-14.webp",
+    "page": 123
+  },
+  {
+    "id": "D.16",
+    "code": "R.412",
+    "name": "Kết thúc làn đường dành riêng cho từng loại xe hoặc nhóm xe",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-16.webp",
+    "page": 125
+  },
+  {
+    "id": "D.17",
+    "code": "R.413",
+    "name": "Biển gộp làn đường theo phương tiện / Kết thúc làn đường theo phương tiện",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-17.webp",
+    "page": 126
+  },
+  {
+    "id": "D.18",
+    "code": "R.415b",
+    "name": "Biển gộp làn đường theo phương tiện / Kết thúc làn đường theo phương tiện",
+    "group": "mandatory",
+    "image": "/src/assets/gplx/signs/D-18.webp",
+    "page": 126
+  },
+  {
+    "id": "E.2",
+    "code": "I.402",
+    "name": "Hết đoạn đường ưu tiên / Đường cụt",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-2.webp",
+    "page": 130
+  },
+  {
+    "id": "E.5",
+    "code": "I.405",
+    "name": "Đường một chiều",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-5.webp",
+    "page": 131
+  },
+  {
+    "id": "E.7",
+    "code": "I.407",
+    "name": "Chỗ quay xe",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-7.webp",
+    "page": 132
+  },
+  {
+    "id": "E.8a",
+    "code": "I.408a",
+    "name": "Chỗ quay xe",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-8a.webp",
+    "page": 132
+  },
+  {
+    "id": "E.10",
+    "code": "I.410",
+    "name": "Chỉ hướng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-10.webp",
+    "page": 133
+  },
+  {
+    "id": "E.13",
+    "code": "I.413",
+    "name": "Chỉ hướng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-13.webp",
+    "page": 133
+  },
+  {
+    "id": "E.14",
+    "code": "I.414",
+    "name": "Mũi tên chỉ hướng đi / Đường tránh",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-14.webp",
+    "page": 134
+  },
+  {
+    "id": "E.15",
+    "code": "I.415",
+    "name": "Mũi tên chỉ hướng đi / Đường tránh",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-15.webp",
+    "page": 134
+  },
+  {
+    "id": "E.17",
+    "code": "I.417",
+    "name": "Chỉ dẫn địa giới",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-17.webp",
+    "page": 135
+  },
+  {
+    "id": "E.19a",
+    "code": "I.419a",
+    "name": "Di tích lịch sử",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-19a.webp",
+    "page": 136
+  },
+  {
+    "id": "E.22a",
+    "code": "I.422a",
+    "name": "Di tích lịch sử",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-22a.webp",
+    "page": 136
+  },
+  {
+    "id": "E.22b",
+    "code": "I.422b",
+    "name": "I.422b",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-22b.webp",
+    "page": 137
+  },
+  {
+    "id": "E.23a",
+    "code": "I.423",
+    "name": "I.423",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-23a.webp",
+    "page": 137
+  },
+  {
+    "id": "E.24",
+    "code": "I.424",
+    "name": "Trạm cấp cứu",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-24.webp",
+    "page": 138
+  },
+  {
+    "id": "E.25",
+    "code": "I.424",
+    "name": "Trạm cấp cứu",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-25.webp",
+    "page": 138
+  },
+  {
+    "id": "E.28",
+    "code": "I.427a",
+    "name": "Cửa hàng xăng d ầu / Trạm nạp điện / Cửa hàng xăng dầu và Trạm nạp điện",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-28.webp",
+    "page": 139
+  },
+  {
+    "id": "E.29",
+    "code": "I.427b",
+    "name": "Cửa hàng xăng d ầu / Trạm nạp điện / Cửa hàng xăng dầu và Trạm nạp điện",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-29.webp",
+    "page": 139
+  },
+  {
+    "id": "E.30",
+    "code": "I.428",
+    "name": "Trạm dừng nghỉ",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-30.webp",
+    "page": 140
+  },
+  {
+    "id": "E.32",
+    "code": "I.430",
+    "name": "Trạm dừng nghỉ",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-32.webp",
+    "page": 140
+  },
+  {
+    "id": "E.34",
+    "code": "I.432",
+    "name": "Khách sạn",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-34.webp",
+    "page": 141
+  },
+  {
+    "id": "E.35a",
+    "code": "I.433a",
+    "name": "Khách sạn",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-35a.webp",
+    "page": 141
+  },
+  {
+    "id": "E.35c",
+    "code": "I.433e",
+    "name": "Bến xe buýt",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-35c.webp",
+    "page": 142
+  },
+  {
+    "id": "E.36",
+    "code": "I.434a",
+    "name": "Trạm cảnh sát giao thông",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-36.webp",
+    "page": 143
+  },
+  {
+    "id": "E.38",
+    "code": "I.435",
+    "name": "Trạm cảnh sát giao thông",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-38.webp",
+    "page": 143
+  },
+  {
+    "id": "E.39",
+    "code": "I.436",
+    "name": "Đường đang thi công",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-39.webp",
+    "page": 144
+  },
+  {
+    "id": "E.42",
+    "code": "I.439",
+    "name": "Đường đang thi công",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-42.webp",
+    "page": 144
+  },
+  {
+    "id": "E.44",
+    "code": "I.441",
+    "name": "Chợ",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-44.webp",
+    "page": 145
+  },
+  {
+    "id": "E.47",
+    "code": "I.444 (a,b,c)",
+    "name": "Biển báo kiểu mô tả tình trạng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-47.webp",
+    "page": 147
+  },
+  {
+    "id": "E.48",
+    "code": "I.444 (d,e,f)",
+    "name": "Biển báo kiểu mô tả tình trạng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-48.webp",
+    "page": 147
+  },
+  {
+    "id": "E.49",
+    "code": "I.444(g,h,i)",
+    "name": "Biển báo kiểu mô tả tình trạng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-49.webp",
+    "page": 147
+  },
+  {
+    "id": "E.50",
+    "code": "I.444(j,k,l)",
+    "name": "Biển báo kiểu mô tả tình trạng đường",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-50.webp",
+    "page": 147
+  },
+  {
+    "id": "E.52",
+    "code": "I.445 (a,b,c)",
+    "name": "Cầu vượt liên thông",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-52.webp",
+    "page": 148
+  },
+  {
+    "id": "E.53",
+    "code": "I.445(d,e,f)",
+    "name": "Cầu vượt liên thông",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-53.webp",
+    "page": 148
+  },
+  {
+    "id": "E.54",
+    "code": "I.445 (g,h)",
+    "name": "Cầu vượt liên thông",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-54.webp",
+    "page": 148
+  },
+  {
+    "id": "E.56",
+    "code": "I.447(a,b)",
+    "name": "Làn đường cứu nạn hay làn thoát xe khẩn cấp",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-56.webp",
+    "page": 149
+  },
+  {
+    "id": "E.57",
+    "code": "I.447(c,d)",
+    "name": "Làn đường cứu nạn hay làn thoát xe khẩn cấp",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-57.webp",
+    "page": 149
+  },
+  {
+    "id": "E.58",
+    "code": "I.448",
+    "name": "Làn đường cứu nạn hay làn thoát xe khẩn cấp",
+    "group": "guide",
+    "image": "/src/assets/gplx/signs/E-58.webp",
+    "page": 149
+  },
+  {
+    "id": "F.2",
+    "code": "S.502",
+    "name": "Hướng tác dụng của biển",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-2.webp",
+    "page": 151
+  },
+  {
+    "id": "F.3a",
+    "code": "S.503 (a,b,c)",
+    "name": "Hướng tác dụng của biển",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-3a.webp",
+    "page": 151
+  },
+  {
+    "id": "F.3b",
+    "code": "S.503 (d,e,f)",
+    "name": "Làn đường / Loại xe / Loại xe hạn chế qua cầu / Cấm xe ô tô tải",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-3b.webp",
+    "page": 152
+  },
+  {
+    "id": "F.3b",
+    "code": "S.H,3 (a,b,c)",
+    "name": "Làn đường / Loại xe / Loại xe hạn chế qua cầu / Cấm xe ô tô tải",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-3b.webp",
+    "page": 152
+  },
+  {
+    "id": "F.5",
+    "code": "S.505a",
+    "name": "Làn đường / Loại xe / Loại xe hạn chế qua cầu / Cấm xe ô tô tải",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-5.webp",
+    "page": 152
+  },
+  {
+    "id": "F.6",
+    "code": "S.505b",
+    "name": "Hướng đường ưu tiên",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-6.webp",
+    "page": 153
+  },
+  {
+    "id": "F.7",
+    "code": "S.505c",
+    "name": "Hướng đường ưu tiên",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-7.webp",
+    "page": 153
+  },
+  {
+    "id": "F.8",
+    "code": "S.506",
+    "name": "Thuyết minh biển chính",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-8.webp",
+    "page": 154
+  },
+  {
+    "id": "F.10",
+    "code": "S.508",
+    "name": "Thuyết minh biển chính",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-10.webp",
+    "page": 154
+  },
+  {
+    "id": "F.11",
+    "code": "S.509",
+    "name": "S.509",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-11.webp",
+    "page": 155
+  },
+  {
+    "id": "F.12",
+    "code": "S.510a",
+    "name": "S.510a",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-12.webp",
+    "page": 155
+  },
+  {
+    "id": "F.14",
+    "code": "S.G,9b",
+    "name": "S.G,9b",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-14.webp",
+    "page": 156
+  },
+  {
+    "id": "F.17",
+    "code": "S.H,6",
+    "name": "Ngoại lệ",
+    "group": "supplementary",
+    "image": "/src/assets/gplx/signs/F-17.webp",
+    "page": 157
+  }
+]

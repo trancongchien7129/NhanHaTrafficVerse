@@ -1,0 +1,896 @@
+{
+  "luat-co-ban": [
+    {
+      "sourceNumber": 1,
+      "q": "Phần của đường bộ được sử dụng cho phương tiện giao thông đường bộ đi lại là gì?",
+      "options": [
+        "Phần mặt đường và lề đường.",
+        "Phần đường xe chạy.",
+        "Phần đường xe cơ giới."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 2,
+      "q": "Làn đường là gì?",
+      "options": [
+        "Là một phần của phần đường xe chạy được chia theo chiều dọc của đường, sử dụng cho xe chạy.",
+        "Là một phần của phần đường xe chạy được chia theo chiều dọc của đường, có đủ chiều rộng cho xe chạy an toàn.",
+        "Là đường cho xe ô tô chạy, dừng, đỗ an toàn."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 3,
+      "q": "Khổ giới hạn của đường bộ được hiểu như thế nào là đúng?",
+      "options": [
+        "Khổ giới hạn của đường bộ là khoảng trống có kích thước giới hạn về chiều rộng, chiều cao của đường bộ để các xe, bao gồm cả hàng hoá xếp trên xe đi qua được an toàn và được xác định theo quy chuẩn, tiêu chuẩn kỹ thuật của đường bộ.",
+        "Là khoảng trống có kích thước giới hạn về chiều rộng của đường, cầu, bến phà, hầm trên đường b ộ để các xe kể cả hàng hóa xếp trên xe đi qua được an toàn.",
+        "Là khoảng trống có kích thước giới hạn về chiều cao của cầu, bến phà, hầm trên đường bộ để các xe đi qua được an toàn."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 4,
+      "q": "Dải phân cách được lắp đặt để làm gì?",
+      "options": [
+        "Để phân chia các làn đường dành cho xe cơ giới và xe thô sơ trên đường cao tốc.",
+        "Để phân chia phần đường xe chạy thành hai chiều riêng biệt hoặc để phân chia phần đường dành cho xe cơ giới và xe thô sơ hoặc của nhiều loại xe khác nhau trên cùng một chiều đường.",
+        "Để phân tách phần đường xe chạy và hành lang an toàn giao thông."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 5,
+      "q": "Vạch kẻ đường là gì?",
+      "options": [
+        "Là báo hiệu đường bộ để hỗ trợ cảnh báo nguy hiểm cho người tham gia giao thông đường bộ.",
+        "Là vạch chỉ sự phân chia làn đường, vị trí hoặc hướng đi, vị trí dừng lại.",
+        "Là báo hiệu cho người tham gia giao thông đường bộ về các thông tin của đường bộ.",
+        "Cả ba ý trên."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 6,
+      "q": "Người điều khiển phương tiện tham gia giao thông đường bộ được hiểu như thế nào là đúng?",
+      "options": [
+        "Là người điều khiển xe cơ giới, người điều khiển xe thô sơ, người điều khiển xe máy chuyên dùng.",
+        "Là người được giao nhiệm vụ hướng dẫn giao thông trên đường bộ.",
+        "Cả hai ý trên."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 7,
+      "q": "Người lái xe được hiểu như thế nào là đúng?",
+      "options": [
+        "Là người điều khiển xe cơ giới.",
+        "Là người điều khiển xe thô sơ.",
+        "Là người điều khiển xe máy chuyên dùng."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 8,
+      "q": "Trong nhóm các phương tiện giao thông đường bộ dưới đây, nhóm phương tiện nào là xe cơ giới?",
+      "options": [
+        "Xe ô tô; máy kéo; xe mô tô hai bánh; xe mô tô ba bánh; xe gắn máy; xe cơ giới dùng cho người khuyết tật và xe máy chuyên dùng; xe đạp, xe đạp máy, xe đạp điện.",
+        "Xe ô tô; rơ moóc được kéo bởi xe ô tô; sơ mi rơ moóc được kéo bởi ô tô đầu kéo; xe chở người bốn bánh có gắn động cơ; xe chở hàng bốn bánh có gắn động cơ; xe mô tô, xe gắn máy và các loại xe tương tự."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 9,
+      "q": "Trong nhóm các phương tiện giao thông đường bộ dưới đây, nhóm phương tiện nào là xe thô sơ?",
+      "options": [
+        "Xe đạp, xe đạp máy, xe đạp điện; xe xích lô; xe lăn dùng cho người khuyết tật; xe vật nuôi kéo và các loại xe tương tự.",
+        "Xe đạp (kể cả xe đạp máy, xe đạp điện), xe gắn máy, xe cơ giới dùng cho người khuyết tật và xe máy chuyên dùng.",
+        "Xe ô tô, máy kéo, rơ moóc hoặc sơ mi rơ moóc được kéo bởi xe ô tô, máy kéo."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 10,
+      "q": "Phương tiện giao thông đường bộ gồm những loại nào?",
+      "options": [
+        "Phương tiện giao thông cơ giới đường bộ.",
+        "Phương tiện giao thông thô sơ đường bộ, xe máy chuyên dùng và các loại xe tương tự.",
+        "Cả hai ý trên."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 11,
+      "q": "Người tham gia giao thông đường bộ gồm những đối tượng nào?",
+      "options": [
+        "Người điều khiển, người được chở trên phương tiện tham gia giao thông đường bộ.",
+        "Người điều khiển, dẫn dắt vật nuôi trên đường bộ; người đi bộ trên đường bộ.",
+        "Cả hai ý trên."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 12,
+      "q": "Người điều khiển phương tiện tham gia giao thông đường bộ gồm những đối tượng nào dưới đây?",
+      "options": [
+        "Người điều khiển xe cơ giới, người điều khiển xe thô sơ.",
+        "Người điều khiển xe máy chuyên dùng.",
+        "Cả hai ý trên."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 13,
+      "q": "Người điều khiển giao thông đường bộ được hiểu như thế nào là đúng?",
+      "options": [
+        "Là người điều khiển phương tiện tham gia giao thông đường bộ.",
+        "Là Cảnh sát giao thông và người được giao nhiệm vụ hướng dẫn giao thông trên đường bộ.",
+        "Là người tham gia giao thông đường bộ."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 14,
+      "q": "Dừng xe được hiểu như thế nào là đúng?",
+      "options": [
+        "Là trạng thái đứng yên của xe không giới hạn thời gian để cho người lên, xuống xe, xếp dỡ hàng hóa hoặc thực hiện công việc khác.",
+        "Là trạng thái đứng yên tạm thời của xe trong một khoảng thời gian cần thiết đủ để cho người lên xe, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe hoặc hoạt động khác. Khi dừng xe không được tắt máy và không được rời khỏi vị trí lái, trừ trường hợp rời khỏi vị trí lái để đóng, mở cửa xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe nhưng phải sử dụng phanh đỗ xe hoặc thực hiện biện pháp an toàn khác.",
+        "Là trạng thái đứng yên của xe không giới hạn thời gian giữa 02 lần vận chuyển hàng hóa hoặc hành khách."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 15,
+      "q": "Đỗ xe được hiểu như thế nào là đúng?",
+      "options": [
+        "Là trạng thái đứng yên của xe có giới hạn thời gian trong một khoảng thời gian cần thiết đủ để cho người lên, xuống xe đó, xếp dỡ hàng hóa hoặc thực hiện công việc khác.",
+        "Là trạng thái đứng yên của xe không giới hạn thời gian. Khi đỗ xe, người điều khiển phương tiện tham gia giao thông đường bộ chỉ được rời khỏi xe khi đã sử dụng phanh đỗ xe hoặc thực hiện biện pháp an toàn khác. Xe đỗ trên đoạn đường dốc phải đánh lái về phía lề đường, chèn bánh."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 16,
+      "q": "Đường cao tốc được hiểu như thế nào là đúng?",
+      "options": [
+        "Là một cấp kỹ thuật của đường bộ, chỉ dành cho một số loại xe cơ giới, xe máy chuyên dùng tham gia giao thông theo quy định của pháp luật. Có dải phân cách phân chia hai chiều xe chạy riêng biệt, không giao nhau cùng mức với một hoặc các đường khác, chỉ cho xe ra, vào ở những điểm nhất định. Có hàng rào bảo vệ, trang thiết bị phục vụ, bảo đảm giao thông liên tục, an toàn, rút ngắn thời gian hành trình.",
+        "Là đường nối liền Thủ đô Hà Nội với trung tâm hành chính cấp tỉnh; đường nối liền các trung tâm hành chính cấp tỉnh; đường có vị trí quan trọng đối với sự phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh của vùng, khu vực."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 17,
+      "q": "Thiết bị an toàn cho trẻ em được hiểu như thế nào là đúng?",
+      "options": [
+        "Là thiết bị có đủ khả năng bảo đảm an toàn cho trẻ em ở tư thế ngồi hoặc nằm trên xe ô tô, được thiết kế để giảm nguy cơ chấn thương cho người dùng trong trường hợp xảy ra va chạm hoặc xe ô tô giảm tốc độ đột ngột, bằng cách hạn chế sự di chuyển của cơ thể trẻ em.",
+        "Là thiết bị có đủ khả năng bảo đảm an toàn cho trẻ em ở tư thế đứng hoặc nằm trên xe ô tô, được thiết kế để giảm nguy cơ chấn thương cho người dùng trong trường hợp xe ô tô lưu thông bình thường."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 18,
+      "q": "Theo chức năng phục vụ thì đường bộ được phân loại như thế nào?",
+      "options": [
+        "Đường chính, đường nhánh, đường gom, đường bên, đường dành cho giao thông công cộng, đường nội bộ, đường dành riêng cho người đi bộ, người đi xe đạp và các đường khác.",
+        "Đường chính, đường nhánh, đường gom, đường dành cho giao thông công cộng, đường nội bộ, đường dành riêng cho người đi bộ, người đi xe đạp và các đường khác.",
+        "Đường chính, đường nhánh, đường gom, đường bên, đường dành cho giao thông công cộng, đường dành riêng cho người đi bộ, người đi xe đạp và các đường khác."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 19,
+      "q": "Hành vi nào dưới đây bị nghiêm cấm?",
+      "options": [
+        "Sử dụng xe đạp đi trên các tuyến quốc lộ.",
+        "Rải vật sắc nhọn, đổ chất gây trơn trượt trên đường bộ.",
+        "Cả hai ý trên."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 20,
+      "q": "Hành vi đưa xe cơ giới, xe máy chuyên dùng tham gia giao thông đường bộ nào dưới đây bị cấm?",
+      "options": [
+        "Không có chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường.",
+        "Hết niên hạn sử dụng.",
+        "Cả hai ý trên."
+      ],
+      "answer": 2,
+      "image": null
+    }
+  ],
+  "bien-bao": [
+    {
+      "sourceNumber": 301,
+      "q": "Biển nào cấm các loại xe cơ giới đi vào, trừ xe máy hai bánh, xe gắn máy và các loại xe ưu tiên theo quy định?",
+      "options": [
+        "Biển 1. 3. Biển 1 và biển 3.",
+        "Biển 2. 4. Cả ba biển."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 302,
+      "q": "Biển nào cấm xe ô tô tải?",
+      "options": [
+        "Cả ba biển. 3. Biển 1 và biển 3.",
+        "Biển 2 và biển 3. 4. Biển 1 và biển 2."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 303,
+      "q": "Biển nào cấm máy kéo?",
+      "options": [
+        "Biển 1.",
+        "Biển 2 và biển 3.",
+        "Biển 1 và biển 3.",
+        "Cả ba biển."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-303.webp"
+    },
+    {
+      "sourceNumber": 304,
+      "q": "Biển nào báo hiệu cấm xe mô tô ba bánh chở hàng đi qua?",
+      "options": [
+        "Biển 1 và biển 2.",
+        "Biển 1 và biển 3.",
+        "Biển 2 và biển 3."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 305,
+      "q": "Biển nào dưới đây xe gắn máy được phép đi vào?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Cả hai biển."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 306,
+      "q": "Biển nào báo hiệu cấm xe mô tô đi vào?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Biển 3."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-306.webp"
+    },
+    {
+      "sourceNumber": 307,
+      "q": "Khi gặp biển nào thì xe mô tô hai bánh được đi vào?",
+      "options": [
+        "Không biển nào.",
+        "Biển 1 và biển 2.",
+        "Biển 2 và biển 3.",
+        "Cả ba biển."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 308,
+      "q": "Biển nào cho phép xe ô tô con được vượt?",
+      "options": [
+        "Biển 1 và biển 2.",
+        "Biển 2.",
+        "Biển 1 và biển 3.",
+        "Biển 2 và biển 3."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 309,
+      "q": "Biển nào không cho phép xe ô tô con vượt?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Biển 3."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-309.webp"
+    },
+    {
+      "sourceNumber": 310,
+      "q": "Biển nào cấm xe ô tô tải vượt?",
+      "options": [
+        "Biển 1.",
+        "Biển 1 và biển 2.",
+        "Biển 1 và biển 3.",
+        "Biển 2 và biển 3."
+      ],
+      "answer": 3,
+      "image": null
+    },
+    {
+      "sourceNumber": 311,
+      "q": "Biển nào cấm xe tải vượt?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Cả hai biển."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 312,
+      "q": "Biển nào xe ô tô con được phép vượt?",
+      "options": [
+        "Biển 1.",
+        "Biển 2."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-312.webp"
+    },
+    {
+      "sourceNumber": 313,
+      "q": "Biển nào cấm quay đầu xe?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Không biển nào.",
+        "Cả hai biển."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 314,
+      "q": "Biển nào cấm xe rẽ trái?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Cả hai biển."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 315,
+      "q": "Khi gặp biển nào xe được rẽ trái?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Không biển nào."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-315.webp"
+    },
+    {
+      "sourceNumber": 316,
+      "q": "Biển nào cấm xe ô tô rẽ trái?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Cả hai biển."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 317,
+      "q": "Biển nào cấm các phương tiện rẽ phải?",
+      "options": [
+        "Biển 1 và biển 2.",
+        "Biển 1 và biển 3.",
+        "Biển 2 và biển 3.",
+        "Cả ba biển."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 318,
+      "q": "Biển nào cấm các phương tiện rẽ trái?",
+      "options": [
+        "Biển 1 và biển 2.",
+        "Biển 1 và biển 3.",
+        "Biển 2 và biển 3.",
+        "Cả ba biển."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-318.webp"
+    },
+    {
+      "sourceNumber": 319,
+      "q": "Biển nào dưới đây chỉ cấm xe ô tô quay đầu?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Biển 3.",
+        "Biển 1 và biển 3."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 320,
+      "q": "Biển nào dưới đây cấm xe ô tô rẽ trái và quay đầu?",
+      "options": [
+        "Biển 1.",
+        "Biển 2.",
+        "Biển 3.",
+        "Biển 1 và biển 3."
+      ],
+      "answer": 1,
+      "image": null
+    }
+  ],
+  "nhuong-duong": [
+    {
+      "sourceNumber": 80,
+      "q": "Khi lái xe trong đô thị và khu đông dân cư trong thời gian từ 22 giờ ngày hôm trước đến 05 giờ ngày hôm sau, nếu cần vượt một xe khác, người lái xe phải báo hiệu như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Chỉ được báo hiệu bằng còi.",
+        "Phải báo hiệu bằng cả còi và đèn.",
+        "Chỉ được báo hiệu bằng đèn."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 81,
+      "q": "Khi điều khiển xe chạy trên đường, biết có xe sau xin vượt, nếu đủ điều kiện an toàn người điều khiển phương tiện phải làm gì?",
+      "options": [
+        "Tăng tốc độ và ra hiệu cho xe sau vượt, không được gây trở ngại cho xe xin vượt.",
+        "Giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho người điều khiển phương tiện tham gia giao thông đường bộ phía sau biết được vượt và đi sát về bên phải của phần đường xe chạy cho đến khi xe sau đã vượt qua, không được cản trở đối với xe xin vượt.",
+        "Cho xe đi sát về bên trái của phần đường xe chạy và ra hiệu cho xe sau vượt, không được gây trở ngại cho xe xin vượt."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 82,
+      "q": "Khi điều khiển xe chạy trên đường, biết có xe sau xin vượt, nếu không đủ điều kiện an toàn người điều khiển phương tiện phải làm gì?",
+      "options": [
+        "Có tín hiệu rẽ trái để báo hiệu cho người điều khiển phương tiện tham gia giao thông đường bộ phía sau biết là chưa được vượt.",
+        "Tiếp tục đi cho đến khi đủ điều kiện an toàn, nếu xe sau vẫn xin vượt thì báo hiệu cho xe sau vượt.",
+        "Tăng tốc độ để báo hiệu cho xe xin vượt biết là chưa được vượt."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 83,
+      "q": "Khi chuyển hướng, người lái xe, người điều khiển xe máy chuyên dùng phải làm gì để bảo đảm an toàn?",
+      "options": [
+        "Phải nhường đường cho người đi bộ, xe thô sơ, xe đi ngược chiều và chỉ chuyển hướng khi không gây trở ngại hoặc nguy hiểm cho người, phương tiện khác.",
+        "Nhanh chóng chuyển hướng để không gây trở ngại hoặc nguy hiểm cho người, phương tiện khác.",
+        "Ra tín hiệu chuyển hướng để yêu cầu các phương tiện khác dừng lại cho xe chuyển hướng di chuyển."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 84,
+      "q": "Trước khi chuyển hướng, người điều khiển phương tiện tham gia giao thông đường bộ phải thực hiện như thế nào để bảo đảm an toàn?",
+      "options": [
+        "Quan sát gương, nếu không có phương tiện gần hướng rẽ thì nhanh chóng chuyển hướng.",
+        "Quan sát, bảo đảm khoảng cách an toàn với xe phía sau, giảm tốc độ và có tín hiệu báo hướng rẽ hoặc có tín hiệu bằng tay theo hướng rẽ đối với xe thô sơ không có đèn báo hướng rẽ, chuyển dần sang làn gần nhất với hướng rẽ. Tín hiệu báo hướng rẽ hoặc tín hiệu bằng tay phải sử dụng liên tục trong quá trình chuyển hướng. Khi bảo đảm an toàn, không gây trở ngại cho người và phương tiện khác mới được chuyển hướng.",
+        "Quan sát gương, tăng tốc độ, ra tín hiệu và chuyển hướng."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 85,
+      "q": "Khi lùi xe, người điều khiển phương tiện tham gia giao thông đường bộ phải làm gì để bảo đảm an toàn?",
+      "options": [
+        "Quan sát phía sau và cho lùi xe ở tốc độ chậm.",
+        "Có tín hiệu báo lùi, nếu phía sau không có người hoặc phương tiện khác thì nhanh chóng lùi để bảo đảm an toàn.",
+        "Phải quan sát hai bên và phía sau xe, có tín hiệu lùi và chỉ lùi xe khi bảo đảm an toàn."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 86,
+      "q": "Khi muốn lùi xe ở nơi có tầm nhìn bị che khuất, người lái xe phải xử lý như thế nào để đảm bảo an toàn?",
+      "options": [
+        "Phải lùi thật chậm.",
+        "Bấm còi 3 lần liên tiếp trước khi lùi.",
+        "Không được lùi xe."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 87,
+      "q": "Trên đường không phân chia thành hai chiều xe chạy riêng biệt, người điều khiển phương tiện tham gia giao thông đường bộ phải tránh xe đi ngược chiều như thế nào để bảo đảm an toàn?",
+      "options": [
+        "Giảm tốc độ và cho xe đi về bên phải theo chiều xe chạy của mình.",
+        "Một trong hai xe phải dừng lại cho xe kia đi qua mới được đi.",
+        "Tăng tốc độ, cho xe đi về bên phải theo chiều xe chạy của mình để nhanh chóng vượt qua."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 88,
+      "q": "Khi tránh xe đi ngược chiều, các xe phải nhường đường như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Nơi đường hẹp chỉ đủ cho một xe chạy và có chỗ tránh xe thì xe nào ở gần chỗ tránh hơn phải vào vị trí tránh, nhường đường cho xe đi ngược chiều.",
+        "Xe xuống dốc phải nhường đường cho xe lên dốc.",
+        "Xe có chướng ngại vật phía trước phải nhường đường cho xe không có chướng ngại vật phía trước.",
+        "Cả ba ý trên."
+      ],
+      "answer": 3,
+      "image": null
+    },
+    {
+      "sourceNumber": 89,
+      "q": "Khi đang lái xe xuống dốc gặp một xe đang đi lên dốc, người lái xe phải làm gì?",
+      "options": [
+        "Tiếp tục đi và phát tín hiệu cho xe lên dốc nhường đường cho xe bạn.",
+        "Nhường đường cho xe lên dốc.",
+        "Chỉ nhường đường khi xe lên dốc nháy đèn."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 90,
+      "q": "Người lái xe phải làm gì để bảo đảm an toàn khi lái xe trên đường cong có tầm nhìn bị hạn chế?",
+      "options": [
+        "Quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn.",
+        "Đi sang làn đường của xe ngược chiều để mở rộng tầm nhìn và vượt xe khác.",
+        "Cho xe đi sát bên phải làn đường, bật tín hiệu báo hiệu để vượt bên phải xe khác."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 91,
+      "q": "Tại nơi đường giao nhau, người lái xe đang đi trên đường không ưu tiên, đường nhánh phải nhường đường như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Nhường đường cho xe đi ở bên phải mình tới.",
+        "Nhường đường cho xe đi ở bên trái mình tới.",
+        "Nhường đường cho xe đi trên đường ưu tiên hoặc đường chính từ bất kỳ hướng nào tới."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 92,
+      "q": "Tại nơi đường giao nhau có báo hiệu đi theo vòng xuyến, người lái xe phải nhường đường như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Nhường đường cho xe đi đến từ bên phải.",
+        "Nhường đường cho xe đi đến từ bên trái.",
+        "Không phải nhường đường."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 93,
+      "q": "Tại nơi đường giao nhau không có báo hiệu đi theo vòng xuyến, người điều khiển phương tiện phải nhường đường như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Phải nhường đường cho xe đi đến từ bên phải.",
+        "Xe báo hiệu xin đường trước, xe đó được đi trước.",
+        "Phải nhường đường cho xe đi đến từ bên trái."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 94,
+      "q": "Người lái xe phải nhanh chóng giảm tốc độ, đi sát lề đường bên phải hoặc dừng lại để nhường đường cho các loại xe nào dưới đây?",
+      "options": [
+        "Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác; xe của lực lượng quân sự, công an và kiểm sát; đoàn xe có xe Cảnh sát giao thông dẫn đường; xe cứu thương; xe hộ đê không có tín hiệu ưu tiên theo quy định.",
+        "Xe ưu tiên gồm xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy; xe của lực lượng quân sự, công an và kiểm sát đi làm nhiệm vụ khẩn cấp; đoàn xe có xe Cảnh sát giao thông dẫn đường; xe cứu thương đi làm nhiệm vụ cấp cứu; xe hộ đê đi làm nhiệm vụ; xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên tai, dịch bệnh hoặc xe đi làm nhiệm vụ trong tình trạng khẩn cấp theo quy định của pháp luật; đoàn xe tang.",
+        "Xe ô tô, xe máy, đoàn xe đang diễu hành có tổ chức có báo tín hiệu xin vượt bằng còi và đèn."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 95,
+      "q": "Xe ưu tiên (trừ đoàn xe tang) tham gia giao thông đường bộ khi đi làm nhiệm vụ được quyền ưu tiên nào dưới đây?",
+      "options": [
+        "Không bị hạn chế tốc độ.",
+        "Được phép đi không phụ thuộc vào tín hiệu đèn giao thông, đi vào đường ngược chiều, các đường khác có thể đi được.",
+        "Được đi ngược chiều trên làn dừng xe khẩn cấp trên đường cao tốc.",
+        "Cả ba ý trên."
+      ],
+      "answer": 3,
+      "image": null
+    },
+    {
+      "sourceNumber": 96,
+      "q": "Khi có tín hiệu của xe ưu tiên, người và phương tiện tham gia giao thông đường bộ phải tuân thủ quy định nào dưới đây?",
+      "options": [
+        "Giảm tốc độ, đi sát lề đường bên phải hoặc dừng lại để nhường đường.",
+        "Tăng tốc độ và đi sát lề đường bên phải để nhường đường.",
+        "Giảm tốc độ, đi sát lề đường bên trái để nhường đường."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 97,
+      "q": "Khi đang lái xe, phía trước có một xe Cảnh sát giao thông không phát tín hiệu ưu tiên, người lái xe có được phép vượt hay không?",
+      "options": [
+        "Không được vượt.",
+        "Được phép vượt ở phần đường dành cho người đi bộ qua đường.",
+        "Được vượt khi bảo đảm an toàn."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 98,
+      "q": "Khi đang lái xe, phía trước có một xe cứu thương đang phát tín hiệu ưu tiên, người lái xe có được phép vượt hay không?",
+      "options": [
+        "Không được vượt.",
+        "Được vượt khi đang đi trên cầu.",
+        "Được phép vượt khi đi qua nơi giao nhau có ít phương tiện cùng tham gia giao thông.",
+        "Được vượt khi bảo đảm an toàn."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 99,
+      "q": "Khi tới đường ngang không có người gác, chắn đường bộ, chuông, đèn tín hiệu, người tham gia giao thông đường bộ phải làm gì để bảo đảm an toàn?",
+      "options": [
+        "Dừng lại về bên phải đường của mình, trước vạch dừng xe và quan sát hai phía, khi không có phương tiện giao thông đường sắt tới mới được đi qua.",
+        "Quan sát hai phía, khi không có phương tiện giao thông đường sắt tới thì nhanh chóng đi qua.",
+        "Dừng lại khoảng cách tối thiểu 3 mét tính từ ray đường sắt gần nhất, khi không có phương tiện giao thông đường sắt tới thì nhanh chóng đi qua."
+      ],
+      "answer": 0,
+      "image": null
+    }
+  ],
+  "tinh-huong": [
+    {
+      "sourceNumber": 486,
+      "q": "Theo hướng mũi tên, xe nào chấp hành đúng quy tắc giao thông?",
+      "options": [
+        "Xe khách, xe tải, xe mô tô.",
+        "Xe tải, xe mô tô.",
+        "Chỉ xe con."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 487,
+      "q": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe tải, xe khách, xe con, xe mô tô.",
+        "Xe tải, xe mô tô, xe khách, xe con.",
+        "Xe khách, xe tải, xe con, xe mô tô.",
+        "Xe mô tô, xe khách, xe tải, xe con."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-487.webp"
+    },
+    {
+      "sourceNumber": 488,
+      "q": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe con, xe tải, xe khách.",
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe khách, xe con, xe tải.",
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách, xe con.",
+        "Xe con, xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 489,
+      "q": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe tải, xe công an đi làm nhiệm vụ khẩn cấp, xe khách, xe con.",
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe khách, xe con, xe tải.",
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe con, xe tải, xe khách.",
+        "Xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách, xe con."
+      ],
+      "answer": 3,
+      "image": "/src/assets/gplx/questions/cau-489.webp"
+    },
+    {
+      "sourceNumber": 490,
+      "q": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe tải, xe con, xe mô tô.",
+        "Xe con, xe tải, xe mô tô.",
+        "Xe mô tô, xe con, xe tải.",
+        "Xe con, xe mô tô, xe tải."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 491,
+      "q": "Xe nào phải nhường đường trong trường hợp này?",
+      "options": [
+        "Xe con.",
+        "Xe tải."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-491.webp"
+    },
+    {
+      "sourceNumber": 492,
+      "q": "Trường hợp này xe nào được quyền đi trước?",
+      "options": [
+        "Xe mô tô.",
+        "Xe con."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 493,
+      "q": "Thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe con (A), xe cứu thương đi làm nhiệm vụ cấp cứu, xe con (B).",
+        "Xe cứu thương đi làm nhiệm vụ cấp cứu, xe con (B), xe con (A).",
+        "Xe con (B), xe con (A), xe cứu thương đi làm nhiệm vụ cấp cứu."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-493.webp"
+    },
+    {
+      "sourceNumber": 494,
+      "q": "Thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe cứu thương đi làm nhiệm vụ cấp cứu, xe chữa cháy đi làm nhiệm vụ chữa cháy, xe con.",
+        "Xe chữa cháy đi làm nhiệm vụ chữa cháy, xe cứu thương đi làm nhiệm vụ cấp cứu, xe con.",
+        "Xe cứu thương đi làm nhiệm vụ cấp cứu, xe con, xe chữa cháy đi làm nhiệm vụ chữa cháy."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 495,
+      "q": "Xe nào được quyền đi trước trong trường hợp này?",
+      "options": [
+        "Xe mô tô.",
+        "Xe cứu thương đi làm nhiệm vụ cấp cứu."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-495.webp"
+    },
+    {
+      "sourceNumber": 496,
+      "q": "Theo hướng mũi tên, xe nào phải nhường đường đi cuối cùng qua nơi giao nhau này?",
+      "options": [
+        "Xe khách.",
+        "Xe tải.",
+        "Xe con."
+      ],
+      "answer": 0,
+      "image": null
+    },
+    {
+      "sourceNumber": 497,
+      "q": "Theo hướng mũi tên, xe nào phải nhường đường là đúng quy tắc giao thông?",
+      "options": [
+        "Xe con.",
+        "Xe tải."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-497.webp"
+    },
+    {
+      "sourceNumber": 498,
+      "q": "Xe nào được quyền đi trước trong trường hợp này?",
+      "options": [
+        "Xe công an đi làm nhiệm vụ khẩn cấp.",
+        "Xe chữa cháy đi làm nhiệm vụ chữa cháy."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 499,
+      "q": "Theo tín hiệu đèn, xe nào được phép đi?",
+      "options": [
+        "Xe con và xe khách.",
+        "Xe mô tô."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-499.webp"
+    },
+    {
+      "sourceNumber": 500,
+      "q": "Theo tín hiệu đèn, xe nào đi là đúng quy tắc giao thông?",
+      "options": [
+        "Xe khách, xe mô tô.",
+        "Xe con, xe tải.",
+        "Xe tải, xe mô tô."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 501,
+      "q": "Trong trường hợp này xe nào được quyền đi trước?",
+      "options": [
+        "Xe công an đi làm nhiệm vụ khẩn cấp.",
+        "Xe quân sự đi làm nhiệm vụ khẩn cấp."
+      ],
+      "answer": 1,
+      "image": "/src/assets/gplx/questions/cau-501.webp"
+    },
+    {
+      "sourceNumber": 502,
+      "q": "Theo tín hiệu đèn, xe tải đi theo hướng nào là đúng quy tắc giao thông?",
+      "options": [
+        "Hướng 2, 3, 4.",
+        "Chỉ hướng 1.",
+        "Hướng 1 và 2.",
+        "Hướng 3 và 4."
+      ],
+      "answer": 1,
+      "image": null
+    },
+    {
+      "sourceNumber": 503,
+      "q": "Các xe đi theo hướng mũi tên, những xe nào vi phạm quy tắc giao thông?",
+      "options": [
+        "Xe khách, xe tải, xe mô tô.",
+        "Xe tải, xe con, xe mô tô.",
+        "Xe khách, xe con, xe mô tô."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-503.webp"
+    },
+    {
+      "sourceNumber": 504,
+      "q": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "options": [
+        "Xe khách, xe tải, xe mô tô, xe con.",
+        "Xe con, xe khách, xe tải, xe mô tô.",
+        "Xe mô tô, xe tải, xe khách, xe con.",
+        "Xe mô tô, xe tải, xe con, xe khách."
+      ],
+      "answer": 2,
+      "image": null
+    },
+    {
+      "sourceNumber": 505,
+      "q": "Trong trường hợp này xe nào đỗ vi phạm quy tắc giao thông?",
+      "options": [
+        "Xe tải.",
+        "Xe con và mô tô.",
+        "Cả ba xe.",
+        "Xe con và xe tải."
+      ],
+      "answer": 0,
+      "image": "/src/assets/gplx/questions/cau-505.webp"
+    }
+  ]
+}
