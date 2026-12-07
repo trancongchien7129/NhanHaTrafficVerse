@@ -1,12 +1,15 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock, ListChecks, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ListChecks, MapPin } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import { toast } from "sonner";
 
 import { LessonVisual } from "@/components/learning/LessonVisual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LESSONS, getLesson } from "@/data/lessons";
 import { getQuiz } from "@/data/quizzes";
+import { useAuth } from "@/hooks/use-auth";
+import { useLessonProgress } from "@/hooks/use-study-progress";
 
 export const Route = createFileRoute("/learning/$slug")({
   loader: ({ params }) => {
@@ -40,6 +43,18 @@ function LessonPage() {
   const prev = LESSONS[idx - 1];
   const next = LESSONS[idx + 1];
   const quiz = l.quizId ? getQuiz(l.quizId) : null;
+  const { user } = useAuth();
+  const progress = useLessonProgress();
+  const completed = progress.completed.has(l.slug);
+
+  async function toggleComplete() {
+    try {
+      await progress.setComplete(l.slug, !completed);
+      toast.success(completed ? "Đã bỏ đánh dấu hoàn thành" : "Đã lưu bài học vào tiến độ");
+    } catch {
+      toast.error("Chưa lưu được tiến độ", { description: "Hãy thử lại sau khi kiểm tra kết nối." });
+    }
+  }
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10">
@@ -47,9 +62,19 @@ function LessonPage() {
       <p className="label-mono mt-6 text-primary">Bài {idx + 1} / {LESSONS.length}</p>
       <h1 className="mt-2 text-3xl font-semibold md:text-4xl">{l.title}</h1>
       <p className="mt-3 text-muted-foreground md:text-lg">{l.summary}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge variant="signal">{l.level}</Badge>
         <Badge variant="muted"><Clock className="mr-1 h-3 w-3" /> {l.minutes} phút</Badge>
+        {completed && <Badge variant="success"><CheckCircle2 className="mr-1 h-3 w-3" /> Đã hoàn thành</Badge>}
+      </div>
+      <div className="mt-5">
+        {user ? (
+          <Button variant={completed ? "subtle" : "signal"} disabled={progress.saving} onClick={() => void toggleComplete()}>
+            <CheckCircle2 /> {progress.saving ? "Đang lưu…" : completed ? "Bỏ đánh dấu đã học" : "Đánh dấu đã học xong"}
+          </Button>
+        ) : (
+          <p className="text-sm text-muted-foreground"><Link to="/login" search={{ redirect: `/learning/${l.slug}` }} className="text-primary">Đăng nhập</Link> để đánh dấu bài đã học và lưu tiến độ.</p>
+        )}
       </div>
 
       <section className="mt-8" aria-label="Ghi nhớ nhanh">

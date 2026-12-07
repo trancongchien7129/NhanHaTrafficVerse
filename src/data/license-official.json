@@ -223,21 +223,25 @@
       "sourceNumber": 301,
       "q": "Biển nào cấm các loại xe cơ giới đi vào, trừ xe máy hai bánh, xe gắn máy và các loại xe ưu tiên theo quy định?",
       "options": [
-        "Biển 1. 3. Biển 1 và biển 3.",
-        "Biển 2. 4. Cả ba biển."
+        "Biển 1.",
+        "Biển 2.",
+        "Biển 1 và biển 3.",
+        "Cả ba biển."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-301.webp"
     },
     {
       "sourceNumber": 302,
       "q": "Biển nào cấm xe ô tô tải?",
       "options": [
-        "Cả ba biển. 3. Biển 1 và biển 3.",
-        "Biển 2 và biển 3. 4. Biển 1 và biển 2."
+        "Cả ba biển.",
+        "Biển 2 và biển 3.",
+        "Biển 1 và biển 3.",
+        "Biển 1 và biển 2."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-302.webp"
     },
     {
       "sourceNumber": 303,
@@ -260,7 +264,7 @@
         "Biển 2 và biển 3."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-304.webp"
     },
     {
       "sourceNumber": 305,
@@ -271,7 +275,7 @@
         "Cả hai biển."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-305.webp"
     },
     {
       "sourceNumber": 306,
@@ -294,7 +298,7 @@
         "Cả ba biển."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-307.webp"
     },
     {
       "sourceNumber": 308,
@@ -306,7 +310,7 @@
         "Biển 2 và biển 3."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-308.webp"
     },
     {
       "sourceNumber": 309,
@@ -329,7 +333,7 @@
         "Biển 2 và biển 3."
       ],
       "answer": 3,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-310.webp"
     },
     {
       "sourceNumber": 311,
@@ -340,7 +344,7 @@
         "Cả hai biển."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-311.webp"
     },
     {
       "sourceNumber": 312,
@@ -362,7 +366,7 @@
         "Cả hai biển."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-313.webp"
     },
     {
       "sourceNumber": 314,
@@ -373,7 +377,7 @@
         "Cả hai biển."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-314.webp"
     },
     {
       "sourceNumber": 315,
@@ -395,7 +399,7 @@
         "Cả hai biển."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-316.webp"
     },
     {
       "sourceNumber": 317,
@@ -407,7 +411,7 @@
         "Cả ba biển."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-317.webp"
     },
     {
       "sourceNumber": 318,
@@ -431,7 +435,7 @@
         "Biển 1 và biển 3."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-319.webp"
     },
     {
       "sourceNumber": 320,
@@ -443,7 +447,7 @@
         "Biển 1 và biển 3."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-320.webp"
     }
   ],
   "nhuong-duong": [
@@ -681,7 +685,7 @@
         "Chỉ xe con."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-486.webp"
     },
     {
       "sourceNumber": 487,
@@ -705,7 +709,7 @@
         "Xe con, xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-488.webp"
     },
     {
       "sourceNumber": 489,
@@ -729,7 +733,7 @@
         "Xe con, xe mô tô, xe tải."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-490.webp"
     },
     {
       "sourceNumber": 491,
@@ -749,7 +753,7 @@
         "Xe con."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-492.webp"
     },
     {
       "sourceNumber": 493,
@@ -771,7 +775,7 @@
         "Xe cứu thương đi làm nhiệm vụ cấp cứu, xe con, xe chữa cháy đi làm nhiệm vụ chữa cháy."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-494.webp"
     },
     {
       "sourceNumber": 495,
@@ -792,7 +796,7 @@
         "Xe con."
       ],
       "answer": 0,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-496.webp"
     },
     {
       "sourceNumber": 497,
@@ -812,7 +816,7 @@
         "Xe chữa cháy đi làm nhiệm vụ chữa cháy."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-498.webp"
     },
     {
       "sourceNumber": 499,
@@ -833,7 +837,7 @@
         "Xe tải, xe mô tô."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-500.webp"
     },
     {
       "sourceNumber": 501,
@@ -855,7 +859,7 @@
         "Hướng 3 và 4."
       ],
       "answer": 1,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-502.webp"
     },
     {
       "sourceNumber": 503,
@@ -878,7 +882,7 @@
         "Xe mô tô, xe tải, xe con, xe khách."
       ],
       "answer": 2,
-      "image": null
+      "image": "/src/assets/gplx/questions/cau-504.webp"
     },
     {
       "sourceNumber": 505,

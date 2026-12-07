@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Check, RotateCcw, Trophy, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { BookOpen, Check, RotateCcw, Save, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/common/states";
@@ -11,7 +11,9 @@ import { Progress } from "@/components/ui/progress";
 import { getLesson } from "@/data/lessons";
 import { PASS_RATIO, QUIZZES, getQuiz, passMark, scoreQuiz } from "@/data/quizzes";
 import { useAuth } from "@/hooks/use-auth";
+import { useStudyAttempts } from "@/hooks/use-study-progress";
 import { supabase } from "@/integrations/supabase/client";
+import { bestAttempts, parseAnswerDraft } from "@/lib/study";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/quiz")({
@@ -30,26 +32,6 @@ export const Route = createFileRoute("/quiz")({
   component: QuizPage,
 });
 
-type Attempt = { quiz_id: string; score: number; total: number; created_at: string };
-
-function useMyAttempts() {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: ["quiz_attempts", user?.id],
-    enabled: !!user,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("quiz_attempts")
-        .select("quiz_id,score,total,created_at")
-        .eq("user_id", user!.id)
-        .order("created_at", { ascending: false })
-        .limit(100);
-      if (error) throw error;
-      return (data ?? []) as Attempt[];
-    },
-  });
-}
-
 function QuizPage() {
   const { id } = Route.useSearch();
   const quiz = id ? getQuiz(id) : null;
@@ -62,12 +44,8 @@ function QuizPage() {
 
 function QuizList({ unknownId }: { unknownId: boolean }) {
   const { user } = useAuth();
-  const attempts = useMyAttempts();
-  const best = new Map<string, Attempt>();
-  for (const a of attempts.data ?? []) {
-    const b = best.get(a.quiz_id);
-    if (!b || a.score / a.total > b.score / b.total) best.set(a.quiz_id, a);
-  }
+  const attempts = useStudyAttempts();
+  const best = bestAttempts(attempts.data ?? []);
   return (
     <>
       <PageHeader
@@ -112,10 +90,26 @@ function QuizRunner({ quizId }: { quizId: string }) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => quiz.questions.map(() => null));
   const [done, setDone] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [loadedDraftKey, setLoadedDraftKey] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const result = scoreQuiz(quiz, answers);
   const answered = answers.filter((a) => a !== null).length;
   const total = quiz.questions.length;
+  const storageKey = `nhanha:draft:quiz:${user?.id ?? "guest"}:${quiz.id}`;
+
+  useEffect(() => {
+    const saved = parseAnswerDraft(window.localStorage.getItem(storageKey), total);
+    setAnswers(saved ?? quiz.questions.map(() => null));
+    setDone(false);
+    setLoadedDraftKey(storageKey);
+    // Reload the draft when the account changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storageKey, total]);
+
+  useEffect(() => {
+    if (loadedDraftKey !== storageKey || done) return;
+    window.localStorage.setItem(storageKey, JSON.stringify(answers));
+  }, [answers, done, loadedDraftKey, storageKey]);
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -129,6 +123,7 @@ function QuizRunner({ quizId }: { quizId: string }) {
       return;
     }
     setDone(true);
+    window.localStorage.removeItem(storageKey);
     if (user) {
       const { error } = await supabase.from("quiz_attempts").insert({
         user_id: user.id, quiz_id: quiz.id, score: result.score, total: result.total, answers,
@@ -145,6 +140,7 @@ function QuizRunner({ quizId }: { quizId: string }) {
     setAnswers(quiz.questions.map(() => null));
     setDone(false);
     setAttempt((n) => n + 1);
+    window.localStorage.removeItem(storageKey);
   }
 
   return (
@@ -176,9 +172,9 @@ function QuizRunner({ quizId }: { quizId: string }) {
         </div>
       ) : (
         <div className="sticky top-16 z-10 -mx-4 mt-6 bg-background/90 px-4 py-3 backdrop-blur">
-          <div className="flex items-center justify-between text-sm">
+          <div className="flex items-center justify-between gap-3 text-sm">
             <span className="label-mono">Đã trả lời</span>
-            <span className="font-mono">{answered}/{total}</span>
+            <span className="inline-flex items-center gap-2 font-mono"><Save className="h-3.5 w-3.5 text-muted-foreground" />{answered}/{total}</span>
           </div>
           <Progress value={(answered / total) * 100} className="mt-2 h-1.5" />
         </div>

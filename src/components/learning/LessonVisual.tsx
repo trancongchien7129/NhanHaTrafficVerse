@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Bike, CircleDot, Cog, Eye, Footprints, Hand, HardHat, Link2, Timer, Users } from "lucide-react";
+import { BatteryCharging, Bike, CircleDot, CloudRain, Cog, Eye, Footprints, Hand, HardHat, Lightbulb, Link2, Timer, Users } from "lucide-react";
 
 /** A small illustrated summary shown at the top of each lesson. Pure SVG/markup, no extra libraries. */
 export function LessonVisual({ slug }: { slug: string }) {

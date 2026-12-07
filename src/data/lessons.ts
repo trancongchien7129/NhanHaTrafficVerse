@@ -238,6 +238,79 @@ Là những vùng quanh xe mà người lái **không nhìn thấy** dù đã nh
 
 Nhìn lại sơ đồ phía trên: vùng tô đỏ là nơi tài xế không nhìn thấy em. Hãy luôn ở ngoài các vùng đó.`,
   },
+  {
+    slug: "xe-dap-dien-va-xe-may-dien",
+    title: "Xe đạp điện, xe máy điện an toàn",
+    level: "Cơ bản",
+    minutes: 7,
+    summary: "Kiểm tra xe, đội mũ, xử lý pin và tham gia giao thông có chủ động.",
+    keyPoints: [
+      "Người lái và người ngồi sau đều đội mũ bảo hiểm, cài quai đúng cách.",
+      "Không dùng điện thoại, không buông tay và không tăng tốc đột ngột.",
+      "Sạc pin đúng bộ sạc, nơi khô thoáng; dừng sạc khi pin hoặc sạc nóng bất thường.",
+    ],
+    quizId: "xe-dien",
+    mapQuery: "Trường học",
+    localContext: "Xe đạp điện và xe máy điện là phương tiện quen thuộc trên đường đến trường. Hãy cùng người thân chọn tuyến ít xe lớn và có chỗ dừng an toàn.",
+    body: `## Trước mỗi chuyến đi
+
+- Kiểm tra **hai phanh**, lốp, đèn, còi và gương nếu xe có trang bị.
+- Đội **mũ bảo hiểm đúng cỡ, cài quai** cho cả người lái và người ngồi sau.
+- Để giày dép gọn gàng, không để dây giày hoặc áo dài vướng vào bánh, xích xe.
+- Pin, dây sạc hoặc bộ sạc có dấu hiệu nứt, phồng, cháy sờn thì **không tiếp tục sử dụng**; nhờ người lớn đưa đến nơi bảo hành.
+
+## Điều khiển có chủ động
+
+Xe điện có thể tăng tốc nhanh và ít phát tiếng động, nên người khác đôi khi không nhận ra xe đang đến gần. Hãy tăng tốc từ từ, đi đúng phần đường, giữ khoảng cách và giảm tốc trước cổng trường, chợ, ngõ giao.
+
+**Không vừa lái vừa dùng điện thoại.** Nếu cần nghe máy hoặc xem đường, tìm vị trí an toàn ngoài luồng xe, dừng hẳn rồi mới sử dụng.
+
+## Sạc và bảo quản pin
+
+1. Dùng bộ sạc phù hợp theo hướng dẫn của nhà sản xuất.
+2. Sạc ở nơi khô, thoáng, tránh nắng gắt và vật dễ cháy; không chặn lối thoát.
+3. Không tự ý đấu, thay hoặc sửa pin. Ngắt điện và báo người lớn khi có mùi khét, khói hoặc nhiệt độ bất thường.
+
+## Tình huống cần ghi nhớ
+
+Khi xe phía trước phanh gấp, không chỉ nhìn vào đuôi xe. Duy trì khoảng cách đủ để quan sát hai bên và phanh từ từ. Khi trời mưa, mặt đường trơn làm quãng đường dừng xe dài hơn — giảm tốc sớm thay vì phanh gấp sát chướng ngại vật.`,
+  },
+  {
+    slug: "duong-mua-va-tam-nhin-han-che",
+    title: "Đi trong mưa, sương mù và ban đêm",
+    level: "Nâng cao",
+    minutes: 8,
+    summary: "Nhận biết giới hạn tầm nhìn và điều chỉnh tốc độ, khoảng cách, ánh sáng.",
+    keyPoints: [
+      "Giảm tốc và tăng khoảng cách vì mặt đường ướt khiến xe khó dừng hơn.",
+      "Không đi vào vùng nước chưa biết độ sâu, dòng chảy hoặc vật cản bên dưới.",
+      "Giúp người khác nhìn thấy mình bằng đèn, áo sáng màu và vật phản quang.",
+    ],
+    quizId: "thoi-tiet-xau",
+    mapQuery: "Tuyến đường",
+    localContext: "Đường thôn, đường đê có thể thiếu ánh sáng và bị che bởi cây, nhà hoặc ngõ giao. Khi tầm nhìn hạn chế, cần đi chậm hơn cả khi con đường rất quen thuộc.",
+    body: `## Vì sao đường quen vẫn cần thận trọng?
+
+Mưa, sương và bóng tối làm giảm khả năng nhìn biển báo, người đi bộ và miệng cống. Mặt đường ướt cũng làm lốp giảm độ bám. **Đường quen không có nghĩa là không có bất ngờ.**
+
+## Ba việc phải điều chỉnh
+
+- **Tốc độ:** chậm hơn để có thời gian nhận ra và xử lý chướng ngại vật.
+- **Khoảng cách:** xa hơn xe phía trước, tránh phanh gấp và chuyển hướng đột ngột.
+- **Khả năng được nhìn thấy:** bật đèn phù hợp, mặc áo sáng màu hoặc dùng vật phản quang; giữ gương, kính chắn sạch.
+
+## Khi gặp nước ngập
+
+Không tự đi hoặc lái xe vào vùng nước khi chưa biết độ sâu, dòng chảy và tình trạng mặt đường bên dưới. Nước có thể che miệng cống, hố hoặc vật sắc nhọn. Hãy dừng ở nơi cao, khô, quan sát và xin hướng dẫn của người có trách nhiệm.
+
+## Khi không thể tiếp tục an toàn
+
+Chọn nơi dừng ngoài luồng xe, không che khuất ngõ giao hay tầm nhìn của người khác. Bật đèn cảnh báo nếu xe có, gọi người thân hoặc lực lượng hỗ trợ khi cần. **Không cố đi tiếp chỉ vì sợ trễ giờ.**
+
+## Sau chuyến đi mưa
+
+Kiểm tra phanh, lốp và đèn ở nơi an toàn. Nếu phanh hoạt động khác thường, không tiếp tục tự đi; nhờ người lớn hoặc cơ sở sửa chữa kiểm tra.`,
+  },
 ];
 
 export function getLesson(slug: string) {

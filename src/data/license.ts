@@ -1,5 +1,14 @@
-/** Driving-licence (GPLX) theory course: signs, rules and basic situations. Teaching summary, not the official question bank. */
-export type LicenseQuestion = { q: string; options: string[]; answer: number; explain: string };
+import officialQuestions from "@/data/license-official.json";
+
+/** Driving-licence (GPLX) theory course: signs, rules and basic situations. */
+export type LicenseQuestion = {
+  q: string;
+  options: string[];
+  answer: number;
+  explain: string;
+  sourceNumber?: number;
+  image?: string;
+};
 export type LicenseChapter = { id: string; title: string; summary: string; points: { title: string; text: string }[]; quiz: LicenseQuestion[] };
 
 export const LICENSE_CHAPTERS: LicenseChapter[] = [
@@ -72,5 +81,48 @@ export const LICENSE_CHAPTERS: LicenseChapter[] = [
 ];
 
 export function scoreLicense(chapter: LicenseChapter, picks: (number | null)[]) {
-  return chapter.quiz.reduce((n, q, i) => n + (picks[i] === q.answer ? 1 : 0), 0);
+  return scoreLicenseQuestions(chapter.quiz, picks);
 }
+
+export function scoreLicenseQuestions(questions: LicenseQuestion[], picks: (number | null)[]) {
+  return questions.reduce((n, q, i) => n + (picks[i] === q.answer ? 1 : 0), 0);
+}
+
+type OfficialQuestion = {
+  sourceNumber: number;
+  q: string;
+  options: string[];
+  answer: number;
+  image: string | null;
+};
+
+const OFFICIAL = officialQuestions as Record<string, OfficialQuestion[]>;
+const questionImages = import.meta.glob("../assets/gplx/questions/*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+export const LICENSE_QUESTION_SOURCE = "https://trungtamgdnnlaixedaiphuc.hcm.edu.vn/hoat-dong-chuyen-mon/bo-600-cau-hoi-dung-de-sat-hach-lai-xe-co-gioi-duong-bo/ctmb/97156/529622";
+
+/** Twenty official questions per chapter, retaining the source question number and original illustration. */
+export function getLicensePractice(chapterId: string): LicenseQuestion[] {
+  return (OFFICIAL[chapterId] ?? []).map((question) => {
+    const path = question.image?.replace("/src/assets/", "../assets/");
+    const image = path ? questionImages[path] : undefined;
+    const correctOption = question.options[question.answer] ?? "";
+    return {
+      q: question.q,
+      options: question.options,
+      answer: question.answer,
+      sourceNumber: question.sourceNumber,
+      explain: `Theo đáp án của câu ${question.sourceNumber} trong bộ 600 câu sát hạch lái xe: “${correctOption}”`,
+      ...(image ? { image } : {}),
+    };
+  });
+}
+
+export const LICENSE_PRACTICE_TOTAL = LICENSE_CHAPTERS.reduce(
+  (total, chapter) => total + getLicensePractice(chapter.id).length,
+  0,
+);

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { LessonVisual } from "./LessonVisual";
+import { OfficialSignLibrary } from "./OfficialSignLibrary";
 
 /** Picture aids for the GPLX course. Signs use real-world sign colours so learners recognise them on the road. */
 const RED = "#d7261e", BLUE = "#1f5fbf", YEL = "#f6c400", WH = "#ffffff", BK = "#111111";
@@ -89,22 +90,7 @@ function SignCard({ s }: { s: Sign }) {
 }
 
 function SignGallery() {
-  return (
-    <div className="space-y-5">
-      {GROUPS.map((g) => (
-        <figure key={g.title} className="panel p-5">
-          <figcaption>
-            <p className="label-mono text-primary">{g.title}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{g.note}</p>
-          </figcaption>
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {g.signs.map((s) => <SignCard key={s.code} s={s} />)}
-          </ul>
-        </figure>
-      ))}
-      <p className="text-xs text-muted-foreground">Hình minh hoạ đơn giản theo QCVN 41:2024/BGTVT, dùng để ôn tập; hình chính thức xem trong quy chuẩn.</p>
-    </div>
-  );
+  return <OfficialSignLibrary />;
 }
 
 function Car({ x, y, rot, color, label }: { x: number; y: number; rot: number; color: string; label: string }) {

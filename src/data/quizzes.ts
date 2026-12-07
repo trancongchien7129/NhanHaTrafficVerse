@@ -192,6 +192,38 @@ export const QUIZZES: Quiz[] = [
       },
     ],
   },
+  {
+    id: "xe-dien",
+    title: "Xe đạp điện, xe máy điện an toàn",
+    description: "Mũ bảo hiểm, kiểm tra xe, sử dụng pin và xử lý tình huống.",
+    lessonSlug: "xe-dap-dien-va-xe-may-dien",
+    questions: [
+      { q: "Ai phải đội mũ bảo hiểm khi đi xe đạp điện?", options: ["Chỉ người lái", "Người lái và người ngồi sau", "Chỉ người đi đường xa", "Chỉ khi trời mưa"], answer: 1, explain: "Cả người điều khiển và người được chở trên xe đạp điện đều phải đội mũ bảo hiểm, cài quai đúng cách." },
+      { q: "Việc nào cần làm trước chuyến đi?", options: ["Kiểm tra phanh, lốp, đèn", "Tháo gương cho xe nhẹ", "Xả bớt hơi lốp", "Buông tay thử xe"], answer: 0, explain: "Phanh, lốp và đèn hoạt động tốt giúp em kiểm soát xe và được người khác nhìn thấy." },
+      { q: "Cần xem bản đồ trên điện thoại khi đang lái xe, em nên làm gì?", options: ["Cầm điện thoại bằng một tay", "Đi thật chậm rồi xem", "Dừng ở nơi an toàn ngoài luồng xe rồi xem", "Nhờ xe bên cạnh xem giúp"], answer: 2, explain: "Chỉ sử dụng điện thoại sau khi đã dừng hẳn tại vị trí an toàn, không gây cản trở giao thông." },
+      { q: "Khi mặt đường ướt, khoảng cách với xe trước nên thay đổi thế nào?", options: ["Tăng khoảng cách", "Giảm khoảng cách", "Đi sát để tránh nước", "Không cần thay đổi"], answer: 0, explain: "Đường ướt làm quãng đường phanh dài hơn nên cần thêm không gian để dừng an toàn." },
+      { q: "Cách sạc pin nào phù hợp?", options: ["Dùng mọi bộ sạc có cùng đầu cắm", "Sạc trên đống quần áo", "Dùng bộ sạc phù hợp, nơi khô thoáng", "Sạc chặn lối thoát"], answer: 2, explain: "Bộ sạc phù hợp và nơi khô thoáng, xa vật dễ cháy giúp giảm nguy cơ cháy nổ." },
+      { q: "Pin có dấu hiệu phồng và nóng bất thường, em phải làm gì?", options: ["Tiếp tục sạc cho đầy", "Tự tháo sửa pin", "Ngừng sử dụng, báo người lớn và nhờ nơi chuyên môn kiểm tra", "Để pin cạnh vật dễ cháy"], answer: 2, explain: "Pin phồng, nóng bất thường có thể nguy hiểm; không tự sửa hoặc tiếp tục sử dụng." },
+      { q: "Vì sao cần giảm tốc trước ngõ giao khi đi xe điện?", options: ["Xe điện ít tiếng động, người khác có thể không nhận ra xe đến gần", "Để pin nhanh đầy", "Để đi sai phần đường", "Không cần giảm tốc"], answer: 0, explain: "Giảm tốc và quan sát giúp em có thời gian phản ứng khi người hoặc xe bất ngờ đi ra từ ngõ." },
+      { q: "Khi buồn ngủ hoặc mệt rõ rệt, lựa chọn an toàn là gì?", options: ["Tăng tốc cho nhanh về", "Dừng nghỉ ở nơi an toàn và báo người thân", "Đeo tai nghe thật to", "Đi giữa đường"], answer: 1, explain: "Mệt mỏi làm giảm khả năng quan sát và phản xạ; cần dừng nghỉ, không cố tiếp tục." },
+    ],
+  },
+  {
+    id: "thoi-tiet-xau",
+    title: "Mưa, sương mù và ban đêm",
+    description: "Tầm nhìn hạn chế, đường ướt, nước ngập và cách được nhìn thấy.",
+    lessonSlug: "duong-mua-va-tam-nhin-han-che",
+    questions: [
+      { q: "Khi trời mưa, người lái xe nên điều chỉnh như thế nào?", options: ["Tăng tốc để nhanh hết mưa", "Giảm tốc, tăng khoảng cách", "Đi sát xe trước", "Phanh gấp liên tục"], answer: 1, explain: "Tầm nhìn và độ bám đường đều giảm, vì vậy cần đi chậm và giữ khoảng cách lớn hơn." },
+      { q: "Trong sương mù dày, cách nào giúp quan sát an toàn hơn?", options: ["Bật đèn phù hợp, giảm tốc và giữ khoảng cách", "Tắt toàn bộ đèn", "Đi sát đuôi xe trước", "Bám theo đèn xe đi quá nhanh"], answer: 0, explain: "Đèn phù hợp giúp nhìn và được nhìn thấy; tốc độ chậm và khoảng cách lớn tạo thời gian xử lý." },
+      { q: "Gặp một đoạn nước ngập chưa biết độ sâu, em nên làm gì?", options: ["Lao nhanh qua", "Đi theo bất kỳ xe nào", "Không đi vào; dừng ở nơi cao, khô và xin hướng dẫn", "Cúi xuống sờ nước giữa dòng xe"], answer: 2, explain: "Nước ngập có thể che hố, miệng cống và vật cản; không được tự ý đi vào khi chưa rõ tình trạng bên dưới." },
+      { q: "Đi bộ vào ban đêm, trang phục nào giúp an toàn hơn?", options: ["Áo tối màu", "Áo sáng màu hoặc có vật phản quang", "Áo trùm kín mặt", "Không cần khác ban ngày"], answer: 1, explain: "Màu sáng và phản quang giúp người lái xe nhận ra người đi bộ sớm hơn." },
+      { q: "Vì sao không nên phanh gấp khi đang vào cua trên đường ướt?", options: ["Xe dễ mất độ bám và trượt", "Phanh sẽ tự hỏng ngay", "Đèn xe sẽ tắt", "Vì luôn bị phạt"], answer: 0, explain: "Nên giảm tốc trước cua; phanh gấp trên mặt đường trơn có thể làm xe mất ổn định." },
+      { q: "Nếu tầm nhìn quá hạn chế để tiếp tục an toàn, em nên làm gì?", options: ["Cố đi thật nhanh", "Dừng tại nơi an toàn ngoài luồng xe và xin hỗ trợ", "Dừng ngay giữa ngã tư", "Đi ngược chiều"], answer: 1, explain: "Khi không thể quan sát đủ, lựa chọn an toàn là dừng đúng nơi và chờ điều kiện tốt hơn hoặc có hỗ trợ." },
+      { q: "Sau khi đi trong mưa, phanh xe có dấu hiệu bất thường, em nên làm gì?", options: ["Tiếp tục đi thật nhanh", "Tự đi tiếp cho phanh khô", "Dừng sử dụng và nhờ người lớn hoặc cơ sở sửa chữa kiểm tra", "Tháo phanh bớt một bên"], answer: 2, explain: "Phanh bất thường cần được kiểm tra; không tiếp tục chuyến đi khi khả năng dừng xe không bảo đảm." },
+      { q: "Câu nào đúng về đường quen khi trời tối?", options: ["Đường quen nên không cần quan sát", "Vẫn phải giảm tốc vì người và vật cản khó nhìn thấy hơn", "Được đi giữa đường", "Chỉ cần bấm còi liên tục"], answer: 1, explain: "Sự quen thuộc không loại bỏ nguy cơ; bóng tối vẫn che khuất người đi bộ, ngõ giao và chướng ngại vật." },
+    ],
+  },
 ];
 
 export function getQuiz(id: string) {
