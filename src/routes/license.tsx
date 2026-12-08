@@ -154,6 +154,13 @@ function Chapter({ ch, best }: { ch: LicenseChapter; best: StudyAttempt | undefi
     if (error) {
       toast.error("Đã chấm điểm nhưng chưa lưu được kết quả", { description: "Hãy kiểm tra kết nối rồi thử nộp lại." });
     } else {
+      const savedAttempt: StudyAttempt = {
+        quiz_id: licenseAttemptId(ch.id),
+        score,
+        total,
+        created_at: new Date().toISOString(),
+      };
+      queryClient.setQueryData<StudyAttempt[]>(["quiz_attempts", user.id], (current) => [savedAttempt, ...(current ?? [])]);
       toast.success("Đã lưu kết quả ôn tập");
       await queryClient.invalidateQueries({ queryKey: ["quiz_attempts", user.id] });
     }

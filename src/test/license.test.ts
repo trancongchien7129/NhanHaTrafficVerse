@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LICENSE_CHAPTERS, getLicensePractice, scoreLicense, scoreLicenseQuestions } from "@/data/license";
+import { ROAD_SIGNS } from "@/data/road-signs";
 
 describe("license quiz scoring", () => {
   it("counts only correct answers", () => {
@@ -43,5 +44,11 @@ describe("official GPLX practice bank", () => {
       "Biển 1.", "Biển 2.", "Biển 1 và biển 3.", "Cả ba biển.",
     ]);
     expect(questions.find((question) => question.sourceNumber === 302)?.options).toHaveLength(4);
+  });
+
+  it("maps all 197 extracted figures to a name, code and bundled image", () => {
+    expect(ROAD_SIGNS).toHaveLength(197);
+    expect(ROAD_SIGNS.every((sign) => sign.name && sign.code && sign.image)).toBe(true);
+    expect(ROAD_SIGNS.find((sign) => sign.id === "B.2")).toMatchObject({ code: "P.102", name: "Cấm đi ngược chiều" });
   });
 });

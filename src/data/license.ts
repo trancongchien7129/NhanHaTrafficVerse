@@ -107,19 +107,24 @@ export const LICENSE_QUESTION_SOURCE = "https://trungtamgdnnlaixedaiphuc.hcm.edu
 
 /** Twenty official questions per chapter, retaining the source question number and original illustration. */
 export function getLicensePractice(chapterId: string): LicenseQuestion[] {
-  return (OFFICIAL[chapterId] ?? []).map((question) => {
-    const path = question.image?.replace("/src/assets/", "../assets/");
-    const image = path ? questionImages[path] : undefined;
-    const correctOption = question.options[question.answer] ?? "";
-    return {
-      q: question.q,
-      options: question.options,
-      answer: question.answer,
-      sourceNumber: question.sourceNumber,
-      explain: `Theo đáp án của câu ${question.sourceNumber} trong bộ 600 câu sát hạch lái xe: “${correctOption}”`,
-      ...(image ? { image } : {}),
-    };
-  });
+  return (OFFICIAL[chapterId] ?? [])
+    .map((question) => {
+      const path = question.image?.replace("/src/assets/", "../assets/");
+      const image = path ? questionImages[path] : undefined;
+      const correctOption = question.options[question.answer] ?? "";
+      const difficulty = (question.image ? 2 : 0) + (question.q.length > 120 ? 1 : 0) + (question.options.some((option) => option.length > 150) ? 1 : 0);
+      const practiceQuestion: LicenseQuestion = {
+        q: question.q,
+        options: question.options,
+        answer: question.answer,
+        sourceNumber: question.sourceNumber,
+        explain: `Theo đáp án của câu ${question.sourceNumber} trong bộ 600 câu sát hạch lái xe: “${correctOption}”`,
+        ...(image ? { image } : {}),
+      };
+      return { difficulty, practiceQuestion };
+    })
+    .sort((a, b) => a.difficulty - b.difficulty || (a.practiceQuestion.sourceNumber ?? 0) - (b.practiceQuestion.sourceNumber ?? 0))
+    .map(({ practiceQuestion }) => practiceQuestion);
 }
 
 export const LICENSE_PRACTICE_TOTAL = LICENSE_CHAPTERS.reduce(
