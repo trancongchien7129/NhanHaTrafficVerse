@@ -98,7 +98,7 @@ function LicensePage() {
   );
 }
 
-function Chapter({ ch, best }: { ch: LicenseChapter; best?: StudyAttempt }) {
+function Chapter({ ch, best }: { ch: LicenseChapter; best: StudyAttempt | undefined }) {
   const questions = useMemo(() => getLicensePractice(ch.id), [ch.id]);
   const total = questions.length;
   const [mode, setMode] = useState<"learn" | "practice">("learn");

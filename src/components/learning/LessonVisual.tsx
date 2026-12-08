@@ -45,6 +45,29 @@ export function LessonVisual({ slug }: { slug: string }) {
       return <TrafficLight />;
     case "diem-mu-xe-lon":
       return <BlindSpot />;
+    case "xe-dap-dien-va-xe-may-dien":
+      return (
+        <Steps
+          title="Xe điện an toàn trước – trong – sau chuyến đi"
+          steps={[
+            { icon: <Bike />, title: "Kiểm tra", text: "Phanh, lốp, đèn và mũ bảo hiểm đều sẵn sàng." },
+            { icon: <Eye />, title: "Quan sát", text: "Đi đúng phần đường, giảm tốc trước ngõ giao." },
+            { icon: <Hand />, title: "Không phân tâm", text: "Dừng ở nơi an toàn mới dùng điện thoại." },
+            { icon: <BatteryCharging />, title: "Sạc đúng cách", text: "Bộ sạc phù hợp, nơi khô thoáng, xa vật dễ cháy." },
+          ]}
+        />
+      );
+    case "duong-mua-va-tam-nhin-han-che":
+      return (
+        <Steps
+          title="Ba điều chỉnh khi tầm nhìn hạn chế"
+          steps={[
+            { icon: <CloudRain />, title: "Đi chậm hơn", text: "Quan sát sớm và xử lý chướng ngại vật kịp lúc." },
+            { icon: <Timer />, title: "Giữ khoảng cách", text: "Mặt đường ướt khiến quãng đường phanh dài hơn." },
+            { icon: <Lightbulb />, title: "Dễ được nhìn thấy", text: "Dùng đèn phù hợp, áo sáng màu và vật phản quang." },
+          ]}
+        />
+      );
     default:
       return null;
   }
