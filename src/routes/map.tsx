@@ -1,9 +1,11 @@
+import { HazardPhoto } from "@/components/map/HazardPhoto";
 import { PlacePhoto } from "@/components/map/PlacePhoto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
+  Camera,
   Crosshair,
   ExternalLink,
   Flag,
@@ -47,6 +49,7 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveColor } from "@/lib/css-var";
+import { createHazardPhotoPath, HAZARD_PHOTO_ACCEPT, HAZARD_PHOTO_BUCKET, hazardPhotoError } from "@/lib/hazard-photos";
 import { visibleHazardsQuery, type HazardReport } from "@/lib/hazards";
 import type { MapController } from "@/lib/map/provider";
 import { normalizeVi } from "@/lib/text";
@@ -654,7 +657,11 @@ function DetailPanel({ feature: f, onClose }: { feature: Feature; onClose: () =>
         <dd className="font-mono text-xs">{f.position[0].toFixed(5)}, {f.position[1].toFixed(5)}</dd>
       </dl>
 
-      <PlacePhoto key={f.id} lat={f.position[0]} lon={f.position[1]} name={f.name} />
+      {f.kind === "hazard" && typeof d.photo_path === "string" ? (
+        <HazardPhoto path={d.photo_path} title={f.name} />
+      ) : (
+        <PlacePhoto key={f.id} lat={f.position[0]} lon={f.position[1]} name={f.name} />
+      )}
       <div className="mt-5 rounded-md border border-border bg-background/40 p-3">
         <p className="label-mono text-primary">Lưu ý an toàn khi đi qua</p>
         <ul className="mt-2 space-y-1.5 text-sm">
@@ -695,10 +702,33 @@ function ReportDialog({ position, onClose, onSubmitted }: { position: LatLng | n
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<string>("crossing");
   const [description, setDescription] = useState("");
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!photo) {
+      setPhotoPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(photo);
+    setPhotoPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
 
   const m = useMutation({
     mutationFn: async () => {
       if (!user || !position) throw new Error("Bạn cần đăng nhập.");
+      let photoPath: string | null = null;
+      if (photo) {
+        const validationError = hazardPhotoError(photo);
+        if (validationError) throw new Error(validationError);
+        photoPath = createHazardPhotoPath(user.id, photo);
+        const { error } = await supabase.storage.from(HAZARD_PHOTO_BUCKET).upload(photoPath, photo, {
+          contentType: photo.type,
+          upsert: false,
+        });
+        if (error) throw new Error("Không tải được ảnh. Hãy thử lại với ảnh JPG, PNG hoặc WebP không quá 5 MB.");
+      }
       const { error } = await supabase.from("hazard_reports").insert({
         user_id: user.id,
         lat: position[0],
@@ -706,13 +736,18 @@ function ReportDialog({ position, onClose, onSubmitted }: { position: LatLng | n
         category,
         title: title.trim(),
         description: description.trim() || null,
+        photo_path: photoPath,
       });
-      if (error) throw error;
+      if (error) {
+        if (photoPath) await supabase.storage.from(HAZARD_PHOTO_BUCKET).remove([photoPath]);
+        throw error;
+      }
     },
     onSuccess: () => {
-      toast.success("Đã gửi báo cáo", { description: "Quản trị viên sẽ xem xét trước khi hiển thị công khai." });
+      toast.success("Đã gửi báo cáo", { description: photo ? "Ảnh và mô tả đã được gửi. Quản trị viên sẽ kiểm tra trước khi hiển thị công khai." : "Quản trị viên sẽ xem xét trước khi hiển thị công khai." });
       setTitle("");
       setDescription("");
+      setPhoto(null);
       onSubmitted();
     },
     onError: (e: Error) => toast.error("Không gửi được báo cáo", { description: e.message }),
@@ -720,7 +755,7 @@ function ReportDialog({ position, onClose, onSubmitted }: { position: LatLng | n
 
   return (
     <Dialog open={!!position} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="border-border bg-surface">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto border-border bg-surface">
         <DialogHeader>
           <DialogTitle>Báo điểm nguy hiểm</DialogTitle>
           <DialogDescription>
@@ -755,9 +790,44 @@ function ReportDialog({ position, onClose, onSubmitted }: { position: LatLng | n
             <Label htmlFor="hz-desc">Mô tả (không bắt buộc)</Label>
             <Textarea id="hz-desc" value={description} maxLength={1000} onChange={(e) => setDescription(e.target.value)} rows={3} />
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="hz-photo">Ảnh hiện trường (không bắt buộc)</Label>
+            <Input
+              id="hz-photo"
+              type="file"
+              accept={HAZARD_PHOTO_ACCEPT}
+              disabled={m.isPending}
+              className="h-auto cursor-pointer py-2 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary-foreground"
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0] ?? null;
+                if (!file) {
+                  setPhoto(null);
+                  return;
+                }
+                const error = hazardPhotoError(file);
+                if (error) {
+                  toast.error("Ảnh chưa phù hợp", { description: error });
+                  event.currentTarget.value = "";
+                  setPhoto(null);
+                  return;
+                }
+                setPhoto(file);
+              }}
+            />
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Camera className="h-3.5 w-3.5" /> JPG, PNG hoặc WebP, tối đa 5 MB. Không gửi ảnh chứa thông tin nhạy cảm.</p>
+            {photoPreview && photo && (
+              <div className="relative overflow-hidden rounded-md border border-border bg-surface-2">
+                <img src={photoPreview} alt="Xem trước ảnh hiện trường sẽ gửi" className="h-40 w-full object-cover" />
+                <div className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+                  <span className="min-w-0 truncate">{photo.name}</span>
+                  <Button type="button" variant="ghost" size="sm" disabled={m.isPending} onClick={() => setPhoto(null)}>Bỏ ảnh</Button>
+                </div>
+              </div>
+            )}
+          </div>
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>Hủy</Button>
-            <Button type="submit" variant="signal" disabled={m.isPending}>{m.isPending ? "Đang gửi…" : "Gửi báo cáo"}</Button>
+            <Button type="button" variant="ghost" disabled={m.isPending} onClick={onClose}>Hủy</Button>
+            <Button type="submit" variant="signal" disabled={m.isPending}>{m.isPending ? (photo ? "Đang tải ảnh và gửi…" : "Đang gửi…") : "Gửi báo cáo"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
