@@ -1,0 +1,16 @@
+.env*
+.git/
+.agent/
+/docs/
+/drizzle/
+/supabase/
+/node_modules/
+/tests/
+/health.html
+/bunfig.toml
+/components.json
+/drizzle.config.ts
+/eslint.config.js
+/tsconfig.json
+/vite.config.ts
+/vitest.config.ts

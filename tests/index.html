@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiểm thử ứng dụng tĩnh</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font: 16px/1.6 system-ui, sans-serif;
+        background: #07111f;
+        color: #f5f8fc;
+      }
+
+      body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      #summary {
+        padding: 12px 16px;
+        border: 1px solid #31506b;
+        border-radius: 8px;
+        background: #14273d;
+        font-weight: 700;
+      }
+
+      #summary[data-result="fail"],
+      #results li[data-result="fail"] {
+        color: #ff9aa2;
+      }
+
+      #summary[data-result="pass"] {
+        color: #7ce8ba;
+      }
+
+      #results {
+        display: grid;
+        gap: 8px;
+        padding-left: 24px;
+      }
+
+      #results li[data-result="pass"] {
+        color: #7ce8ba;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kiểm thử mã JavaScript tĩnh</h1>
+      <p>Chạy trực tiếp trong trình duyệt, không cần Vite hay gói kiểm thử.</p>
+      <p id="summary" role="status" aria-live="polite">Đang chạy kiểm thử…</p>
+      <ol id="results"></ol>
+    </main>
+    <script type="module">
+      import { HAZARD_CATEGORIES } from "../src/data/nhanha.js";
+      import { QUIZZES } from "../src/data/quizzes.js";
+      import {
+        HAZARD_PHOTO_MAX_BYTES,
+        createHazardPhotoPath,
+        getHazardReportValidationErrors,
+      } from "../src/scripts/services/hazard-report-validation.js";
+      import { loadLicenseData, getPassMark, scoreQuestions } from "../src/scripts/services/license-data.js";
+      import { getBestQuizAttempts } from "../src/scripts/services/study-progress.js";
+
+      const results = document.querySelector("#results");
+      const summary = document.querySelector("#summary");
+      const cases = [];
+
+      // Chạy một ca kiểm thử và lưu lại lỗi để hiển thị cuối trang.
+      function testCase(name, callback) {
+        try {
+          callback();
+          cases.push({ name, passed: true });
+        } catch (error) {
+          cases.push({ name, passed: false, error: error.message });
+        }
+      }
+
+      // Dừng ca kiểm thử khi điều kiện kỳ vọng không đúng.
+      function assert(condition, message) {
+        if (!condition) {
+          throw new Error(message);
+        }
+      }
+
+      // Tạo báo cáo nguy hiểm hợp lệ để dùng lại trong các kiểm tra ảnh.
+      function createValidHazardReport(photo) {
+        return {
+          category: HAZARD_CATEGORIES[0]?.id,
+          title: "Đoạn đường cần chú ý",
+          description: "Mặt đường có ổ gà gần khu dân cư.",
+          latitude: 20.55,
+          longitude: 106.1,
+          photo,
+        };
+      }
+
+      // Hiển thị từng kết quả và tổng số ca đạt hoặc không đạt.
+      function renderResults() {
+        let passed = 0;
+        for (const result of cases) {
+          const row = document.createElement("li");
+          row.dataset.result = result.passed ? "pass" : "fail";
+          row.textContent = `${result.passed ? "ĐẠT" : "KHÔNG ĐẠT"} — ${result.name}${result.error ? `: ${result.error}` : ""}`;
+          results.append(row);
+          if (result.passed) passed++;
+        }
+
+        const failed = cases.length - passed;
+        summary.textContent = `${passed}/${cases.length} đạt · ${failed} không đạt`;
+        summary.dataset.result = failed === 0 ? "pass" : "fail";
+        document.title = `${failed === 0 ? "ĐẠT" : "KHÔNG ĐẠT"} — Kiểm thử ứng dụng tĩnh`;
+      }
+
+      // Kiểm tra giới hạn định dạng và dung lượng ảnh báo cáo.
+      for (const type of ["image/jpeg", "image/png", "image/webp"]) {
+        testCase(`Chấp nhận ảnh ${type} ở giới hạn 5 MB`, () => {
+          const report = createValidHazardReport({ type, size: HAZARD_PHOTO_MAX_BYTES });
+          assert(Object.keys(getHazardReportValidationErrors(report)).length === 0, "Ảnh hợp lệ bị từ chối.");
+        });
+      }
+
+      testCase("Từ chối ảnh lớn hơn 5 MB", () => {
+        const report = createValidHazardReport({ type: "image/jpeg", size: HAZARD_PHOTO_MAX_BYTES + 1 });
+        assert(Boolean(getHazardReportValidationErrors(report).photo), "Ảnh quá lớn chưa bị từ chối.");
+      });
+
+      testCase("Từ chối loại tệp không phải ảnh được hỗ trợ", () => {
+        const report = createValidHazardReport({ type: "application/pdf", size: 1000 });
+        assert(Boolean(getHazardReportValidationErrors(report).photo), "Tệp PDF chưa bị từ chối.");
+      });
+
+      testCase("Lưu ảnh dưới thư mục UUID của người gửi", () => {
+        const userId = "5f7686b1-02a9-4f5c-b1aa-cf476b3a32a8";
+        const path = createHazardPhotoPath(userId, "image/webp");
+        assert(/^5f7686b1-02a9-4f5c-b1aa-cf476b3a32a8\/[0-9a-f-]{36}\.webp$/.test(path), "Đường dẫn ảnh sai.");
+      });
+
+      testCase("Từ chối tạo đường dẫn cho loại ảnh không hỗ trợ", () => {
+        let rejected = false;
+        try {
+          createHazardPhotoPath("user-id", "application/pdf");
+        } catch {
+          rejected = true;
+        }
+        assert(rejected, "Loại ảnh không hợp lệ chưa bị từ chối.");
+      });
+
+      // Kiểm tra chọn kết quả theo tỷ lệ điểm và thời gian làm bài.
+      testCase("Giữ điểm tốt nhất và ưu tiên lần mới hơn khi tỷ lệ bằng nhau", () => {
+        const best = getBestQuizAttempts([
+          { quiz_id: "bien-bao", score: 4, total: 6, created_at: "2026-12-01T00:00:00Z" },
+          { quiz_id: "bien-bao", score: 5, total: 6, created_at: "2026-12-02T00:00:00Z" },
+          { quiz_id: "bien-bao", score: 10, total: 12, created_at: "2026-12-03T00:00:00Z" },
+          { quiz_id: "xe-dap", score: 3, total: 6, created_at: "2026-12-03T00:00:00Z" },
+        ]);
+        assert(best.get("bien-bao")?.score === 10, "Không chọn lần làm mới hơn khi điểm bằng tỷ lệ.");
+        assert(best.get("xe-dap")?.score === 3, "Không giữ kết quả của bài kiểm tra khác.");
+      });
+
+      testCase("Bỏ qua kết quả làm bài không hợp lệ", () => {
+        const best = getBestQuizAttempts([
+          { quiz_id: "rong", score: 0, total: 0, created_at: "2026-12-01T00:00:00Z" },
+          { quiz_id: "dung", score: 2, total: 4, created_at: "2026-12-02T00:00:00Z" },
+        ]);
+        assert(!best.has("rong") && best.has("dung"), "Kết quả không hợp lệ vẫn được giữ.");
+      });
+
+      testCase("Mỗi bài ôn an toàn mới có tám câu", () => {
+        for (const quizId of ["xe-dien", "thoi-tiet-xau"]) {
+          const quiz = QUIZZES.find((item) => item.id === quizId);
+          assert(quiz?.questions.length === 8, `Bài ${quizId} không có tám câu.`);
+        }
+      });
+
+      // Tải và kiểm tra dữ liệu GPLX cùng các hàm chấm điểm tĩnh.
+      try {
+        const licenseData = await loadLicenseData();
+        testCase("Có đủ 20 câu nguồn trong mỗi chương GPLX", () => {
+          assert(licenseData.chapters.length === 4, "Số chương GPLX không đúng.");
+          for (const chapter of licenseData.chapters) {
+            const questions = licenseData.questionsByChapter.get(chapter.id);
+            assert(questions?.length === 20, `Chương ${chapter.id} không có đủ 20 câu.`);
+            assert(new Set(questions.map((question) => question.sourceNumber)).size === 20, `Chương ${chapter.id} trùng số câu.`);
+            assert(questions.every((question) => question.options[question.answer]), `Chương ${chapter.id} có đáp án sai.`);
+          }
+        });
+
+        testCase("Giữ hình minh họa cho câu biển báo và tình huống", () => {
+          for (const chapterId of ["bien-bao", "tinh-huong"]) {
+            const questions = licenseData.questionsByChapter.get(chapterId);
+            assert(
+              questions?.every((question) => question.image?.startsWith("data:") || question.image?.includes("cau-")),
+              `Chương ${chapterId} có câu thiếu hình minh họa.`,
+            );
+          }
+        });
+
+        testCase("Giữ bốn đáp án riêng cho câu biển báo 301 và 302", () => {
+          const questions = licenseData.questionsByChapter.get("bien-bao");
+          const question301 = questions?.find((question) => question.sourceNumber === 301);
+          const question302 = questions?.find((question) => question.sourceNumber === 302);
+          assert(
+            JSON.stringify(question301?.options) === JSON.stringify(["Biển 1.", "Biển 2.", "Biển 1 và biển 3.", "Cả ba biển."]),
+            "Câu 301 không còn đủ bốn lựa chọn gốc.",
+          );
+          assert(question302?.options.length === 4, "Câu 302 không còn đủ bốn lựa chọn.");
+        });
+
+        testCase("Giữ đủ 197 biển báo và mã biển B.2", () => {
+          const sign = licenseData.roadSigns.find((item) => item.id === "B.2");
+          assert(licenseData.roadSigns.length === 197, "Số biển báo không phải 197.");
+          assert(sign?.code === "P.102" && sign.name === "Cấm đi ngược chiều", "Dữ liệu biển B.2 sai.");
+        });
+
+        testCase("Chấm điểm chỉ tính đáp án đúng và làm tròn điểm đạt", () => {
+          const questions = licenseData.questionsByChapter.get("luat-co-ban");
+          const correctPicks = questions.map((question) => question.answer);
+          const wrongPicks = questions.map(() => null);
+          assert(scoreQuestions(questions, correctPicks) === questions.length, "Không tính đủ đáp án đúng.");
+          assert(scoreQuestions(questions, wrongPicks) === 0, "Đáp án bỏ trống vẫn được tính điểm.");
+          assert(getPassMark(20) === 16, "Điểm đạt cho 20 câu phải là 16.");
+        });
+
+        testCase("Mỗi câu quiz có lựa chọn và đáp án hợp lệ", () => {
+          assert(QUIZZES.length > 0, "Không có bài kiểm tra.");
+          assert(
+            QUIZZES.every((quiz) =>
+              quiz.questions.every((question) =>
+                question.options.length >= 2 &&
+                Number.isInteger(question.answer) &&
+                Boolean(question.options[question.answer]),
+              ),
+            ),
+            "Có câu hỏi thiếu lựa chọn hoặc đáp án.",
+          );
+        });
+      } catch (error) {
+        cases.push({ name: "Tải dữ liệu GPLX tĩnh", passed: false, error: error.message });
+      }
+
+      renderResults();
+    </script>
+  </body>
+</html>

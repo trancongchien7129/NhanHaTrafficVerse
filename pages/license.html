@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bốn chương ôn GPLX với 80 câu từ bộ 600 câu, hình biển báo, sa hình và giải thích đáp án."
+    />
+    <meta property="og:title" content="Ôn thi giấy phép lái xe" />
+    <meta property="og:description" content="Học biển báo, luật và tình huống với 80 câu luyện tập có chấm điểm." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>Ôn thi giấy phép lái xe — Nhân Hà 3D Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <script type="module" src="../src/scripts/pages/license.js"></script>
+  </head>
+  <body data-page="license" data-site-root="/">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="page-main license-page" id="main-content">
+      <header class="page-intro">
+        <p class="page-kicker">Ôn GPLX · Hạng B</p>
+        <h1 class="page-title">Học lý thuyết giấy phép lái xe</h1>
+        <p class="page-lead" data-license-intro></p>
+      </header>
+
+      <section class="license-overview" aria-label="Thông tin lưu tiến độ">
+        <div>
+          <p class="license-overview-label">TIẾN ĐỘ CỦA BẠN</p>
+          <h2 data-license-study-status>Đang kiểm tra đăng nhập…</h2>
+          <p data-license-study-message role="status" aria-live="polite">Đang tải kết quả ôn tập.</p>
+          <p data-license-study-summary hidden></p>
+          <a class="button button-secondary" href="/login/?redirect=%2Flicense" data-license-login hidden>Đăng nhập để lưu kết quả</a>
+        </div>
+        <span class="license-chapter-count" data-license-count></span>
+      </section>
+
+      <div class="license-layout">
+        <nav class="license-chapter-nav" aria-label="Các chương ôn GPLX" data-license-chapters></nav>
+        <section class="license-chapter-content" aria-live="polite" data-license-chapter></section>
+      </div>
+
+      <section class="license-error" role="alert" data-license-error hidden>
+        <h2>Không tải được dữ liệu ôn GPLX.</h2>
+        <p>Hãy kiểm tra kết nối rồi tải lại trang.</p>
+        <p data-license-error-detail></p>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

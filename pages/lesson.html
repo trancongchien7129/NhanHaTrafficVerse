@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bài học an toàn giao thông." />
+    <meta property="og:title" content="Bài học" />
+    <meta property="og:description" content="Bài học an toàn giao thông." />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <title>Bài học — Nhân Hà 3D Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <script type="module" src="../src/scripts/pages/lesson.js"></script>
+  </head>
+  <body data-page="lesson" data-site-root="/">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="page-main lesson-page" id="main-content">
+      <article data-lesson-content hidden>
+        <a class="lesson-back" href="/learning/">← Tất cả bài học</a>
+        <p class="lesson-position" data-lesson-position></p>
+        <header class="lesson-header">
+          <h1 class="page-title" data-lesson-title></h1>
+          <p class="page-lead" data-lesson-summary></p>
+          <div class="lesson-meta" data-lesson-meta></div>
+        </header>
+
+        <section class="lesson-keypoints" aria-label="Ghi nhớ nhanh">
+          <p class="lesson-section-label">GHI NHỚ NHANH</p>
+          <ol data-lesson-keypoints></ol>
+        </section>
+
+        <div data-lesson-visual></div>
+        <aside class="lesson-local" data-lesson-local hidden>
+          <div>
+            <p class="lesson-local-label">LIÊN HỆ ĐỊA PHƯƠNG · NHÂN HÀ</p>
+            <p class="lesson-local-text" data-lesson-local-text></p>
+          </div>
+          <a class="button button-secondary" data-lesson-map hidden>Xem trên bản đồ</a>
+        </aside>
+
+        <section class="lesson-body markdown-body" aria-label="Nội dung bài học" data-lesson-body></section>
+        <section class="lesson-progress" aria-label="Tiến độ bài học">
+          <p class="lesson-progress-message" data-lesson-progress-message role="status" aria-live="polite">Đang kiểm tra đăng nhập…</p>
+          <button class="button button-secondary" type="button" data-lesson-progress-toggle hidden></button>
+          <a class="button button-secondary" data-lesson-progress-login hidden>Đăng nhập để lưu tiến độ</a>
+        </section>
+        <section class="lesson-quiz" data-lesson-quiz hidden>
+          <div>
+            <p class="lesson-section-label">KIỂM TRA KIẾN THỨC</p>
+            <h2 data-lesson-quiz-title></h2>
+            <p data-lesson-quiz-description></p>
+          </div>
+          <a class="button button-primary" data-lesson-quiz-link>Làm bài kiểm tra</a>
+        </section>
+
+        <nav class="lesson-navigation" aria-label="Chuyển bài học" data-lesson-navigation></nav>
+      </article>
+      <section class="lesson-not-found" data-lesson-not-found hidden>
+        <h1>Không tìm thấy bài học.</h1>
+        <p>Đường dẫn này không khớp với bài học nào.</p>
+        <a class="button button-primary" href="/learning/">← Tất cả bài học</a>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

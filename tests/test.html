@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiểm thử tiện ích dùng chung</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font: 16px/1.6 system-ui, sans-serif;
+        background: #07111f;
+        color: #f5f8fc;
+      }
+
+      body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      #summary {
+        padding: 12px 16px;
+        border: 1px solid #31506b;
+        border-radius: 8px;
+        background: #14273d;
+        font-weight: 700;
+      }
+
+      #summary[data-result="fail"] {
+        border-color: #ef6672;
+        color: #ff9aa2;
+      }
+
+      #summary[data-result="pass"] {
+        border-color: #56d6a0;
+        color: #7ce8ba;
+      }
+
+      #results {
+        display: grid;
+        gap: 8px;
+        padding-left: 24px;
+      }
+
+      #results li[data-result="pass"] {
+        color: #7ce8ba;
+      }
+
+      #results li[data-result="fail"] {
+        color: #ff9aa2;
+      }
+
+      #dom-test {
+        margin-top: 24px;
+      }
+
+      .feedback,
+      .notification-stack {
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kiểm thử module dùng chung</h1>
+      <p>Chạy trực tiếp trong trình duyệt, không cần công cụ build.</p>
+      <p id="summary" role="status" aria-live="polite">Đang chạy kiểm thử…</p>
+      <ol id="results"></ol>
+      <div id="dom-test"></div>
+    </main>
+    <script type="module">
+      import {
+        getQueryParam,
+        normalizeInternalUrl,
+        parseQuery,
+        safeInternalRedirect,
+        setQueryParams,
+      } from "../src/scripts/services/url.js";
+      import {
+        renderEmpty,
+        renderError,
+        renderLoading,
+        showNotification,
+      } from "../src/scripts/components/feedback.js";
+
+      const results = document.querySelector("#results");
+      const summary = document.querySelector("#summary");
+      const domTarget = document.querySelector("#dom-test");
+      const cases = [];
+
+      function test(name, callback) {
+        try {
+          callback();
+          cases.push({ name, passed: true });
+        } catch (error) {
+          cases.push({ name, passed: false, error: error.message });
+        }
+      }
+
+      function assertEqual(actual, expected) {
+        if (actual !== expected) {
+          throw new Error(`Mong đợi ${JSON.stringify(expected)}, nhận ${JSON.stringify(actual)}`);
+        }
+      }
+
+      function assertThrows(callback, ErrorType) {
+        try {
+          callback();
+        } catch (error) {
+          if (error instanceof ErrorType) return;
+          throw error;
+        }
+        throw new Error(`Mong đợi lỗi ${ErrorType.name}`);
+      }
+
+      test("Đọc query, giải mã giá trị và giữ tham số lặp", () => {
+        const query = parseQuery("?q=Nh%C3%A2n+H%C3%A0&tag=a&tag=b");
+        assertEqual(query.get("q"), "Nhân Hà");
+        assertEqual(query.getAll("tag").join(","), "a,b");
+        assertEqual(getQueryParam("missing", "?q=map"), null);
+      });
+
+      test("Chuẩn hóa đường dẫn nội bộ, query và hash", () => {
+        assertEqual(normalizeInternalUrl("learning/lesson?slug=xe-dap#body"), "/learning/lesson?slug=xe-dap#body");
+      });
+
+      test("Từ chối URL ngoài và trả về redirect dự phòng", () => {
+        assertEqual(safeInternalRedirect("https://example.com/steal", "/map?q=local"), "/map?q=local");
+        assertEqual(safeInternalRedirect("https:example.com"), "/");
+      });
+
+      test("Từ chối URL bắt đầu bằng // kể cả có khoảng trắng", () => {
+        assertEqual(safeInternalRedirect("  //evil.example/path  ", "/login"), "/login");
+        assertEqual(normalizeInternalUrl("//evil.example/path"), null);
+      });
+
+      test("Chặn javascript: và dấu gạch chéo ngược", () => {
+        assertEqual(safeInternalRedirect("javascript:alert(1)"), "/");
+        assertEqual(safeInternalRedirect("\\\\evil.example/path"), "/");
+      });
+
+      test("Không nhận fallback ngoài làm giá trị thay thế", () => {
+        assertEqual(safeInternalRedirect("//evil.example", "https://evil.example"), "/");
+      });
+
+      test("Cập nhật query, xóa giá trị null và giữ hash", () => {
+        const result = setQueryParams("/map?q=old&layer=all#focus", {
+          q: "Nhân Hà",
+          layer: "school",
+          unused: null,
+        });
+        const url = new URL(result, "https://trafficverse.invalid");
+        assertEqual(url.pathname, "/map");
+        assertEqual(url.searchParams.get("q"), "Nhân Hà");
+        assertEqual(url.searchParams.get("layer"), "school");
+        assertEqual(url.searchParams.has("unused"), false);
+        assertEqual(url.hash, "#focus");
+      });
+
+      test("Từ chối URL ngoài và giá trị query không hợp lệ khi cập nhật", () => {
+        assertThrows(() => setQueryParams("https://example.com", {}), TypeError);
+        assertThrows(() => setQueryParams("/map", { q: { nested: true } }), TypeError);
+      });
+
+      test("Hiển thị loading, lỗi có nút thử lại và trạng thái rỗng", () => {
+        let retried = false;
+        const loading = renderLoading(domTarget);
+        assertEqual(loading.getAttribute("role"), "status");
+        assertEqual(loading.dataset.feedback, "loading");
+
+        const error = renderError(domTarget, "Lỗi tải.", {
+          retryLabel: "Thử lại",
+          onRetry: () => { retried = true; },
+        });
+        error.querySelector("button").click();
+        assertEqual(error.getAttribute("role"), "alert");
+        assertEqual(retried, true);
+
+        const empty = renderEmpty(domTarget, "Không có kết quả.");
+        assertEqual(empty.dataset.feedback, "empty");
+        assertEqual(empty.textContent, "Không có kết quả.");
+      });
+
+      test("Thông báo dùng text an toàn và có thể đóng", () => {
+        showNotification("<b>không được render HTML</b>", { duration: 0 });
+        const stack = document.querySelector("[data-notification-stack]");
+        const notification = stack.querySelector(".notification");
+        assertEqual(notification.querySelector("b"), null);
+        assertEqual(notification.querySelector(".notification__message").textContent, "<b>không được render HTML</b>");
+        notification.querySelector("button").click();
+        assertEqual(document.querySelector("[data-notification-stack]"), null);
+      });
+
+      let passed = 0;
+      for (const result of cases) {
+        const row = document.createElement("li");
+        row.dataset.result = result.passed ? "pass" : "fail";
+        row.textContent = `${result.passed ? "ĐẠT" : "KHÔNG ĐẠT"} — ${result.name}${result.error ? `: ${result.error}` : ""}`;
+        results.append(row);
+        if (result.passed) passed++;
+      }
+
+      const failed = cases.length - passed;
+      summary.textContent = `${passed}/${cases.length} đạt · ${failed} không đạt`;
+      summary.dataset.result = failed === 0 ? "pass" : "fail";
+      document.title = `${failed === 0 ? "ĐẠT" : "KHÔNG ĐẠT"} — Kiểm thử tiện ích`;
+    </script>
+  </body>
+</html>

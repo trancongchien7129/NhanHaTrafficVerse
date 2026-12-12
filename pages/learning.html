@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bài học an toàn giao thông, bài kiểm tra có giải thích và theo dõi tiến độ cho học sinh."
+    />
+    <meta property="og:title" content="Trung tâm học tập an toàn giao thông" />
+    <meta property="og:description" content="Học, ôn và kiểm tra kiến thức giao thông gắn với địa phương." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>Học tập — Nhân Hà 3D Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <script type="module" src="../src/scripts/pages/learning.js"></script>
+  </head>
+  <body data-page="learning" data-site-root="/">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="page-main learning-page" id="main-content">
+      <header class="page-intro">
+        <p class="page-kicker">Học tập</p>
+        <h1 class="page-title">Trung tâm học tập</h1>
+        <p class="page-lead" data-lesson-intro></p>
+      </header>
+
+      <section class="learning-progress" aria-label="Tiến độ học tập">
+        <div>
+          <p class="learning-progress-label">HÀNH TRÌNH CỦA BẠN</p>
+          <p class="learning-progress-status">Trạng thái: <strong data-learning-status>Đang kiểm tra đăng nhập…</strong></p>
+          <p class="learning-progress-note" data-learning-message role="status" aria-live="polite">Đang tải tiến độ học tập.</p>
+        </div>
+        <a class="button button-secondary" href="/login/?redirect=%2Flearning" data-learning-login hidden>Đăng nhập</a>
+      </section>
+
+      <section class="learning-grid" data-lesson-list aria-label="Danh sách bài học"></section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Khám phá trường học, tuyến đường và nút giao xã Nhân Hà trên bản đồ tương tác."
+    />
+    <title>Bản đồ số Nhân Hà | Nhân Hà Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <link rel="stylesheet" href="../src/styles/map.css" />
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="../src/scripts/pages/site.js"></script>
+    <script type="module" src="../src/scripts/pages/map.js"></script>
+  </head>
+  <body data-page="map" data-site-root="/">
+    <a class="skip-link" href="#map-canvas">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="map-layout" id="main-content">
+      <button class="map-backdrop" type="button" data-map-backdrop="false" aria-label="Đóng bảng tìm kiếm"></button>
+      <aside class="map-sidebar" id="map-sidebar" aria-label="Tìm kiếm và địa điểm">
+        <div class="map-sidebar-heading">
+          <div>
+            <p class="map-kicker">Bản đồ địa phương</p>
+            <h1>Khám phá Nhân Hà</h1>
+          </div>
+          <button class="map-icon-button map-sidebar-close" type="button" data-close-sidebar aria-label="Đóng tìm kiếm và bộ lọc">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <p class="map-intro">Tìm trường học, tuyến đường và những nút giao quen thuộc.</p>
+        </div>
+
+        <div class="map-filters">
+          <label class="map-search">
+            <span class="map-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            </span>
+            <span class="visually-hidden">Tìm địa điểm</span>
+            <input
+              type="search"
+              name="q"
+              placeholder="Tìm trường, chợ, tuyến đường…"
+              autocomplete="off"
+              data-map-search
+            />
+            <button type="button" class="map-search-clear" data-clear-search aria-label="Xóa nội dung tìm kiếm" hidden>&times;</button>
+          </label>
+
+          <section class="map-filter-section" aria-labelledby="category-title">
+            <h2 class="map-section-label" id="category-title">Danh mục</h2>
+            <div class="map-category-list" data-category-filters></div>
+          </section>
+
+          <section class="map-filter-section" aria-labelledby="area-title">
+            <h2 class="map-section-label" id="area-title">Khu vực</h2>
+            <div class="map-area-list" data-area-filters></div>
+            <p class="map-area-note" data-area-note hidden></p>
+          </section>
+        </div>
+
+        <section class="map-results" aria-labelledby="results-title">
+          <div class="map-results-heading">
+            <h2 class="map-section-label" id="results-title">Địa điểm</h2>
+            <span class="map-result-count" data-result-count aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="map-empty" data-empty-results hidden>
+            <p>Không tìm thấy địa điểm phù hợp.</p>
+            <button type="button" class="map-text-button" data-reset-filters>Xóa tìm kiếm và bộ lọc</button>
+          </div>
+          <ul class="map-result-list" data-map-results></ul>
+          <section class="map-hazard-status" aria-labelledby="hazard-reports-title">
+            <h2 class="map-section-label" id="hazard-reports-title">Báo cáo nguy hiểm đã duyệt</h2>
+            <p data-hazard-status data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+              Báo cáo sẽ tải khi bản đồ sẵn sàng.
+            </p>
+          </section>
+        </section>
+
+        <div class="map-data-note">
+          <p><strong>Dữ liệu học tập</strong> · Ranh giới, đường và địa điểm từ OpenStreetMap; một số trường học được bổ sung từ nguồn công khai.</p>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+        </div>
+      </aside>
+
+      <section class="map-stage" aria-label="Bản đồ xã Nhân Hà">
+        <div class="map-canvas" id="map-canvas" role="region" aria-label="Bản đồ tương tác xã Nhân Hà"></div>
+        <div class="map-loading" data-map-loading role="status">
+          <span class="map-spinner" aria-hidden="true"></span>
+          <span>Đang tải bản đồ và dữ liệu địa phương…</span>
+        </div>
+        <div class="map-error" data-map-error role="alert" hidden>
+          <strong>Chưa thể tải bản đồ</strong>
+          <span data-map-error-message></span>
+          <button class="map-text-button" type="button" data-retry-map>Thử tải lại</button>
+        </div>
+
+        <div class="map-toolbar" aria-label="Điều khiển bản đồ">
+          <button
+            class="map-control map-filter-toggle"
+            type="button"
+            data-open-sidebar
+            aria-controls="map-sidebar"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+            </span>
+            Tìm & lọc
+          </button>
+
+          <button class="map-control map-report-open" type="button" data-open-report>
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"></circle></svg>
+            </span>
+            Báo cáo
+          </button>
+          <button class="map-control map-report-cancel-pick" type="button" data-cancel-report-location hidden>
+            Hủy chọn vị trí
+          </button>
+
+          <details class="map-layer-menu">
+            <summary class="map-control">
+              <span aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></svg>
+              </span>
+              Lớp bản đồ
+            </summary>
+            <div class="map-layer-popover">
+              <label><input type="checkbox" data-layer-boundary checked /> Ranh giới xã</label>
+              <label><input type="checkbox" data-layer-local checked /> Đường dân sinh</label>
+              <label><input type="checkbox" data-layer-labels checked /> Tên địa điểm</label>
+              <fieldset>
+                <legend>Nền bản đồ</legend>
+                <label><input type="radio" name="map-base" value="dark" checked /> Tối</label>
+                <label><input type="radio" name="map-base" value="light" /> Sáng</label>
+                <label><input type="radio" name="map-base" value="satellite" /> Vệ tinh</label>
+              </fieldset>
+            </div>
+          </details>
+
+          <button class="map-control map-locate" type="button" data-locate>
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path></svg>
+            </span>
+            Vị trí của tôi
+          </button>
+        </div>
+
+        <p class="map-status" data-map-status role="status" aria-live="polite" aria-atomic="true"></p>
+        <aside class="map-detail" data-map-detail aria-label="Thông tin địa điểm" hidden>
+          <button class="map-icon-button map-detail-close" type="button" data-close-detail aria-label="Đóng thông tin địa điểm">&times;</button>
+          <div data-map-detail-content></div>
+        </aside>
+        <p class="map-disclaimer">Bản đồ phục vụ học tập, không thay thế dữ liệu giao thông chính thức.</p>
+
+        <dialog class="map-report-dialog" data-report-dialog aria-labelledby="map-report-title">
+          <form class="map-report-form" data-report-form novalidate>
+            <div class="map-report-heading">
+              <div>
+                <p class="map-kicker">Chia sẻ để mọi người cùng an toàn</p>
+                <h2 id="map-report-title">Báo cáo điểm nguy hiểm</h2>
+              </div>
+              <button class="map-icon-button" type="button" data-close-report aria-label="Đóng biểu mẫu">&times;</button>
+            </div>
+            <p class="map-report-intro">Báo cáo sẽ được kiểm tra trước khi hiển thị công khai trên bản đồ.</p>
+
+            <label class="map-report-field" for="report-category">
+              <span>Danh mục <span aria-hidden="true">*</span></span>
+              <select id="report-category" name="category" required aria-describedby="report-category-error">
+                <option value="">Chọn loại nguy hiểm</option>
+              </select>
+              <span class="map-report-error" id="report-category-error" data-report-error="category"></span>
+            </label>
+
+            <label class="map-report-field" for="report-title">
+              <span>Tiêu đề <span aria-hidden="true">*</span></span>
+              <input
+                id="report-title"
+                name="title"
+                type="text"
+                minlength="3"
+                maxlength="120"
+                required
+                autocomplete="off"
+                aria-describedby="report-title-hint report-title-error"
+              />
+              <span class="map-report-hint" id="report-title-hint">Từ 3 đến 120 ký tự.</span>
+              <span class="map-report-error" id="report-title-error" data-report-error="title"></span>
+            </label>
+
+            <label class="map-report-field" for="report-description">
+              <span>Mô tả <span aria-hidden="true">*</span></span>
+              <textarea
+                id="report-description"
+                name="description"
+                rows="4"
+                maxlength="1000"
+                required
+                aria-describedby="report-description-hint report-description-error"
+              ></textarea>
+              <span class="map-report-hint" id="report-description-hint">Mô tả điều cần chú ý, tối đa 1.000 ký tự.</span>
+              <span class="map-report-error" id="report-description-error" data-report-error="description"></span>
+            </label>
+
+            <fieldset class="map-report-location">
+              <legend>Vị trí <span aria-hidden="true">*</span></legend>
+              <p class="map-report-hint" data-report-location-status>Nhập tọa độ hoặc chọn một điểm trên bản đồ.</p>
+              <button class="map-report-pick" type="button" data-pick-report-location>Chọn trên bản đồ</button>
+              <div class="map-report-coordinates">
+                <label class="map-report-field" for="report-latitude">
+                  <span>Vĩ độ</span>
+                  <input
+                    id="report-latitude"
+                    name="latitude"
+                    type="number"
+                    min="20.4"
+                    max="20.7"
+                    step="any"
+                    required
+                    inputmode="decimal"
+                    aria-describedby="report-latitude-error"
+                  />
+                  <span class="map-report-error" id="report-latitude-error" data-report-error="latitude"></span>
+                </label>
+                <label class="map-report-field" for="report-longitude">
+                  <span>Kinh độ</span>
+                  <input
+                    id="report-longitude"
+                    name="longitude"
+                    type="number"
+                    min="106"
+                    max="106.25"
+                    step="any"
+                    required
+                    inputmode="decimal"
+                    aria-describedby="report-longitude-error"
+                  />
+                  <span class="map-report-error" id="report-longitude-error" data-report-error="longitude"></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="map-report-field" for="report-photo">
+              <span>Ảnh hiện trường <span class="map-report-optional">(không bắt buộc)</span></span>
+              <input id="report-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="report-photo-hint report-photo-error" />
+              <span class="map-report-hint" id="report-photo-hint">JPEG, PNG hoặc WebP; tối đa 5 MB.</span>
+              <span class="map-report-error" id="report-photo-error" data-report-error="photo"></span>
+            </label>
+
+            <p class="map-report-feedback" data-report-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+            <div class="map-report-actions">
+              <button class="map-report-cancel" type="button" data-close-report>Hủy</button>
+              <button class="map-report-submit" type="submit" data-report-submit>Gửi báo cáo</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

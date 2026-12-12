@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Giới thiệu dự án giáo dục an toàn giao thông cho học sinh xã Nhân Hà, Ninh Bình: mục tiêu, tính năng, nguồn dữ liệu."
+    />
+    <meta property="og:title" content="Giới thiệu dự án Nhân Hà 3D Trafficverse" />
+    <meta property="og:description" content="Dự án giáo dục an toàn giao thông ứng dụng bản đồ số." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>Giới thiệu — Nhân Hà 3D Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <script type="module" src="../src/scripts/pages/site.js"></script>
+  </head>
+  <body data-page="about" data-site-root="/">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="page-main about-page" id="main-content">
+      <header class="page-intro">
+        <p class="page-kicker">Giới thiệu</p>
+        <h1 class="page-title">Về dự án Nhân Hà 3D Trafficverse</h1>
+        <p class="page-lead">Biến những tuyến đường quen thuộc thành không gian học tập an toàn.</p>
+      </header>
+
+      <section class="about-section" aria-labelledby="about-commune">
+        <h2 id="about-commune">Xã Nhân Hà</h2>
+        <p>
+          Xã Nhân Hà (tỉnh Ninh Bình) được thành lập từ Nhân Thịnh, Nhân Mỹ, Xuân Khê theo
+          Nghị quyết số 1674/NQ-UBTVQH15, có hiệu lực từ 01/07/2025. Diện tích 23,98 km²,
+          dân số 24.535 người.
+        </p>
+      </section>
+
+      <section class="about-cards" aria-label="Thông tin về dự án">
+        <article class="about-card">
+          <h2>Vấn đề thực tiễn</h2>
+          <ul>
+            <li>Nhiều học sinh tự đi xe đạp, xe đạp điện đến trường qua Quốc lộ 38B, đường tỉnh và đường đê có xe tải lưu thông.</li>
+            <li>Các cụm trường nằm gần trục đường chính; giờ tan học đông người và xe cùng lúc.</li>
+            <li>Bài học an toàn giao thông thường chung chung, chưa gắn với chính những con đường các em đi hằng ngày.</li>
+          </ul>
+        </article>
+        <article class="about-card">
+          <h2>Giải pháp công nghệ</h2>
+          <ul>
+            <li>Bản đồ số của xã: trường học, chợ, tuyến đường, nút giao; nút giao nhập vào đường lớn được tô đỏ.</li>
+            <li>Ảnh vệ tinh và liên kết ảnh thực tế (Google Street View) để nhận ra địa điểm quen thuộc.</li>
+            <li>Cộng đồng báo cáo điểm nguy hiểm kèm ảnh; quản trị viên kiểm duyệt trước khi công khai.</li>
+            <li>Bài học, bài kiểm tra và khu ôn thi giấy phép lái xe (biển báo, luật, tình huống).</li>
+          </ul>
+        </article>
+        <article class="about-card">
+          <h2>Giá trị giáo dục</h2>
+          <ul>
+            <li>Học sinh nhận diện được nguy cơ ngay trên tuyến đường mình đi.</li>
+            <li>Giáo viên có công cụ trực quan cho tiết sinh hoạt, ngoại khóa an toàn giao thông.</li>
+            <li>Phụ huynh và người dân cùng tham gia báo cáo, xây dựng cung đường an toàn.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-data">
+        <h2 id="about-data">Nguồn dữ liệu</h2>
+        <div class="data-tier-grid">
+          <article class="data-tier-card">
+            <div class="data-tier-top">
+              <span class="data-tier-icon" aria-hidden="true">▤</span>
+              <span class="data-tier-number">01</span>
+            </div>
+            <h3>Bản đồ nền</h3>
+            <p class="data-tier-source">OpenStreetMap</p>
+            <p>Ranh giới xã, tuyến đường, trường học, chợ, trụ sở lấy nguyên từ OpenStreetMap. Dự án không tự sửa tọa độ hay địa giới.</p>
+          </article>
+          <article class="data-tier-card">
+            <div class="data-tier-top">
+              <span class="data-tier-icon data-tier-icon--reference" aria-hidden="true">▣</span>
+              <span class="data-tier-number">02</span>
+            </div>
+            <h3>Tham khảo công khai</h3>
+            <p class="data-tier-source data-tier-source--reference">Danh bạ trường học, báo địa phương</p>
+            <p>Trường học ở Nhân Thịnh và Xuân Khê chưa có trên OpenStreetMap được bổ sung từ danh bạ và báo chí công khai, kèm đường dẫn nguồn. Vị trí là gần đúng.</p>
+          </article>
+          <article class="data-tier-card">
+            <div class="data-tier-top">
+              <span class="data-tier-icon data-tier-icon--derived" aria-hidden="true">⤳</span>
+              <span class="data-tier-number">03</span>
+            </div>
+            <h3>Dự án tổng hợp</h3>
+            <p class="data-tier-source data-tier-source--derived">Tính từ dữ liệu OSM</p>
+            <p>Nút giao được tính tự động từ mạng lưới đường. Mức cần chú ý ước tính theo cấp đường, hình dạng nút giao và trường học, chợ ở gần — không phải số liệu tai nạn.</p>
+          </article>
+          <article class="data-tier-card">
+            <div class="data-tier-top">
+              <span class="data-tier-icon data-tier-icon--verified" aria-hidden="true">✓</span>
+              <span class="data-tier-number">04</span>
+            </div>
+            <h3>Đã xác minh</h3>
+            <p class="data-tier-source data-tier-source--verified">Cộng đồng báo cáo, quản trị viên duyệt</p>
+            <p>Điểm cần chú ý do người dùng gửi (kèm ảnh nếu có) chỉ hiển thị công khai sau khi quản trị viên kiểm tra và duyệt. Dự án không tự tạo điểm nguy hiểm.</p>
+          </article>
+        </div>
+        <ul class="about-notes">
+          <li>Bản đồ nền và đường sá: © OpenStreetMap contributors.</li>
+          <li>Ảnh vệ tinh: © Esri, Maxar, Earthstar Geographics.</li>
+          <li>Trường học ở Nhân Thịnh, Xuân Khê (cũ): tổng hợp từ báo địa phương và danh bạ đơn vị, vị trí gần đúng.</li>
+          <li>Mức chú ý của nút giao được ước tính từ cấp đường và địa điểm xung quanh, không phải số liệu tai nạn.</li>
+        </ul>
+      </section>
+
+      <section class="about-section about-limits" aria-labelledby="about-limits">
+        <h2 id="about-limits">Giới hạn</h2>
+        <p>
+          Nội dung mang tính học tập, không phải dữ liệu chính thức của cơ quan quản lý. Phần ôn giấy phép
+          lái xe là tài liệu tóm tắt, không thay thế bộ đề thi chính thức.
+        </p>
+      </section>
+
+      <nav class="page-actions" aria-label="Khám phá thêm">
+        <a class="button button-primary" href="/map/">Mở bản đồ</a>
+        <a class="button button-secondary" href="/license/">Ôn giấy phép lái xe</a>
+      </nav>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: oklch(0.176 0.033 256.4);
+  --color-surface: oklch(0.218 0.036 251.3);
+  --color-surface-raised: oklch(0.263 0.045 251);
+  --color-text: oklch(0.978 0.01 261.8);
+  --color-muted: oklch(0.711 0.039 252.2);
+  --color-primary: oklch(0.816 0.145 216.5);
+  --color-secondary: oklch(0.599 0.219 259);
+  --color-success: oklch(0.777 0.164 161.7);
+  --color-warning: oklch(0.824 0.149 73.3);
+  --color-danger: oklch(0.691 0.2 18.5);
+  --color-border: oklch(0.816 0.145 216.5 / 14%);
+  --color-input: oklch(0.816 0.145 216.5 / 20%);
+  --color-focus: oklch(0.816 0.145 216.5);
+
+  --content-width: 1120px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --motion-fast: 160ms;
+
+  --color-cat-school: oklch(0.816 0.145 216.5);
+  --color-cat-market: oklch(0.824 0.149 73.3);
+  --color-cat-admin: oklch(0.72 0.17 300);
+  --color-cat-road: oklch(0.599 0.219 259);
+  --color-cat-junction: oklch(0.75 0.17 40);
+  --color-cat-residential: oklch(0.777 0.164 161.7);
+  --color-cat-public: oklch(0.85 0.06 250);
+  --color-cat-hazard: oklch(0.691 0.2 18.5);
+}

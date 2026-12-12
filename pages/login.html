@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Đăng nhập vào Nhân Hà 3D Trafficverse." />
+    <title>Đăng nhập | Nhân Hà Trafficverse</title>
+    <link rel="icon" href="../src/assets/trafficverse-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../src/styles/site.css" />
+    <script type="module" src="../src/scripts/pages/site.js"></script>
+    <script type="module" src="../src/scripts/pages/login.js"></script>
+  </head>
+  <body data-page="login" data-site-root="/">
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div data-site-header></div>
+    <main class="page-main auth-main" id="main-content">
+      <section class="auth-card" aria-labelledby="login-title">
+        <p class="page-kicker">Tài khoản</p>
+        <h1 class="page-title auth-title" id="login-title" data-login-title>Đăng nhập</h1>
+        <p class="auth-description">Lưu tiến độ học tập và kết quả kiểm tra của bạn.</p>
+
+        <form class="auth-form" data-auth-form novalidate>
+          <div class="auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></div>
+
+          <div class="auth-field">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="login-email-error"
+              data-auth-email
+            />
+            <p class="auth-field-error" id="login-email-error" data-field-error="email" hidden></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="login-password">Mật khẩu</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+              aria-describedby="login-password-error"
+              data-auth-password
+            />
+            <p class="auth-field-error" id="login-password-error" data-field-error="password" hidden></p>
+          </div>
+
+          <button class="auth-button auth-button-primary" type="submit" data-auth-submit>
+            Đăng nhập
+          </button>
+        </form>
+
+        <button class="auth-mode-toggle" type="button" data-auth-mode-toggle>
+          Chưa có tài khoản? Đăng ký
+        </button>
+        <div class="auth-divider"><span>Hoặc</span></div>
+        <button class="auth-button auth-button-secondary" type="button" data-auth-google>
+          <span class="auth-google-mark" aria-hidden="true">G</span>
+          Tiếp tục với Google
+        </button>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

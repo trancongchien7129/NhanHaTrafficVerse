@@ -1,26 +1,81 @@
-# Nhanhatrafficverse
+# Nhân Hà Trafficverse
 
-https://www.google.com/maps/place/Nh%C3%A2n+H%C3%A0,+Ninh+B%C3%ACnh,+Vi%E1%BB%87t+Nam/@20.5390007,106.0974406,13z/data=!3m1!4b1!4m6!3m5!1s0x3135c2956cfa99d9:0x5231b47bbc78487d!8m2!3d20.545604!4d106.140451!16s%2Fg%2F11z30dptd7?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D
+Website tĩnh giúp học sinh và người dân tìm hiểu an toàn giao thông trong bối cảnh
+xã Nhân Hà. Ứng dụng dùng HTML, CSS và JavaScript thuần; không cần Node.js, npm,
+Bun, bundler hay bước build để chạy.
 
-This project was built with [Lovable](https://lovable.dev).
+## Chạy khi phát triển
 
-**Live app**: https://nhanhatrafficverse.lovable.app
+1. Mở thư mục dự án trong VS Code.
+2. Cài tiện ích **Live Server** nếu máy chưa có.
+3. Mở `index.html`, bấm chuột phải và chọn **Open with Live Server** (hoặc bấm
+   **Go Live**). Live Server thường mở website tại `http://127.0.0.1:5500`.
+4. Mở `tests/index.html` để chạy các kiểm tra JavaScript trong trình duyệt. `health.html`
+   có các kiểm tra chỉ đọc kết nối Supabase khi cần.
 
-## Build with Lovable
+Live Server phục vụ tệp trực tiếp nhưng không áp dụng rewrite của Vercel. Vì vậy,
+các URL route như `/map`, `/about`, `/learning` và `/learning/<slug>` cần được kiểm
+tra trên bản Preview Vercel.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/cd466d0c-c058-42f5-adde-4291514f2a09).
+## Trang chính
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- `/` — trang chủ
+- `/about/` — giới thiệu dự án
+- `/map/` — bản đồ và báo cáo điểm nguy hiểm
+- `/learning/` và `/learning/<slug>` — bài học
+- `/license/` — ôn GPLX và tra cứu biển báo
+- `/quiz/` — bài kiểm tra
+- `/login/` — đăng nhập và đăng ký
 
-## Development
+Website không có trang quản trị. Báo cáo nguy hiểm được duyệt thủ công trong
+Supabase Dashboard.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Triển khai production
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+Vercel phục vụ tệp tĩnh từ thư mục gốc. Chọn Framework Preset **Other**, để trống
+Build Command và Install Command, dùng `.` làm Output Directory. Các rewrite cho
+trang và bài học nằm trong `vercel.json`.
+
+Xem [hướng dẫn triển khai Vercel](docs/vercel-deployment.md) và
+[checklist kiểm tra Preview](docs/kiem-tra-production.md).
+
+## Supabase
+
+Ứng dụng dùng project Supabase mới do chủ dự án quản lý; không nhập tài khoản hay dữ
+liệu từ project cũ. Tạo project, chạy `supabase/schema.sql`, rồi cập nhật URL và
+khóa public/anon của project trong `src/scripts/config.js`. Không đưa service-role key
+hoặc secret vào trình duyệt, HTML, JavaScript hay tài liệu.
+
+- [Cài đặt Supabase mới](docs/supabase-setup.md)
+- [Cấu hình Google OAuth](docs/google-oauth.md)
+- [Kiểm tra RLS giữa hai tài khoản](docs/kiem-tra-rls.md)
+
+## Cấu trúc thường dùng
+
+```text
+.
+├── index.html                 # Trang chủ
+├── pages/
+│   ├── about.html
+│   ├── learning.html
+│   ├── lesson.html
+│   ├── license.html
+│   ├── login.html
+│   ├── map.html
+│   └── quiz.html              # Các route HTML theo miền chức năng
+├── src/
+│   ├── assets/                # Hình GPLX, biểu tượng và asset mô hình
+│   ├── data/                  # Dữ liệu bài học, quiz, GPLX và bản đồ
+│   ├── scripts/
+│   │   ├── components/        # Thành phần dùng chung
+│   │   ├── pages/             # JavaScript theo trang
+│   │   ├── services/          # Logic và dịch vụ dùng chung
+│   │   └── sim/               # Mô phỏng giao thông
+│   └── styles/                # CSS theo lớp
+├── tests/                     # Trang kiểm thử chạy trực tiếp trong trình duyệt
+├── docs/                      # Tài liệu vận hành
+├── supabase/schema.sql        # Schema Supabase
+└── public/                    # Tệp tĩnh công khai
 ```
+
+Xem [about.md](about.md) để biết thêm về kiến trúc và trạng thái tính năng.
