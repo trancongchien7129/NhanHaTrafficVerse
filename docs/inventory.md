@@ -9,13 +9,16 @@ có cấu hình trong repo không tự chứng minh project dịch vụ producti
 | Đường dẫn | Tệp HTML | Ghi chú |
 |---|---|---|
 | `/` | `index.html` | Trang chủ |
-| `/about/` | `pages/about.html` | Giới thiệu |
-| `/learning/` | `pages/learning.html` | Danh sách bài học |
-| `/learning/<slug>` | `pages/lesson.html` | Vercel rewrite đưa slug vào JavaScript trang |
-| `/license/` | `pages/license.html` | Ôn GPLX |
-| `/login/` | `pages/login.html` | Email và Google OAuth |
-| `/map/` | `pages/map.html` | Bản đồ và báo cáo nguy hiểm |
-| `/quiz/` | `pages/quiz.html` | Bài kiểm tra |
+| `/about.html` | `about.html` | Giới thiệu |
+| `/learning.html` | `learning.html` | Danh sách bài học |
+| `/lesson.html?slug=<slug>` | `lesson.html` | Bài học; Vercel cũng giữ alias `/learning/<slug>` |
+| `/license.html` | `license.html` | Ôn GPLX |
+| `/login.html` | `login.html` | Email và Google OAuth |
+| `/map.html` | `map.html` | Bản đồ và báo cáo nguy hiểm |
+| `/quiz.html` | `quiz.html` | Bài kiểm tra |
+
+Vercel rewrite vẫn cung cấp alias không có đuôi `.html` như `/map` và `/about`.
+Khi dùng Live Server, mở các đường dẫn `.html` ở trên để tránh phụ thuộc rewrite.
 
 Không có trang admin. `tests/index.html` và `health.html` dùng để kiểm tra local; chúng
 được loại khỏi deployment Vercel bằng `.vercelignore`.
@@ -59,8 +62,8 @@ Dashboard. Không có khóa bí mật được ghi trong tài liệu này.
 - `tests/index.html`: bộ kiểm tra JavaScript chạy trực tiếp trong trình duyệt.
 - `docs/kiem-tra-production.md`: checklist cho Preview Vercel.
 
-Live Server phục vụ tệp local nhưng không mô phỏng rewrite `/learning/:slug`; kiểm
-tra đường dẫn sâu trên Preview Vercel.
+Live Server phục vụ trực tiếp các file `.html`; kiểm tra alias `/learning/:slug`
+trên Preview Vercel.
 
 ## 5. Tài nguyên mô phỏng và giới hạn
 

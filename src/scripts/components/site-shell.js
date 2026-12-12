@@ -1,9 +1,9 @@
 const navigationItems = [
-  { label: "Bản đồ", path: "map/", page: "map" },
-  { label: "Học tập", path: "learning/", page: "learning" },
-  { label: "Ôn GPLX", path: "license/", page: "license" },
-  { label: "Kiểm tra", path: "quiz/", page: "quiz" },
-  { label: "Giới thiệu", path: "about/", page: "about" },
+  { label: "Bản đồ", path: "map.html", page: "map" },
+  { label: "Học tập", path: "learning.html", page: "learning" },
+  { label: "Ôn GPLX", path: "license.html", page: "license" },
+  { label: "Kiểm tra", path: "quiz.html", page: "quiz" },
+  { label: "Giới thiệu", path: "about.html", page: "about" },
 ];
 
 export function renderSiteShell() {
@@ -38,7 +38,7 @@ export function renderSiteShell() {
       <nav class="site-nav" id="primary-navigation" aria-label="Điều hướng chính" data-navigation>
         ${navigation}
         <div class="nav-account" data-auth-account>
-          <a class="nav-login" href="${siteRoot}login/"${activeLogin} data-auth-login>Đăng nhập</a>
+          <a class="nav-login" href="${siteRoot}login.html"${activeLogin} data-auth-login>Đăng nhập</a>
           <span class="nav-account-name" data-auth-name hidden></span>
           <button class="nav-login nav-logout" type="button" data-auth-logout hidden>Đăng xuất</button>
           <span class="nav-auth-message" data-auth-message role="status" aria-live="polite" hidden></span>
@@ -135,7 +135,7 @@ function initializeAuthNavigation(header, siteRoot) {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
-      window.location.assign(`${siteRoot}login/`);
+      window.location.assign(`${siteRoot}login.html`);
     } catch (error) {
       console.error("Đăng xuất Supabase thất bại.", error);
       authMessage.textContent = "Không thể đăng xuất. Hãy thử lại.";

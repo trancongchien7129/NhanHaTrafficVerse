@@ -28,7 +28,8 @@ nguy hiểm được duyệt thủ công trong Supabase Dashboard.
 
 ```text
 index.html
-pages/                  # about.html, learning.html, lesson.html, ...
+about.html, learning.html, lesson.html, ...
+license.html, login.html, map.html, quiz.html
 src/
   assets/               # Hình, biểu tượng và manifest mô hình
   data/                 # Dữ liệu JavaScript/JSON tĩnh
@@ -52,8 +53,8 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
    chạy lệnh build.
 2. Mở `tests/index.html` để chạy kiểm tra JavaScript trong trình duyệt.
 3. Dùng `health.html` khi cần kiểm tra chỉ đọc Supabase trên máy local.
-4. Live Server không thực hiện rewrite Vercel. Kiểm tra các route trang và
-   `/learning/<slug>` trên Preview Vercel.
+4. Dùng file `.html` trực tiếp khi chạy Live Server; kiểm tra các alias như `/map`
+   và `/learning/<slug>` trên Preview Vercel.
 
 ## 5. Vercel
 

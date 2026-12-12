@@ -671,7 +671,7 @@ function renderDetail(feature) {
         : renderPlacePhoto(feature)
     }
     <nav class="map-detail-links" aria-label="Liên kết địa điểm">
-      ${lesson ? `<a href="../learning/${encodeURIComponent(lesson[0])}/">Học bài: ${escapeHtml(lesson[1])}</a>` : ""}
+      ${lesson ? `<a href="/lesson.html?slug=${encodeURIComponent(lesson[0])}">Học bài: ${escapeHtml(lesson[1])}</a>` : ""}
       <a href="${streetView}" target="_blank" rel="noreferrer">Ảnh thực tế (Street View)</a>
       <a href="${googleMaps}" target="_blank" rel="noreferrer">Mở trên Google Maps</a>
       ${osmLink}
@@ -848,6 +848,7 @@ async function loadLeaflet() {
 }
 
 async function loadMapData() {
+  const response = await fetch(new URL("../../data/nhanha-osm.json", import.meta.url));
   if (!response.ok) throw new Error(`Không tải được dữ liệu bản đồ (HTTP ${response.status}).`);
   return response.json();
 }
@@ -1011,7 +1012,7 @@ function validateReportForm() {
 
 function showLoginRequiredFeedback() {
   const link = document.createElement("a");
-  link.href = "../login/?redirect=%2Fmap%2F";
+  link.href = "/login.html?redirect=%2Fmap.html";
   link.textContent = "Đăng nhập để gửi báo cáo.";
   elements.reportFeedback.replaceChildren(link);
   elements.reportFeedback.setAttribute("role", "alert");

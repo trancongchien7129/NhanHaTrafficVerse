@@ -13,19 +13,19 @@ Bun, bundler hay bước build để chạy.
 4. Mở `tests/index.html` để chạy các kiểm tra JavaScript trong trình duyệt. `health.html`
    có các kiểm tra chỉ đọc kết nối Supabase khi cần.
 
-Live Server phục vụ tệp trực tiếp nhưng không áp dụng rewrite của Vercel. Vì vậy,
-các URL route như `/map`, `/about`, `/learning` và `/learning/<slug>` cần được kiểm
-tra trên bản Preview Vercel.
+Live Server phục vụ tệp trực tiếp. Dùng `map.html`, `about.html`, `learning.html`,
+`lesson.html?slug=<slug>` và các file `.html` tương ứng khi kiểm thử local. Các URL
+ngắn như `/map`, `/about`, `/learning/<slug>` được Vercel rewrite hỗ trợ trên Preview.
 
 ## Trang chính
 
 - `/` — trang chủ
-- `/about/` — giới thiệu dự án
-- `/map/` — bản đồ và báo cáo điểm nguy hiểm
-- `/learning/` và `/learning/<slug>` — bài học
-- `/license/` — ôn GPLX và tra cứu biển báo
-- `/quiz/` — bài kiểm tra
-- `/login/` — đăng nhập và đăng ký
+- `/about.html` (`/about`) — giới thiệu dự án
+- `/map.html` (`/map`) — bản đồ và báo cáo điểm nguy hiểm
+- `/learning.html` (`/learning`) và `/lesson.html?slug=...` (`/learning/<slug>`) — bài học
+- `/license.html` (`/license`) — ôn GPLX và tra cứu biển báo
+- `/quiz.html` (`/quiz`) — bài kiểm tra
+- `/login.html` (`/login`) — đăng nhập và đăng ký
 
 Website không có trang quản trị. Báo cáo nguy hiểm được duyệt thủ công trong
 Supabase Dashboard.
@@ -55,14 +55,13 @@ hoặc secret vào trình duyệt, HTML, JavaScript hay tài liệu.
 ```text
 .
 ├── index.html                 # Trang chủ
-├── pages/
-│   ├── about.html
-│   ├── learning.html
-│   ├── lesson.html
-│   ├── license.html
-│   ├── login.html
-│   ├── map.html
-│   └── quiz.html              # Các route HTML theo miền chức năng
+├── about.html
+├── learning.html
+├── lesson.html
+├── license.html
+├── login.html
+├── map.html
+├── quiz.html
 ├── src/
 │   ├── assets/                # Hình GPLX, biểu tượng và asset mô hình
 │   ├── data/                  # Dữ liệu bài học, quiz, GPLX và bản đồ
