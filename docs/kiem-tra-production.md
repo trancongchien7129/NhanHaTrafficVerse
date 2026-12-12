@@ -7,7 +7,7 @@ hoặc thông tin cá nhân thật.
 ## Chạy thử trước trên máy local
 
 Mở `index.html` bằng Live Server trong VS Code. Không cần cài package hay chạy lệnh
-build. Có thể mở `tests/index.html` để chạy các kiểm tra JavaScript; trang `health.html`
+build. Có thể mở `tests/test.html` để chạy các kiểm tra JavaScript; trang `health.html`
 chỉ kiểm tra đọc Supabase. Live Server không áp dụng rewrite Vercel cho
 `/learning/<slug>`, nên kiểm tra đường dẫn sâu trên Preview bên dưới.
 

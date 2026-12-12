@@ -83,7 +83,7 @@ function renderQuizList(unknownId) {
   QUIZZES.forEach((item, index) => {
     const link = document.createElement("a");
     link.className = "quiz-card";
-    link.href = `/quiz.html?id=${encodeURIComponent(item.id)}`;
+    link.href = `/pages/quiz.html?id=${encodeURIComponent(item.id)}`;
 
     const number = document.createElement("span");
     number.className = "quiz-card-number";
@@ -127,7 +127,7 @@ function renderQuizList(unknownId) {
   loginPrompt.className = "quiz-notice";
   loginPrompt.hidden = true;
   const login = document.createElement("a");
-  login.href = createLoginUrl("/quiz.html");
+  login.href = createLoginUrl("/pages/quiz.html");
   login.textContent = "Đăng nhập";
   loginPrompt.append(login, document.createTextNode(" để lưu kết quả và xem điểm cao nhất của mình."));
   content.append(studyStatus, loginPrompt, list);
@@ -170,7 +170,7 @@ function renderQuiz(selectedQuiz) {
 
   const backLink = document.createElement("a");
   backLink.className = "quiz-back";
-  backLink.href = "/quiz.html";
+  backLink.href = "/pages/quiz.html";
   backLink.textContent = "← Tất cả bài kiểm tra";
 
   const studyStatus = document.createElement("p");
@@ -323,7 +323,7 @@ function renderQuiz(selectedQuiz) {
     resultNote.textContent = "Đang kiểm tra phiên đăng nhập…";
     const resultLogin = document.createElement("a");
     resultLogin.className = "button button-secondary";
-    resultLogin.href = createLoginUrl(`/quiz.html?id=${encodeURIComponent(selectedQuiz.id)}`);
+    resultLogin.href = createLoginUrl(`/pages/quiz.html?id=${encodeURIComponent(selectedQuiz.id)}`);
     resultLogin.textContent = "Đăng nhập để lưu kết quả";
     resultLogin.hidden = true;
 
@@ -336,7 +336,7 @@ function renderQuiz(selectedQuiz) {
     retry.addEventListener("click", () => window.location.reload());
     const lessonLink = document.createElement("a");
     lessonLink.className = "button button-secondary";
-    lessonLink.href = `/lesson.html?slug=${encodeURIComponent(selectedQuiz.lessonSlug)}`;
+    lessonLink.href = `/pages/lesson.html?slug=${encodeURIComponent(selectedQuiz.lessonSlug)}`;
     lessonLink.textContent = "Ôn lại bài học";
     resultActions.append(retry, lessonLink, resultLogin);
 
@@ -353,7 +353,7 @@ async function loadQuizBest(selectedQuiz, status) {
     if (context.error) throw context.error;
     if (!context.user) {
       const login = document.createElement("a");
-      login.href = createLoginUrl(`/quiz.html?id=${encodeURIComponent(selectedQuiz.id)}`);
+      login.href = createLoginUrl(`/pages/quiz.html?id=${encodeURIComponent(selectedQuiz.id)}`);
       login.textContent = "Đăng nhập";
       status.append(login, document.createTextNode(" để lưu kết quả và xem điểm tốt nhất."));
       status.hidden = false;

@@ -66,7 +66,7 @@ export function getLicenseAttemptId(chapterId) {
 }
 
 export function createLoginUrl(redirectPath) {
-  return `/login/?redirect=${encodeURIComponent(redirectPath)}`;
+  return `/pages/login.html?redirect=${encodeURIComponent(redirectPath)}`;
 }
 
 export function getStudyErrorMessage(error) {

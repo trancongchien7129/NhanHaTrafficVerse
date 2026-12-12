@@ -6,7 +6,7 @@ Nhân Hà Trafficverse là website giáo dục an toàn giao thông lấy xã Nh
 cảnh. Website hiện chạy bằng HTML, CSS và JavaScript thuần; Vercel phục vụ các tệp
 tĩnh, còn Supabase cung cấp đăng nhập và lưu dữ liệu người dùng.
 
-Trang giới thiệu dành cho khách truy cập nằm tại `/about.html` (alias `/about` trên
+Trang giới thiệu dành cho khách truy cập nằm tại `pages/about.html` (alias `/about` trên
 Vercel). Tệp này là ghi chú bàn
 giao kỹ thuật, không phải trang quản trị.
 
@@ -32,8 +32,8 @@ giao kỹ thuật, không phải trang quản trị.
   `src/scripts/`, kiểu hiển thị ở `src/styles/`.
 
 Không có quy trình npm/Bun, Vite, React, Tailwind hay bước đóng gói cho website đang
-chạy. Mở `index.html` bằng Live Server để phát triển; dùng các file `.html` ở thư
-mục gốc để điều hướng local và kiểm tra alias đường dẫn sâu trên Preview Vercel.
+chạy. Mở `index.html` bằng Live Server để phát triển; dùng các file `.html` trong
+`pages/` để điều hướng local và kiểm tra alias đường dẫn sâu trên Preview Vercel.
 
 ## Mô phỏng 3D
 
@@ -45,7 +45,7 @@ và cách tải thư viện phù hợp với kiến trúc tĩnh trước khi tri
 ## Bắt đầu và vận hành
 
 1. Mở thư mục gốc trong VS Code và chạy Live Server trên `index.html`.
-2. Dùng `tests/index.html` để chạy kiểm tra JavaScript trong trình duyệt.
+2. Dùng `tests/test.html` để chạy kiểm tra JavaScript trong trình duyệt.
 3. Tạo project Supabase mới, áp dụng `supabase/schema.sql`, rồi cập nhật cấu hình
    public trong `src/scripts/config.js`.
 4. Kết nối repository với Vercel và kiểm tra Preview trước khi dùng production.

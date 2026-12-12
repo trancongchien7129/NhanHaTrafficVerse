@@ -68,7 +68,7 @@ function initialize(data) {
 
   intro.textContent = `${chapters.length} chương với ${questionTotal} câu từ bộ 600 câu sát hạch, hình biển báo và sa hình gốc. Câu trả lời đang làm được lưu nháp trên thiết bị; đăng nhập để lưu kết quả ôn tập.`;
   count.textContent = `${chapters.length} CHƯƠNG · ${questionTotal} CÂU`;
-  studyLogin.href = createLoginUrl("/license.html");
+  studyLogin.href = createLoginUrl("/pages/license.html");
 
   function getActiveChapter() {
     return chapters.find((chapter) => chapter.id === activeChapterId);
@@ -478,7 +478,7 @@ function initialize(data) {
     );
     if (!studyUser && !resultErrors.has(activeChapterId)) {
       const login = createElement("a", "license-result-login", "Đăng nhập để lưu kết quả");
-      login.href = createLoginUrl("/license.html");
+      login.href = createLoginUrl("/pages/license.html");
       result.append(login);
     }
     return result;

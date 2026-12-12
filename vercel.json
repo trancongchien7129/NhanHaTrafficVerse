@@ -5,12 +5,12 @@
   "installCommand": null,
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/learning/:slug", "destination": "/lesson.html" },
-    { "source": "/map", "destination": "/map.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/quiz", "destination": "/quiz.html" },
-    { "source": "/login", "destination": "/login.html" },
-    { "source": "/license", "destination": "/license.html" },
-    { "source": "/learning", "destination": "/learning.html" }
+    { "source": "/learning/:slug", "destination": "/pages/lesson.html" },
+    { "source": "/map", "destination": "/pages/map.html" },
+    { "source": "/about", "destination": "/pages/about.html" },
+    { "source": "/quiz", "destination": "/pages/quiz.html" },
+    { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/license", "destination": "/pages/license.html" },
+    { "source": "/learning", "destination": "/pages/learning.html" }
   ]
 }

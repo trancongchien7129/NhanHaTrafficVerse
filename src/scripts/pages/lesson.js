@@ -109,7 +109,7 @@ if (!lesson) {
     localContext.hidden = false;
     localText.textContent = lesson.localContext;
     if (lesson.mapQuery) {
-      mapLink.href = `/map.html?q=${encodeURIComponent(lesson.mapQuery)}`;
+      mapLink.href = `/pages/map.html?q=${encodeURIComponent(lesson.mapQuery)}`;
       mapLink.hidden = false;
     }
   }
@@ -129,7 +129,7 @@ async function renderLessonProgress(lessonSlug) {
     throw new Error("Thiếu vùng hiển thị tiến độ bài học.");
   }
 
-  login.href = createLoginUrl(`/lesson.html?slug=${encodeURIComponent(lessonSlug)}`);
+  login.href = createLoginUrl(`/pages/lesson.html?slug=${encodeURIComponent(lessonSlug)}`);
   try {
     const user = await getCurrentStudyUser();
     if (!user) {
@@ -190,7 +190,7 @@ function renderQuiz(quizId) {
 
   title.textContent = quiz.title;
   description.textContent = `${quiz.questions.length} câu hỏi, có giải thích đáp án.`;
-  link.href = `/quiz.html?id=${encodeURIComponent(quiz.id)}`;
+  link.href = `/pages/quiz.html?id=${encodeURIComponent(quiz.id)}`;
   panel.hidden = false;
 }
 
@@ -204,7 +204,7 @@ function renderLessonNavigation(index, target) {
 function createNavigationLink(lessonItem, label, className) {
   const link = document.createElement("a");
   link.className = `lesson-navigation-link ${className}`;
-  link.href = `/lesson.html?slug=${encodeURIComponent(lessonItem.slug)}`;
+  link.href = `/pages/lesson.html?slug=${encodeURIComponent(lessonItem.slug)}`;
 
   const direction = document.createElement("span");
   direction.className = "lesson-section-label";

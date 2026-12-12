@@ -10,22 +10,22 @@ Bun, bundler hay bước build để chạy.
 2. Cài tiện ích **Live Server** nếu máy chưa có.
 3. Mở `index.html`, bấm chuột phải và chọn **Open with Live Server** (hoặc bấm
    **Go Live**). Live Server thường mở website tại `http://127.0.0.1:5500`.
-4. Mở `tests/index.html` để chạy các kiểm tra JavaScript trong trình duyệt. `health.html`
+4. Mở `tests/test.html` để chạy các kiểm tra JavaScript trong trình duyệt. `health.html`
    có các kiểm tra chỉ đọc kết nối Supabase khi cần.
 
-Live Server phục vụ tệp trực tiếp. Dùng `map.html`, `about.html`, `learning.html`,
-`lesson.html?slug=<slug>` và các file `.html` tương ứng khi kiểm thử local. Các URL
-ngắn như `/map`, `/about`, `/learning/<slug>` được Vercel rewrite hỗ trợ trên Preview.
+Live Server phục vụ tệp trực tiếp. Dùng các file trong `pages/`, ví dụ
+`pages/map.html`, `pages/about.html` và `pages/lesson.html?slug=<slug>`. Các URL ngắn
+như `/map`, `/about`, `/learning/<slug>` được Vercel rewrite hỗ trợ trên Preview.
 
 ## Trang chính
 
 - `/` — trang chủ
-- `/about.html` (`/about`) — giới thiệu dự án
-- `/map.html` (`/map`) — bản đồ và báo cáo điểm nguy hiểm
-- `/learning.html` (`/learning`) và `/lesson.html?slug=...` (`/learning/<slug>`) — bài học
-- `/license.html` (`/license`) — ôn GPLX và tra cứu biển báo
-- `/quiz.html` (`/quiz`) — bài kiểm tra
-- `/login.html` (`/login`) — đăng nhập và đăng ký
+- `/pages/about.html` (`/about`) — giới thiệu dự án
+- `/pages/map.html` (`/map`) — bản đồ và báo cáo điểm nguy hiểm
+- `/pages/learning.html` (`/learning`) và `/pages/lesson.html?slug=...` (`/learning/<slug>`) — bài học
+- `/pages/license.html` (`/license`) — ôn GPLX và tra cứu biển báo
+- `/pages/quiz.html` (`/quiz`) — bài kiểm tra
+- `/pages/login.html` (`/login`) — đăng nhập và đăng ký
 
 Website không có trang quản trị. Báo cáo nguy hiểm được duyệt thủ công trong
 Supabase Dashboard.
@@ -55,13 +55,14 @@ hoặc secret vào trình duyệt, HTML, JavaScript hay tài liệu.
 ```text
 .
 ├── index.html                 # Trang chủ
-├── about.html
-├── learning.html
-├── lesson.html
-├── license.html
-├── login.html
-├── map.html
-├── quiz.html
+├── pages/
+│   ├── about.html
+│   ├── learning.html
+│   ├── lesson.html
+│   ├── license.html
+│   ├── login.html
+│   ├── map.html
+│   └── quiz.html
 ├── src/
 │   ├── assets/                # Hình GPLX, biểu tượng và asset mô hình
 │   ├── data/                  # Dữ liệu bài học, quiz, GPLX và bản đồ

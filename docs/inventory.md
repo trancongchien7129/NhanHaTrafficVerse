@@ -9,18 +9,18 @@ có cấu hình trong repo không tự chứng minh project dịch vụ producti
 | Đường dẫn | Tệp HTML | Ghi chú |
 |---|---|---|
 | `/` | `index.html` | Trang chủ |
-| `/about.html` | `about.html` | Giới thiệu |
-| `/learning.html` | `learning.html` | Danh sách bài học |
-| `/lesson.html?slug=<slug>` | `lesson.html` | Bài học; Vercel cũng giữ alias `/learning/<slug>` |
-| `/license.html` | `license.html` | Ôn GPLX |
-| `/login.html` | `login.html` | Email và Google OAuth |
-| `/map.html` | `map.html` | Bản đồ và báo cáo nguy hiểm |
-| `/quiz.html` | `quiz.html` | Bài kiểm tra |
+| `/pages/about.html` | `pages/about.html` | Giới thiệu |
+| `/pages/learning.html` | `pages/learning.html` | Danh sách bài học |
+| `/pages/lesson.html?slug=<slug>` | `pages/lesson.html` | Bài học; Vercel cũng giữ alias `/learning/<slug>` |
+| `/pages/license.html` | `pages/license.html` | Ôn GPLX |
+| `/pages/login.html` | `pages/login.html` | Email và Google OAuth |
+| `/pages/map.html` | `pages/map.html` | Bản đồ và báo cáo nguy hiểm |
+| `/pages/quiz.html` | `pages/quiz.html` | Bài kiểm tra |
 
 Vercel rewrite vẫn cung cấp alias không có đuôi `.html` như `/map` và `/about`.
-Khi dùng Live Server, mở các đường dẫn `.html` ở trên để tránh phụ thuộc rewrite.
+Khi dùng Live Server, mở các file dưới `pages/` để tránh phụ thuộc rewrite.
 
-Không có trang admin. `tests/index.html` và `health.html` dùng để kiểm tra local; chúng
+Không có trang admin. `tests/test.html` và `health.html` dùng để kiểm tra local; chúng
 được loại khỏi deployment Vercel bằng `.vercelignore`.
 
 ## 2. Mã và dữ liệu website
@@ -59,7 +59,7 @@ Dashboard. Không có khóa bí mật được ghi trong tài liệu này.
 - `vercel.json`: Framework Other, không build/install, output thư mục gốc và rewrite
   cho trang tĩnh.
 - `.vercelignore`: loại tài liệu/schema/trang kiểm tra khỏi deployment.
-- `tests/index.html`: bộ kiểm tra JavaScript chạy trực tiếp trong trình duyệt.
+- `tests/test.html`: bộ kiểm tra JavaScript chạy trực tiếp trong trình duyệt.
 - `docs/kiem-tra-production.md`: checklist cho Preview Vercel.
 
 Live Server phục vụ trực tiếp các file `.html`; kiểm tra alias `/learning/:slug`

@@ -671,7 +671,7 @@ function renderDetail(feature) {
         : renderPlacePhoto(feature)
     }
     <nav class="map-detail-links" aria-label="Liên kết địa điểm">
-      ${lesson ? `<a href="/lesson.html?slug=${encodeURIComponent(lesson[0])}">Học bài: ${escapeHtml(lesson[1])}</a>` : ""}
+      ${lesson ? `<a href="/pages/lesson.html?slug=${encodeURIComponent(lesson[0])}">Học bài: ${escapeHtml(lesson[1])}</a>` : ""}
       <a href="${streetView}" target="_blank" rel="noreferrer">Ảnh thực tế (Street View)</a>
       <a href="${googleMaps}" target="_blank" rel="noreferrer">Mở trên Google Maps</a>
       ${osmLink}
@@ -1012,7 +1012,7 @@ function validateReportForm() {
 
 function showLoginRequiredFeedback() {
   const link = document.createElement("a");
-  link.href = "/login.html?redirect=%2Fmap.html";
+  link.href = "/pages/login.html?redirect=%2Fpages%2Fmap.html";
   link.textContent = "Đăng nhập để gửi báo cáo.";
   elements.reportFeedback.replaceChildren(link);
   elements.reportFeedback.setAttribute("role", "alert");

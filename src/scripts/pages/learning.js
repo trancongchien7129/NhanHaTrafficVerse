@@ -29,7 +29,7 @@ if (
 }
 
 description.textContent = `${LESSONS.length} bài học có hình minh họa, tình huống thực hành và ${QUIZZES.length} bài kiểm tra có giải thích. Đánh dấu bài đã học để theo dõi tiến độ.`;
-loginLink.href = createLoginUrl("/learning.html");
+loginLink.href = createLoginUrl("/pages/learning.html");
 
 const completedBadges = new Map();
 const bestScoreBadges = new Map();
@@ -46,7 +46,7 @@ const lessons = document.createDocumentFragment();
 LESSONS.forEach((lesson, index) => {
   const card = document.createElement("a");
   card.className = "learning-card";
-  card.href = `/lesson.html?slug=${encodeURIComponent(lesson.slug)}`;
+  card.href = `/pages/lesson.html?slug=${encodeURIComponent(lesson.slug)}`;
   card.dataset.lessonSlug = lesson.slug;
 
   const top = document.createElement("div");
