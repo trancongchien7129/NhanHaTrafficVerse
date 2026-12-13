@@ -1,4 +1,4 @@
-import { initializeAskWidget } from "./ask-widget.js";
+import { initializeChatWidget } from "./chat.js";
 
 const navigationItems = [
   { label: "Bản đồ", path: "pages/map.html", page: "map" },
@@ -82,7 +82,7 @@ export function renderSiteShell() {
   });
 
   initializeAuthNavigation(header, siteRoot);
-  initializeAskWidget(siteRoot);
+  initializeChatWidget();
 }
 
 function initializeAuthNavigation(header, siteRoot) {
