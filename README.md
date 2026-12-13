@@ -25,16 +25,19 @@ như `/map`, `/about`, `/learning/<slug>` được Vercel rewrite hỗ trợ tr�
 - `/pages/learning.html` (`/learning`) và `/pages/lesson.html?slug=...` (`/learning/<slug>`) — bài học
 - `/pages/license.html` (`/license`) — ôn GPLX và tra cứu biển báo
 - `/pages/quiz.html` (`/quiz`) — bài kiểm tra
+- `/pages/ask.html` (`/ask`) — giao diện hỏi đáp an toàn giao thông (AI chưa kết nối)
 - `/pages/login.html` (`/login`) — đăng nhập và đăng ký
 
 Website không có trang quản trị. Báo cáo nguy hiểm được duyệt thủ công trong
-Supabase Dashboard.
+Supabase Dashboard. Hỏi đáp dùng Vercel Function tại `/api/ask`; endpoint hiện
+chỉ kiểm tra dữ liệu và trả `503` cho tới khi có nhà cung cấp AI.
 
 ## Triển khai production
 
 Vercel phục vụ tệp tĩnh từ thư mục gốc. Chọn Framework Preset **Other**, để trống
 Build Command và Install Command, dùng `.` làm Output Directory. Các rewrite cho
-trang và bài học nằm trong `vercel.json`.
+trang và bài học nằm trong `vercel.json`. Vercel tự nhận diện function trong `api/`;
+Live Server không chạy được endpoint này, dùng Preview hoặc `vercel dev` để kiểm tra.
 
 Xem [hướng dẫn triển khai Vercel](docs/vercel-deployment.md) và
 [checklist kiểm tra Preview](docs/kiem-tra-production.md).
@@ -57,12 +60,15 @@ hoặc secret vào trình duyệt, HTML, JavaScript hay tài liệu.
 ├── index.html                 # Trang chủ
 ├── pages/
 │   ├── about.html
+│   ├── ask.html
 │   ├── learning.html
 │   ├── lesson.html
 │   ├── license.html
 │   ├── login.html
 │   ├── map.html
 │   └── quiz.html
+├── api/
+│   └── ask.js                 # Vercel Function, provider chưa cấu hình
 ├── src/
 │   ├── assets/                # Hình GPLX, biểu tượng và asset mô hình
 │   ├── data/                  # Dữ liệu bài học, quiz, GPLX và bản đồ

@@ -14,6 +14,7 @@
 |---|---|
 | `/` | Trang chủ và lối vào các phần học tập |
 | `/about/` | Giới thiệu dự án |
+| `/ask` | Giao diện hỏi đáp giao thông |
 | `/map/` | Bản đồ địa phương, tìm kiếm/lọc, POI và báo cáo nguy hiểm |
 | `/learning/` | Danh sách bài học |
 | `/learning/<slug>` | Bài học theo slug, tiến độ và bài kiểm tra liên quan |
@@ -41,6 +42,7 @@ src/
 tests/                  # Kiểm thử chạy trong trình duyệt
 supabase/schema.sql     # Schema áp dụng thủ công cho Supabase mới
 vercel.json             # Rewrite và cấu hình hosting tĩnh
+api/ask.js              # Vercel Function hỏi đáp, hiện chưa nối provider
 ```
 
 `src/scripts/sim/traffic.ts` và các manifest trong `src/assets/models/` được giữ
@@ -53,8 +55,8 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
    chạy lệnh build.
 2. Mở `tests/test.html` để chạy kiểm tra JavaScript trong trình duyệt.
 3. Dùng `health.html` khi cần kiểm tra chỉ đọc Supabase trên máy local.
-4. Dùng file `.html` trong `pages/` khi chạy Live Server; kiểm tra các alias như
-   `/map` và `/learning/<slug>` trên Preview Vercel.
+4. Dùng file `.html` trong `pages/` khi chạy Live Server; dùng `vercel dev` hoặc
+   Preview để kiểm tra function `/api/ask` và các alias đường dẫn.
 
 ## 5. Vercel
 
@@ -62,6 +64,13 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
 - Build Command và Install Command: để trống.
 - Output Directory: `.`.
 - Các rewrite trang và `/learning/:slug` được khai báo trong `vercel.json`.
+- Vercel tự nhận diện `api/ask.js`; function hiện xác thực dữ liệu và trả `503`
+  cho tới khi có provider. Live Server chỉ phục vụ giao diện, không chạy function.
+- Hợp đồng API: `POST /api/ask` nhận `{ "messages": [{ "role": "user|assistant", "content": "..." }] }`;
+  khi provider được bổ sung, trả `{ "answer": "..." }`. Request sai trả `400`, method
+  không hỗ trợ trả `405`, chưa cấu hình provider trả `503`.
+- Vùng trả `503` trong `api/ask.js` là điểm thay thế bằng adapter server-side cho
+  provider đã chọn.
 - `src/` phải được đưa vào deployment để phục vụ CSS, JavaScript, dữ liệu và ảnh;
   tài liệu, schema và trang kiểm tra nội bộ không cần xuất hiện công khai.
 
@@ -73,15 +82,22 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
   ở trình duyệt nên chỉ dùng khóa public.
 - Không đưa service-role key, Google Client Secret hoặc secret khác vào HTML,
   JavaScript, Git hay tài liệu.
+- Endpoint hỏi đáp chỉ nhận tối đa 12 tin nhắn, mỗi tin tối đa 2.000 ký tự và
+  tổng tối đa 24.000 ký tự; hiện
+  trả `503` và không chuyển tiếp hoặc lưu nội dung. Trước khi tích hợp provider,
+  xác nhận điều khoản phù hợp với người dùng dưới 18 tuổi, cấu hình khóa ở backend
+  và thêm giới hạn tốc độ.
 - Bật RLS cho dữ liệu cá nhân và kiểm tra tách dữ liệu giữa hai tài khoản.
 - Ảnh báo cáo ở bucket riêng tư; chỉ báo cáo được duyệt mới được đọc công khai.
 - Duyệt báo cáo bằng Supabase Dashboard, không tạo route admin trên website.
 
 ## 7. Điều kiện nghiệm thu
 
-- Trang chính, bản đồ, học tập, bài học, quiz, GPLX, đăng nhập và giới thiệu mở đúng.
+- Trang chính, bản đồ, học tập, bài học, quiz, GPLX, hỏi đáp, đăng nhập và giới thiệu mở đúng.
 - Tải trực tiếp và làm mới URL sâu hoạt động trên Vercel; query string được giữ.
 - 237 ảnh GPLX trong `src/assets/gplx/` tải được từ dữ liệu tĩnh.
 - Đăng nhập, tiến độ, quiz và báo cáo dùng đúng project Supabase mới cùng RLS.
-- Vercel phục vụ HTML/CSS/JavaScript tĩnh, không yêu cầu cài package hoặc build.
+- Vercel phục vụ HTML/CSS/JavaScript tĩnh cùng function hỏi đáp, không yêu cầu bước build.
 - Không có secret trong mã phía trình duyệt; không có trang quản trị.
+- Widget hỏi đáp mở/đóng được trên các trang; endpoint trả `503` khi chưa cấu hình
+  provider và không gọi dịch vụ AI.

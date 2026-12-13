@@ -17,6 +17,8 @@ giao kỹ thuật, không phải trang quản trị.
 - Bài quiz và nội dung ôn GPLX, gồm hình minh họa và tra cứu biển báo.
 - Đăng nhập email và Google qua Supabase.
 - Lưu tiến độ, kết quả và báo cáo nguy hiểm trong Supabase theo chính sách RLS.
+- Giao diện hỏi đáp giao thông tại `/ask` và widget nổi toàn website; endpoint
+  `/api/ask` hiện trả `503`, chưa chuyển câu hỏi tới AI hoặc lưu nội dung.
 - Báo cáo nguy hiểm do người quản lý duyệt trong Supabase Dashboard; website không
   có trang admin.
 
@@ -28,6 +30,9 @@ giao kỹ thuật, không phải trang quản trị.
 - Bản đồ: Leaflet được tải khi mở trang bản đồ.
 - Backend: Supabase Auth, Postgres và Storage; client dùng URL cùng khóa public/anon
   trong `src/scripts/config.js`.
+- Hỏi đáp: Vercel Function ở `api/ask.js` kiểm tra request; provider chưa được nối.
+  Chỉ cấu hình khóa ở backend sau khi chọn nhà cung cấp và xác nhận điều khoản phù
+  hợp với người dùng dưới 18 tuổi.
 - Nội dung: dữ liệu ở `src/data/`, ảnh và biểu tượng ở `src/assets/`, mã trang ở
   `src/scripts/`, kiểu hiển thị ở `src/styles/`.
 

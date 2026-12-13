@@ -1,8 +1,11 @@
+import { initializeAskWidget } from "./ask-widget.js";
+
 const navigationItems = [
   { label: "Bản đồ", path: "pages/map.html", page: "map" },
   { label: "Học tập", path: "pages/learning.html", page: "learning" },
   { label: "Ôn GPLX", path: "pages/license.html", page: "license" },
   { label: "Kiểm tra", path: "pages/quiz.html", page: "quiz" },
+  { label: "Hỏi đáp", path: "pages/ask.html", page: "ask" },
   { label: "Giới thiệu", path: "pages/about.html", page: "about" },
 ];
 
@@ -79,6 +82,7 @@ export function renderSiteShell() {
   });
 
   initializeAuthNavigation(header, siteRoot);
+  initializeAskWidget(siteRoot);
 }
 
 function initializeAuthNavigation(header, siteRoot) {
