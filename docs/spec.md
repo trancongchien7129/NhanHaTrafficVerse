@@ -42,7 +42,7 @@ src/
 tests/                  # Kiểm thử chạy trong trình duyệt
 supabase/schema.sql     # Schema áp dụng thủ công cho Supabase mới
 vercel.json             # Rewrite và cấu hình hosting tĩnh
-api/ask.js              # Vercel Function hỏi đáp, gọi Gemini bằng secret phía server
+api/ask.js              # Vercel Function hỏi đáp, gọi xKiro bằng secret phía server
 ```
 
 `src/scripts/sim/traffic.ts` và các manifest trong `src/assets/models/` được giữ
@@ -64,13 +64,13 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
 - Build Command và Install Command: để trống.
 - Output Directory: `.`.
 - Các rewrite trang và `/learning/:slug` được khai báo trong `vercel.json`.
-- Vercel tự nhận diện `api/ask.js`; function xác thực dữ liệu rồi gọi Gemini bằng
-  `GEMINI_API_KEY` phía server. Live Server chỉ phục vụ giao diện, không chạy function.
+- Vercel tự nhận diện `api/ask.js`; function xác thực dữ liệu rồi gọi xKiro bằng
+  `XKIRO_API_KEY` phía server. Live Server chỉ phục vụ giao diện, không chạy function.
 - Hợp đồng API: `POST /api/ask` nhận `{ "messages": [{ "role": "user|assistant", "content": "..." }] }`;
   thành công trả `{ "answer": "..." }`. Request sai trả `400`, method không hỗ trợ
-  trả `405`, thiếu key hoặc Gemini giới hạn yêu cầu trả `503`.
-- Cấu hình `GEMINI_API_KEY` trong Environment Variables của Vercel; `GEMINI_MODEL`
-  là tùy chọn và mặc định là `gemini-4-neon`. Không đặt secret trong mã phía trình duyệt.
+  trả `405`, thiếu key hoặc xKiro giới hạn yêu cầu trả `503`.
+- Cấu hình `XKIRO_API_KEY` trong Environment Variables của Vercel; `XKIRO_MODEL`
+  là tùy chọn và mặc định là `deepseek/deepseek-v4.1-flash-free`. Không đặt secret trong mã phía trình duyệt.
 - `src/` phải được đưa vào deployment để phục vụ CSS, JavaScript, dữ liệu và ảnh;
   tài liệu, schema và trang kiểm tra nội bộ không cần xuất hiện công khai.
 
@@ -83,7 +83,7 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
 - Không đưa service-role key, Google Client Secret hoặc secret khác vào HTML,
   JavaScript, Git hay tài liệu.
 - Endpoint hỏi đáp chỉ nhận tối đa 12 tin nhắn, mỗi tin tối đa 2.000 ký tự và
-  tổng tối đa 24.000 ký tự; nội dung được chuyển tiếp tới Gemini để tạo câu trả lời.
+  tổng tối đa 24.000 ký tự; nội dung được chuyển tiếp tới xKiro để tạo câu trả lời.
   Xác nhận điều khoản phù hợp với người dùng dưới 18 tuổi và thêm giới hạn tốc độ
   trước khi mở endpoint công khai rộng rãi.
 - Bật RLS cho dữ liệu cá nhân và kiểm tra tách dữ liệu giữa hai tài khoản.

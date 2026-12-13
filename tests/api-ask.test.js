@@ -48,8 +48,8 @@ async function callHandler(body, method = "POST") {
   return response;
 }
 
-test("returns a clear configuration error when the Gemini key is missing", async () => {
-  await withEnvironment({ GEMINI_API_KEY: undefined }, async () => {
+test("returns a clear configuration error when the xKiro key is missing", async () => {
+  await withEnvironment({ XKIRO_API_KEY: undefined }, async () => {
     let called = false;
     global.fetch = async () => {
       called = true;
@@ -64,8 +64,8 @@ test("returns a clear configuration error when the Gemini key is missing", async
   });
 });
 
-test("sends conversation to Gemini using the server-side key and returns its answer", async () => {
-  await withEnvironment({ GEMINI_API_KEY: "test-secret", GEMINI_MODEL: undefined }, async () => {
+test("sends conversation to xKiro using the server-side key and returns its answer", async () => {
+  await withEnvironment({ XKIRO_API_KEY: "test-secret", XKIRO_MODEL: undefined }, async () => {
     let requestUrl;
     let requestOptions;
     global.fetch = async (url, options) => {
@@ -75,7 +75,7 @@ test("sends conversation to Gemini using the server-side key and returns its ans
         ok: true,
         status: 200,
         json: async () => ({
-          candidates: [{ content: { parts: [{ text: "Hãy tuân thủ biển báo." }] } }],
+          choices: [{ message: { content: "Hãy tuân thủ biển báo." } }],
         }),
       };
     };
@@ -91,16 +91,18 @@ test("sends conversation to Gemini using the server-side key and returns its ans
     const body = JSON.parse(requestOptions.body);
     assert.equal(response.statusCode, 200);
     assert.deepEqual(response.body, { answer: "Hãy tuân thủ biển báo." });
-    assert.match(requestUrl, /models\/gemini-4-neon:generateContent$/);
-    assert.equal(requestOptions.headers["x-goog-api-key"], "test-secret");
-    assert.equal(body.contents[1].role, "model");
-    assert.equal(body.contents[2].role, "user");
+    assert.equal(requestUrl, "https://api.xkiro.com/v1/chat/completions");
+    assert.equal(requestOptions.headers.Authorization, "Bearer test-secret");
+    assert.equal(body.model, "deepseek/deepseek-v4.1-flash-free");
+    assert.equal(body.messages[0].role, "system");
+    assert.equal(body.messages[2].role, "assistant");
+    assert.equal(body.messages[3].role, "user");
     assert.equal(requestOptions.body.includes("test-secret"), false);
   });
 });
 
-test("rejects invalid conversations before calling Gemini", async () => {
-  await withEnvironment({ GEMINI_API_KEY: "test-secret" }, async () => {
+test("rejects invalid conversations before calling xKiro", async () => {
+  await withEnvironment({ XKIRO_API_KEY: "test-secret" }, async () => {
     let called = false;
     global.fetch = async () => {
       called = true;
@@ -115,13 +117,15 @@ test("rejects invalid conversations before calling Gemini", async () => {
   });
 });
 
-test("returns a retryable error when Gemini rate-limits a request", async () => {
-  await withEnvironment({ GEMINI_API_KEY: "test-secret" }, async () => {
+test("returns a retryable error when xKiro rate-limits a request", async () => {
+  await withEnvironment({ XKIRO_API_KEY: "test-secret" }, async () => {
     global.fetch = async () => ({ ok: false, status: 429 });
 
     const response = await callHandler({ messages: [{ role: "user", content: "Hỏi đáp" }] });
 
     assert.equal(response.statusCode, 503);
-    assert.equal(response.body.code, "GEMINI_RATE_LIMITED");
+    assert.equal(response.body.code, "XKIRO_RATE_LIMITED");
+    assert.match(response.body.message, /giới hạn/i);
+    assert.match(response.body.message, /xKiro/);
   });
 });

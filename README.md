@@ -25,13 +25,14 @@ như `/map`, `/about`, `/learning/<slug>` được Vercel rewrite hỗ trợ tr�
 - `/pages/learning.html` (`/learning`) và `/pages/lesson.html?slug=...` (`/learning/<slug>`) — bài học
 - `/pages/license.html` (`/license`) — ôn GPLX và tra cứu biển báo
 - `/pages/quiz.html` (`/quiz`) — bài kiểm tra
-- `/pages/ask.html` (`/ask`) — hỏi đáp giao thông qua Gemini
+- `/pages/ask.html` (`/ask`) — hỏi đáp giao thông qua xKiro
 - `/pages/login.html` (`/login`) — đăng nhập và đăng ký
 
 Website không có trang quản trị. Báo cáo nguy hiểm được duyệt thủ công trong
-Supabase Dashboard. Hỏi đáp dùng Vercel Function tại `/api/ask` để gọi Gemini.
-Đặt `GEMINI_API_KEY` trong Environment Variables của Vercel; có thể đặt thêm
-`GEMINI_MODEL` để chọn model (mặc định `gemini-4-neon`). Không đưa API key vào
+Supabase Dashboard. Hỏi đáp dùng Vercel Function tại `/api/ask` để gọi xKiro.
+Đặt `XKIRO_API_KEY` trong Environment Variables của Vercel; có thể đặt thêm
+`XKIRO_MODEL` để chọn model (mặc định `deepseek/deepseek-v4.1-flash-free`).
+Không đưa API key vào
 mã chạy trên trình duyệt.
 
 ## Triển khai production
@@ -70,7 +71,7 @@ hoặc secret vào trình duyệt, HTML, JavaScript hay tài liệu.
 │   ├── map.html
 │   └── quiz.html
 ├── api/
-│   └── ask.js                 # Vercel Function gọi Gemini bằng secret phía server
+│   └── ask.js                 # Vercel Function gọi xKiro bằng secret phía server
 ├── src/
 │   ├── assets/                # Hình GPLX, biểu tượng và asset mô hình
 │   ├── data/                  # Dữ liệu bài học, quiz, GPLX và bản đồ

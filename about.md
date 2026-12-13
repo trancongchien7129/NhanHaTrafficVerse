@@ -18,7 +18,7 @@ giao kỹ thuật, không phải trang quản trị.
 - Đăng nhập email và Google qua Supabase.
 - Lưu tiến độ, kết quả và báo cáo nguy hiểm trong Supabase theo chính sách RLS.
 - Giao diện hỏi đáp giao thông tại `/ask` và widget nổi toàn website; endpoint
-  `/api/ask` chuyển câu hỏi tới Gemini để tạo câu trả lời.
+  `/api/ask` chuyển câu hỏi tới xKiro để tạo câu trả lời.
 - Báo cáo nguy hiểm do người quản lý duyệt trong Supabase Dashboard; website không
   có trang admin.
 
@@ -30,8 +30,8 @@ giao kỹ thuật, không phải trang quản trị.
 - Bản đồ: Leaflet được tải khi mở trang bản đồ.
 - Backend: Supabase Auth, Postgres và Storage; client dùng URL cùng khóa public/anon
   trong `src/scripts/config.js`.
-- Hỏi đáp: Vercel Function ở `api/ask.js` kiểm tra request và gọi Gemini bằng
-  `GEMINI_API_KEY` được cấu hình phía server. Không đưa API key vào trình duyệt.
+- Hỏi đáp: Vercel Function ở `api/ask.js` kiểm tra request và gọi xKiro bằng
+  `XKIRO_API_KEY` được cấu hình phía server. Không đưa API key vào trình duyệt.
 - Nội dung: dữ liệu ở `src/data/`, ảnh và biểu tượng ở `src/assets/`, mã trang ở
   `src/scripts/`, kiểu hiển thị ở `src/styles/`.
 

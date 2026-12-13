@@ -298,6 +298,18 @@ không ghi secret hoặc key vào checklist, mã website hay ảnh chụp.
 - Nếu chỉ lỗi khi mở trực tiếp/F5 nhưng điều hướng nội bộ chạy, đánh dấu **Không đạt**
   và ghi lại URL chính xác.
 
+### Hỏi đáp xKiro không trả lời
+
+- Trong Vercel → Project → Settings → Environment Variables, xác nhận đã đặt
+  `XKIRO_API_KEY` bằng API key tạo tại xKiro; không dùng lại Gemini API key.
+- Mặc định `XKIRO_MODEL` là `deepseek/deepseek-v4.1-flash-free`. Model miễn phí này
+  hiện được xKiro thông báo sẽ ngừng ngày 19/12/2026; sau ngày đó hãy chọn một model
+  còn hoạt động trong danh mục xKiro và cập nhật `XKIRO_MODEL`.
+- Nếu API trả `401`/`403`, kiểm tra key có hợp lệ và quyền sử dụng model. Nếu trả
+  `429`, kiểm tra hạn mức sử dụng API key/model trong tài khoản xKiro.
+- Sau khi sửa Environment Variables trên Vercel, triển khai lại để Function nhận cấu hình
+  mới. Không gửi API key vào trình duyệt hoặc chia sẻ key trong báo cáo lỗi.
+
 ### Cấu hình URL OAuth
 
 - So sánh từng URL với domain đang mở, bao gồm `https` và domain Preview đầy đủ.
