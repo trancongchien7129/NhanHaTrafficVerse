@@ -19,7 +19,7 @@ export function initializeAskWidget(siteRoot) {
       <div class="ask-widget__conversation" role="log" aria-live="polite" aria-relevant="additions text">
         <p class="ask-widget__message">Xin chào! Trợ lý này sẽ hỗ trợ các câu hỏi về giao thông và an toàn đường bộ.</p>
         <p class="ask-widget__notice" role="status" data-ask-status>
-          Backend chưa có nhà cung cấp AI. Tin nhắn gửi tới endpoint của website sẽ không được chuyển tiếp hoặc lưu.
+          Câu trả lời do AI tạo có thể chưa chính xác; hãy đối chiếu quy định chính thức.
         </p>
       </div>
       <form class="ask-widget__form" data-ask-form>

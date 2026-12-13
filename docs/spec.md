@@ -42,7 +42,7 @@ src/
 tests/                  # Kiểm thử chạy trong trình duyệt
 supabase/schema.sql     # Schema áp dụng thủ công cho Supabase mới
 vercel.json             # Rewrite và cấu hình hosting tĩnh
-api/ask.js              # Vercel Function hỏi đáp, hiện chưa nối provider
+api/ask.js              # Vercel Function hỏi đáp, gọi Gemini bằng secret phía server
 ```
 
 `src/scripts/sim/traffic.ts` và các manifest trong `src/assets/models/` được giữ
@@ -64,13 +64,13 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
 - Build Command và Install Command: để trống.
 - Output Directory: `.`.
 - Các rewrite trang và `/learning/:slug` được khai báo trong `vercel.json`.
-- Vercel tự nhận diện `api/ask.js`; function hiện xác thực dữ liệu và trả `503`
-  cho tới khi có provider. Live Server chỉ phục vụ giao diện, không chạy function.
+- Vercel tự nhận diện `api/ask.js`; function xác thực dữ liệu rồi gọi Gemini bằng
+  `GEMINI_API_KEY` phía server. Live Server chỉ phục vụ giao diện, không chạy function.
 - Hợp đồng API: `POST /api/ask` nhận `{ "messages": [{ "role": "user|assistant", "content": "..." }] }`;
-  khi provider được bổ sung, trả `{ "answer": "..." }`. Request sai trả `400`, method
-  không hỗ trợ trả `405`, chưa cấu hình provider trả `503`.
-- Vùng trả `503` trong `api/ask.js` là điểm thay thế bằng adapter server-side cho
-  provider đã chọn.
+  thành công trả `{ "answer": "..." }`. Request sai trả `400`, method không hỗ trợ
+  trả `405`, thiếu key hoặc Gemini giới hạn yêu cầu trả `503`.
+- Cấu hình `GEMINI_API_KEY` trong Environment Variables của Vercel; `GEMINI_MODEL`
+  là tùy chọn và mặc định là `gemini-4-neon`. Không đặt secret trong mã phía trình duyệt.
 - `src/` phải được đưa vào deployment để phục vụ CSS, JavaScript, dữ liệu và ảnh;
   tài liệu, schema và trang kiểm tra nội bộ không cần xuất hiện công khai.
 
@@ -83,10 +83,9 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
 - Không đưa service-role key, Google Client Secret hoặc secret khác vào HTML,
   JavaScript, Git hay tài liệu.
 - Endpoint hỏi đáp chỉ nhận tối đa 12 tin nhắn, mỗi tin tối đa 2.000 ký tự và
-  tổng tối đa 24.000 ký tự; hiện
-  trả `503` và không chuyển tiếp hoặc lưu nội dung. Trước khi tích hợp provider,
-  xác nhận điều khoản phù hợp với người dùng dưới 18 tuổi, cấu hình khóa ở backend
-  và thêm giới hạn tốc độ.
+  tổng tối đa 24.000 ký tự; nội dung được chuyển tiếp tới Gemini để tạo câu trả lời.
+  Xác nhận điều khoản phù hợp với người dùng dưới 18 tuổi và thêm giới hạn tốc độ
+  trước khi mở endpoint công khai rộng rãi.
 - Bật RLS cho dữ liệu cá nhân và kiểm tra tách dữ liệu giữa hai tài khoản.
 - Ảnh báo cáo ở bucket riêng tư; chỉ báo cáo được duyệt mới được đọc công khai.
 - Duyệt báo cáo bằng Supabase Dashboard, không tạo route admin trên website.
