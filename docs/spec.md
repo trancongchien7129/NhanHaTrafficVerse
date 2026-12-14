@@ -70,7 +70,7 @@ chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/
   thành công trả `{ "answer": "..." }`. Request sai trả `400`, method không hỗ trợ
   trả `405`, thiếu key hoặc xKiro giới hạn yêu cầu trả `503`.
 - Cấu hình `XKIRO_API_KEY` trong Environment Variables của Vercel; `XKIRO_MODEL`
-  là tùy chọn và mặc định là `deepseek/deepseek-v4.1-flash-free`. Không đặt secret trong mã phía trình duyệt.
+  là tùy chọn và mặc định là `Qwen3.8 onimi`. Không đặt secret trong mã phía trình duyệt.
 - `src/` phải được đưa vào deployment để phục vụ CSS, JavaScript, dữ liệu và ảnh;
   tài liệu, schema và trang kiểm tra nội bộ không cần xuất hiện công khai.
 

@@ -1,22 +1,24 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Chakra Petch", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-background: oklch(0.176 0.033 256.4);
-  --color-surface: oklch(0.218 0.036 251.3);
-  --color-surface-raised: oklch(0.263 0.045 251);
-  --color-text: oklch(0.978 0.01 261.8);
-  --color-muted: oklch(0.711 0.039 252.2);
-  --color-primary: oklch(0.816 0.145 216.5);
-  --color-secondary: oklch(0.599 0.219 259);
-  --color-success: oklch(0.777 0.164 161.7);
-  --color-warning: oklch(0.824 0.149 73.3);
-  --color-danger: oklch(0.691 0.2 18.5);
-  --color-border: oklch(0.816 0.145 216.5 / 14%);
-  --color-input: oklch(0.816 0.145 216.5 / 20%);
-  --color-focus: oklch(0.816 0.145 216.5);
+  --color-background: #f6faf7;
+  --color-surface: #fff;
+  --color-surface-raised: #eaf3ee;
+  --color-text: #17352b;
+  --color-muted: #52685e;
+  --color-primary: #087f5b;
+  --color-on-primary: #fff;
+  --color-primary-rgb: 8 127 91;
+  --color-secondary: #465fc9;
+  --color-success: #167848;
+  --color-warning: #986200;
+  --color-danger: #b42318;
+  --color-border: #d2e0d8;
+  --color-input: #9db7a9;
+  --color-focus: #006b4f;
 
   --content-width: 1120px;
   --radius-sm: 5px;
@@ -24,12 +26,42 @@
   --radius-lg: 12px;
   --motion-fast: 160ms;
 
-  --color-cat-school: oklch(0.816 0.145 216.5);
-  --color-cat-market: oklch(0.824 0.149 73.3);
-  --color-cat-admin: oklch(0.72 0.17 300);
-  --color-cat-road: oklch(0.599 0.219 259);
-  --color-cat-junction: oklch(0.75 0.17 40);
-  --color-cat-residential: oklch(0.777 0.164 161.7);
-  --color-cat-public: oklch(0.85 0.06 250);
-  --color-cat-hazard: oklch(0.691 0.2 18.5);
+  --color-cat-school: #087f5b;
+  --color-cat-market: #b26a00;
+  --color-cat-admin: #7553a6;
+  --color-cat-road: #465fc9;
+  --color-cat-junction: #bd5b22;
+  --color-cat-residential: #167848;
+  --color-cat-public: #4a7288;
+  --color-cat-hazard: #b42318;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --font-display: "Chakra Petch", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+
+  --color-background: #07111f;
+  --color-surface: #14273d;
+  --color-surface-raised: #1a3548;
+  --color-text: #edf4fa;
+  --color-muted: #9fb0c2;
+  --color-primary: #66e4f2;
+  --color-on-primary: #07111f;
+  --color-primary-rgb: 102 228 242;
+  --color-secondary: #7b8cff;
+  --color-success: #57d6a8;
+  --color-warning: #f4be5b;
+  --color-danger: #f16f70;
+  --color-border: #66e4f224;
+  --color-input: #66e4f233;
+  --color-focus: #66e4f2;
+
+  --color-cat-school: #66e4f2;
+  --color-cat-market: #f4be5b;
+  --color-cat-admin: #c58be8;
+  --color-cat-road: #7b8cff;
+  --color-cat-junction: #f0a05a;
+  --color-cat-residential: #57d6a8;
+  --color-cat-public: #d0deea;
+  --color-cat-hazard: #f16f70;
 }

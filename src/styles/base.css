@@ -6,6 +6,31 @@ html {
   scroll-behavior: smooth;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-transition-out 120ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-transition-in 180ms ease-out both;
+}
+
+@keyframes page-transition-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-transition-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -43,7 +68,7 @@ textarea:focus-visible {
   transform: translateY(-160%);
   border-radius: var(--radius-sm);
   background: var(--color-primary);
-  color: var(--color-background);
+  color: var(--color-on-primary);
   font-weight: 700;
 }
 
@@ -52,6 +77,10 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

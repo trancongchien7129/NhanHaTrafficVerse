@@ -217,7 +217,7 @@ body[data-page="map"] {
 
 .map-area-button[aria-pressed="true"] {
   background: var(--color-primary);
-  color: var(--color-background);
+  color: var(--color-on-primary);
   font-weight: 700;
 }
 
@@ -372,14 +372,14 @@ body[data-page="map"] {
   min-width: 0;
   flex: 1 1 auto;
   isolation: isolate;
-  background: #d6e0d9;
+  background: var(--color-surface-raised);
 }
 
 .map-canvas {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: #1b2634;
+  background: var(--color-surface-raised);
 }
 
 .map-canvas.leaflet-container {
@@ -399,13 +399,13 @@ body[data-page="map"] {
 .map-canvas .leaflet-control-attribution {
   padding: 3px 6px;
   border-radius: 5px 0 0;
-  background: rgb(10 20 33 / 78%);
-  color: #d0dbe6;
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-muted);
   font-size: 10px;
 }
 
 .map-canvas .leaflet-control-attribution a {
-  color: #81d8ea;
+  color: var(--color-primary);
 }
 
 .map-canvas .leaflet-bar a,
@@ -494,11 +494,11 @@ body[data-page="map"] {
   justify-content: center;
   gap: 8px;
   padding: 0 13px;
-  border: 1px solid rgb(129 216 234 / 22%);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgb(12 23 37 / 90%);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
-  color: #f5f8fb;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 14px rgb(23 53 43 / 12%);
+  color: var(--color-text);
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
@@ -508,7 +508,7 @@ body[data-page="map"] {
 
 .map-control:hover {
   border-color: var(--color-primary);
-  background: rgb(18 37 53 / 96%);
+  background: #fff;
 }
 
 .map-control > span {
@@ -547,9 +547,9 @@ body[data-page="map"] {
   padding: 11px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgb(12 23 37 / 96%);
-  box-shadow: 0 14px 34px rgb(0 0 0 / 30%);
-  color: #f5f8fb;
+  background: rgb(255 255 255 / 97%);
+  box-shadow: 0 14px 34px rgb(23 53 43 / 16%);
+  color: var(--color-text);
   backdrop-filter: blur(12px);
 }
 
@@ -565,7 +565,7 @@ body[data-page="map"] {
 }
 
 .map-layer-popover label:hover {
-  background: rgb(255 255 255 / 6%);
+  background: color-mix(in oklch, var(--color-primary) 8%, white);
 }
 
 .map-layer-popover input {
@@ -586,7 +586,7 @@ body[data-page="map"] {
 
 .map-layer-popover legend {
   padding: 0 5px;
-  color: #b9c9d6;
+  color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.08em;
@@ -649,7 +649,7 @@ body[data-page="map"] {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-background);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+  box-shadow: 0 24px 80px rgb(23 53 43 / 18%);
   color: var(--color-text);
 }
 
@@ -852,7 +852,7 @@ body[data-page="map"] {
 .map-report-submit {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: var(--color-background);
+  color: var(--color-on-primary);
 }
 
 .map-canvas.is-picking-report-location,
@@ -872,8 +872,8 @@ body[data-page="map"] {
   padding: 22px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: rgb(11 22 36 / 95%);
-  box-shadow: 0 16px 42px rgb(0 0 0 / 34%);
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 16px 42px rgb(23 53 43 / 16%);
   color: var(--color-text);
   backdrop-filter: blur(16px);
 }
@@ -914,7 +914,7 @@ body[data-page="map"] {
   padding: 3px 8px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  color: #b9c9d6;
+  color: var(--color-muted);
   font-size: 0.67rem;
 }
 
@@ -959,7 +959,7 @@ body[data-page="map"] {
   padding: 13px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgb(5 14 25 / 40%);
+  background: var(--color-surface-raised);
 }
 
 .map-detail-note strong {
@@ -975,7 +975,7 @@ body[data-page="map"] {
   gap: 7px;
   margin: 9px 0 0;
   padding-left: 17px;
-  color: #d4dee8;
+  color: var(--color-muted);
   font-size: 0.76rem;
   line-height: 1.5;
 }
@@ -1103,8 +1103,8 @@ body[data-page="map"] {
   padding: 9px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgb(12 23 37 / 92%);
-  color: #f5f8fb;
+  background: rgb(255 255 255 / 94%);
+  color: var(--color-text);
   font-size: 0.75rem;
   line-height: 1.45;
   box-shadow: 0 5px 18px rgb(0 0 0 / 20%);
@@ -1123,8 +1123,8 @@ body[data-page="map"] {
   margin: 0 0 2px;
   padding: 3px 5px;
   border-radius: 4px;
-  background: rgb(12 23 37 / 78%);
-  color: #d0dbe6;
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-muted);
   font-size: 0.58rem;
   pointer-events: none;
 }
@@ -1140,7 +1140,7 @@ body[data-page="map"] {
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  background: rgb(12 23 37 / 94%);
+  background: rgb(246 250 247 / 94%);
   color: var(--color-text);
   text-align: center;
 }
@@ -1169,7 +1169,7 @@ body[data-page="map"] {
 .map-spinner {
   width: 30px;
   height: 30px;
-  border: 3px solid rgb(129 216 234 / 22%);
+  border: 3px solid rgb(var(--color-primary-rgb) / 22%);
   border-top-color: var(--color-primary);
   border-radius: 50%;
   animation: map-spin 800ms linear infinite;
@@ -1189,6 +1189,32 @@ body[data-page="map"] {
   to {
     transform: rotate(360deg);
   }
+}
+
+:root[data-theme="dark"] .map-canvas .leaflet-control-attribution,
+:root[data-theme="dark"] .map-control,
+:root[data-theme="dark"] .map-layer-popover,
+:root[data-theme="dark"] .map-detail,
+:root[data-theme="dark"] .map-status,
+:root[data-theme="dark"] .map-disclaimer {
+  background: rgb(20 39 61 / 96%);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .map-control:hover,
+:root[data-theme="dark"] .map-layer-popover label:hover {
+  background: rgb(var(--color-primary-rgb) / 12%);
+}
+
+:root[data-theme="dark"] .map-label {
+  border-color: rgb(var(--color-primary-rgb) / 24%);
+  background: rgb(20 39 61 / 92%);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .map-loading,
+:root[data-theme="dark"] .map-error {
+  background: rgb(7 17 31 / 96%);
 }
 
 @media (max-width: 850px) {
