@@ -28,6 +28,11 @@ if (
   throw new Error("Thiếu vùng hiển thị danh sách bài học.");
 }
 
+const progressPanel = studyStatus.closest(".learning-progress");
+if (!(progressPanel instanceof HTMLElement)) {
+  throw new Error("Thiếu vùng hiển thị tiến độ học tập.");
+}
+
 description.textContent = `${LESSONS.length} bài học có hình minh họa, tình huống thực hành và ${QUIZZES.length} bài kiểm tra có giải thích. Đánh dấu bài đã học để theo dõi tiến độ.`;
 loginLink.href = createLoginUrl("/pages/learning.html");
 
@@ -158,5 +163,7 @@ async function loadLearningProgress() {
     studyStatus.textContent = "Không tải được dữ liệu";
     studyMessage.textContent = `Không thể tải tiến độ học tập: ${getStudyErrorMessage(error)}. Hãy thử tải lại trang.`;
     studyMessage.setAttribute("role", "alert");
+  } finally {
+    progressPanel.removeAttribute("aria-busy");
   }
 }

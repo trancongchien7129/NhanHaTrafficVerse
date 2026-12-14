@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const timeout = window.setTimeout(() => {
+          root.dataset.pageSkeleton = "visible";
+        }, 240);
+        document.addEventListener("DOMContentLoaded", () => {
+          window.clearTimeout(timeout);
+          delete root.dataset.pageSkeleton;
+        }, { once: true });
+      })();
+    </script>
     <meta
       name="description"
       content="Khám phá trường học, tuyến đường và nút giao xã Nhân Hà trên bản đồ tương tác."
@@ -24,6 +36,17 @@
   </head>
   <body data-page="map" data-site-root="/">
     <a class="skip-link" href="#map-canvas">Bỏ qua điều hướng</a>
+    <div class="page-skeleton" data-page-skeleton role="status" aria-label="Đang tải nội dung">
+      <div class="page-skeleton__header" aria-hidden="true">
+        <span class="page-skeleton__brand"></span>
+        <div class="page-skeleton__nav"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="page-skeleton__main" aria-hidden="true">
+        <span class="page-skeleton__kicker"></span><span class="page-skeleton__title"></span>
+        <span class="page-skeleton__lead"></span>
+        <div class="page-skeleton__grid"><span></span><span></span><span></span></div>
+      </div>
+    </div>
     <div data-site-header></div>
     <main class="map-layout" id="main-content">
       <button class="map-backdrop" type="button" data-map-backdrop="false" aria-label="Đóng bảng tìm kiếm"></button>
@@ -94,8 +117,15 @@
       <section class="map-stage" aria-label="Bản đồ xã Nhân Hà">
         <div class="map-canvas" id="map-canvas" role="region" aria-label="Bản đồ tương tác xã Nhân Hà"></div>
         <div class="map-loading" data-map-loading role="status">
-          <span class="map-spinner" aria-hidden="true"></span>
-          <span>Đang tải bản đồ và dữ liệu địa phương…</span>
+          <div class="map-loading__skeleton" aria-hidden="true">
+            <span class="map-loading__road map-loading__road--one"></span>
+            <span class="map-loading__road map-loading__road--two"></span>
+            <span class="map-loading__road map-loading__road--three"></span>
+            <span class="map-loading__marker map-loading__marker--one"></span>
+            <span class="map-loading__marker map-loading__marker--two"></span>
+            <span class="map-loading__marker map-loading__marker--three"></span>
+          </div>
+          <span class="visually-hidden">Đang tải bản đồ và dữ liệu địa phương…</span>
         </div>
         <div class="map-error" data-map-error role="alert" hidden>
           <strong>Chưa thể tải bản đồ</strong>

@@ -23,6 +23,8 @@ const studyStatus = document.querySelector("[data-license-study-status]");
 const studyMessage = document.querySelector("[data-license-study-message]");
 const studySummary = document.querySelector("[data-license-study-summary]");
 const studyLogin = document.querySelector("[data-license-login]");
+const licenseLayout = chapterNavigation instanceof HTMLElement ? chapterNavigation.closest(".license-layout") : null;
+const studyOverview = studyStatus instanceof HTMLElement ? studyStatus.closest(".license-overview") : null;
 
 if (
   !(intro instanceof HTMLElement) ||
@@ -33,15 +35,25 @@ if (
   !(studyStatus instanceof HTMLElement) ||
   !(studyMessage instanceof HTMLElement) ||
   !(studySummary instanceof HTMLElement) ||
-  !(studyLogin instanceof HTMLAnchorElement)
+  !(studyLogin instanceof HTMLAnchorElement) ||
+  !(licenseLayout instanceof HTMLElement) ||
+  !(studyOverview instanceof HTMLElement)
 ) {
   throw new Error("Thiếu vùng hiển thị nội dung ôn GPLX.");
 }
 
 loadLicenseData()
-  .then((data) => initialize(data))
+  .then((data) => {
+    initialize(data);
+    licenseLayout.removeAttribute("aria-busy");
+  })
   .catch((error) => {
     console.error("Không thể khởi tạo trang ôn GPLX.", error);
+    licenseLayout.removeAttribute("aria-busy");
+    studyOverview.removeAttribute("aria-busy");
+    studyStatus.textContent = "Không tải được dữ liệu";
+    studyMessage.textContent = "Không thể tải tiến độ khi dữ liệu ôn GPLX chưa sẵn sàng.";
+    studyMessage.setAttribute("role", "alert");
     const detail = document.querySelector("[data-license-error-detail]");
     if (detail instanceof HTMLElement && error instanceof Error) detail.textContent = error.message;
     errorPanel.hidden = false;
@@ -129,6 +141,8 @@ function initialize(data) {
       studyMessage.textContent = `Không thể tải kết quả ôn GPLX: ${getStudyErrorMessage(error)}. Hãy thử tải lại trang.`;
       studyMessage.setAttribute("role", "alert");
       studySummary.hidden = true;
+    } finally {
+      studyOverview.removeAttribute("aria-busy");
     }
   }
 

@@ -11,11 +11,11 @@ html {
 }
 
 ::view-transition-old(root) {
-  animation: page-transition-out 120ms ease-in both;
+  animation: page-transition-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: page-transition-in 180ms ease-out both;
+  animation: page-transition-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @keyframes page-transition-out {
@@ -27,8 +27,162 @@ html {
 @keyframes page-transition-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
+}
+
+.page-skeleton {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+html[data-page-skeleton="visible"] .page-skeleton {
+  display: block;
+}
+
+html[data-page-skeleton="visible"] body > :not(.skip-link):not([data-page-skeleton]) {
+  visibility: hidden;
+}
+
+.page-skeleton__header {
+  display: flex;
+  height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(5vw, 24px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-skeleton__brand,
+.page-skeleton__nav span,
+.page-skeleton__kicker,
+.page-skeleton__title,
+.page-skeleton__lead,
+.page-skeleton__grid > span {
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.page-skeleton__brand {
+  width: 184px;
+  height: 42px;
+}
+
+.page-skeleton__nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.page-skeleton__nav span {
+  width: 56px;
+  height: 12px;
+}
+
+.page-skeleton__nav span:last-child {
+  width: 42px;
+  height: 36px;
+}
+
+.page-skeleton__main {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 88px) 0;
+}
+
+.page-skeleton__kicker {
+  width: 88px;
+  height: 10px;
+}
+
+.page-skeleton__title {
+  width: min(440px, 72vw);
+  height: 42px;
+  margin-top: 16px;
+}
+
+.page-skeleton__lead {
+  width: min(560px, 82%);
+  height: 14px;
+  margin-top: 18px;
+}
+
+.page-skeleton__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.page-skeleton__grid > span {
+  position: relative;
+  min-height: 156px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.page-skeleton__grid > span::before,
+.page-skeleton__grid > span::after {
+  position: absolute;
+  left: 20px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+  content: "";
+}
+
+.page-skeleton__grid > span::before {
+  top: 28px;
+  width: 62%;
+}
+
+.page-skeleton__grid > span::after {
+  top: 54px;
+  width: 78%;
+}
+
+.page-skeleton::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 38%, rgb(var(--color-primary-rgb) / 9%) 50%, transparent 62%);
+  animation: page-skeleton-shimmer 1.4s ease-in-out infinite;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes page-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+[aria-busy="true"] [data-skeleton-line] {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: transparent !important;
+  font-size: 0 !important;
+  vertical-align: middle;
+}
+
+[aria-busy="true"] [data-skeleton-line]::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 38%, rgb(var(--color-primary-rgb) / 9%) 50%, transparent 62%);
+  animation: page-skeleton-shimmer 1.4s ease-in-out infinite;
+  content: "";
 }
 
 body {
@@ -90,5 +244,45 @@ textarea:focus-visible {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .page-skeleton::after,
+  .license-layout-skeleton::after,
+  [aria-busy="true"] [data-skeleton-line]::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-skeleton__header {
+    height: 68px;
+    padding: 0 18px;
+  }
+
+  .page-skeleton__brand {
+    width: 148px;
+    height: 38px;
+  }
+
+  .page-skeleton__nav {
+    gap: 10px;
+  }
+
+  .page-skeleton__nav span:not(:last-child) {
+    display: none;
+  }
+
+  .page-skeleton__main {
+    width: calc(100% - 36px);
+  }
+
+  .page-skeleton__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .page-skeleton__grid > span {
+    min-height: 96px;
   }
 }

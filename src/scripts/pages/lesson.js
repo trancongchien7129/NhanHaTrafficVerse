@@ -125,8 +125,12 @@ async function renderLessonProgress(lessonSlug) {
   const message = document.querySelector("[data-lesson-progress-message]");
   const toggle = document.querySelector("[data-lesson-progress-toggle]");
   const login = document.querySelector("[data-lesson-progress-login]");
+  const progressPanel = message instanceof HTMLElement ? message.closest(".lesson-progress") : null;
   if (!(message instanceof HTMLElement) || !(toggle instanceof HTMLButtonElement) || !(login instanceof HTMLAnchorElement)) {
     throw new Error("Thiếu vùng hiển thị tiến độ bài học.");
+  }
+  if (!(progressPanel instanceof HTMLElement)) {
+    throw new Error("Thiếu khung tiến độ bài học.");
   }
 
   login.href = createLoginUrl(`/pages/lesson.html?slug=${encodeURIComponent(lessonSlug)}`);
@@ -167,6 +171,8 @@ async function renderLessonProgress(lessonSlug) {
   } catch (error) {
     message.textContent = `Không thể tải tiến độ bài học: ${getStudyErrorMessage(error)}. Hãy thử tải lại trang.`;
     message.setAttribute("role", "alert");
+  } finally {
+    progressPanel.removeAttribute("aria-busy");
   }
 }
 
