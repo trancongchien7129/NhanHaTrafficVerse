@@ -1,4 +1,5 @@
 import { LICENSE_CHAPTERS } from "../../data/license-chapters.js";
+import { renderSaHinhPractice } from "../components/license-sa-hinh.js";
 import { renderChapterIllustration } from "../components/license-visual.js";
 import { renderSiteShell } from "../components/site-shell.js";
 import { getPassMark, LICENSE_QUESTION_SOURCE, loadLicenseData, scoreQuestions } from "../services/license-data.js";
@@ -254,15 +255,20 @@ function initialize(data) {
   }
 
   function renderLearningContent(chapter, target) {
-    const illustration = createElement("div", "license-illustration");
-    renderChapterIllustration(chapter.id, roadSigns, illustration);
+    if (chapter.id === "tinh-huong") {
+      renderSaHinhPractice(target);
+    } else {
+      const illustration = createElement("div", "license-illustration");
+      renderChapterIllustration(chapter.id, roadSigns, illustration);
 
-    const points = createElement("div", "license-points");
-    chapter.points.forEach((point) => {
-      const card = createElement("article", "license-point");
-      card.append(createElement("h3", "", point.title), createElement("p", "", point.text));
-      points.append(card);
-    });
+      const points = createElement("div", "license-points");
+      chapter.points.forEach((point) => {
+        const card = createElement("article", "license-point");
+        card.append(createElement("h3", "", point.title), createElement("p", "", point.text));
+        points.append(card);
+      });
+      target.append(illustration, points);
+    }
 
     const start = createElement("section", "license-start-practice");
     const copy = createElement("div");
@@ -286,7 +292,7 @@ function initialize(data) {
     sourceLink.rel = "noreferrer";
     source.append(sourceLink, document.createTextNode(". Hình biển: QCVN 41:2024/BGTVT."));
 
-    target.append(illustration, points, start, source);
+    target.append(start, source);
   }
 
   function renderPractice(chapter, questions, target) {

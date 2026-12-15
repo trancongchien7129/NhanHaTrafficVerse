@@ -51,15 +51,8 @@ export const LICENSE_CHAPTERS = [
   },
   {
     id: "tinh-huong",
-    title: "Chương 4 · Tình huống cơ bản (sa hình)",
-    summary: "Những tình huống hay gặp trong bài thi sa hình và ngoài đường thật ở Nhân Hà.",
-    points: [
-      { title: "Qua cổng trường giờ tan học", text: "Giảm tốc độ, chuẩn bị phanh, quan sát học sinh qua đường. Không bấm còi inh ỏi, không vượt xe khác." },
-      { title: "Ra từ đường làng nhập vào quốc lộ", text: "Dừng ở mép đường, nhìn trái – phải – trái, chờ khoảng trống đủ lớn mới nhập vào. Xe trên quốc lộ được ưu tiên." },
-      { title: "Đi trên đê, đường hẹp", text: "Đi chậm, sát bên phải, bật đèn khi trời tối. Gặp xe ngược chiều thì nhường ở chỗ rộng." },
-      { title: "Đi cạnh xe tải", text: "Không đi vào điểm mù bên phải xe tải. Khi xe tải bật xi nhan rẽ, dừng lại chờ xe rẽ xong." },
-      { title: "Trời mưa, đường trơn", text: "Giảm tốc, tăng khoảng cách gấp đôi, phanh nhẹ cả hai bánh, tránh phanh gấp khi vào cua." },
-    ],
+    title: "Chương 4 · Sa hình qua video",
+    summary: "Xem tình huống theo loại đường, nhấn Space để ghi nhận thời điểm cần xử lý và xem kết quả sau khi video kết thúc.",
     quiz: [
       { q: "Từ đường thôn ra Quốc lộ 38B, bạn cần làm gì?", options: ["Đi nhanh để nhập kịp", "Dừng, quan sát kỹ, nhường xe trên quốc lộ", "Bấm còi rồi ra luôn"], answer: 1, explain: "Xe đi trên đường chính được ưu tiên; phải chờ an toàn mới nhập vào." },
       { q: "Trời mưa, khoảng cách với xe trước nên thế nào?", options: ["Giữ như bình thường", "Tăng gấp đôi", "Đi sát để thấy đường"], answer: 1, explain: "Đường trơn làm quãng đường phanh dài hơn." },

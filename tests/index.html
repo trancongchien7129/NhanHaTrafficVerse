@@ -60,6 +60,8 @@
     <script type="module">
       import { HAZARD_CATEGORIES } from "../src/data/nhanha.js";
       import { QUIZZES } from "../src/data/quizzes.js";
+      import { SA_HINH_VIDEO_GROUPS, SA_HINH_VIDEOS } from "../src/data/sa-hinh-videos.js";
+      import { captureReactionTime } from "../src/scripts/components/license-sa-hinh.js";
       import {
         HAZARD_PHOTO_MAX_BYTES,
         createHazardPhotoPath,
@@ -190,6 +192,21 @@
             assert(new Set(questions.map((question) => question.sourceNumber)).size === 20, `Chương ${chapter.id} trùng số câu.`);
             assert(questions.every((question) => question.options[question.answer]), `Chương ${chapter.id} có đáp án sai.`);
           }
+        });
+
+        testCase("Chương 4 có 33 video sa hình và giữ 20 câu luyện tập", () => {
+          const chapter = licenseData.chapters.find((item) => item.id === "tinh-huong");
+          assert(!chapter?.externalResource, "Chương 4 vẫn trỏ ra tài nguyên ngoài.");
+          assert(SA_HINH_VIDEO_GROUPS.length === 5, "Số nhóm video sa hình không đúng.");
+          assert(SA_HINH_VIDEOS.length === 33, "Số video sa hình không đúng.");
+          assert(new Set(SA_HINH_VIDEOS.map((video) => video.src)).size === 33, "Đường dẫn video bị trùng.");
+          assert(licenseData.questionsByChapter.get("tinh-huong")?.length === 20, "Bài luyện tập Chương 4 không được giữ.");
+        });
+
+        testCase("Ghi một phản ứng duy nhất khi video đang phát", () => {
+          assert(captureReactionTime(2.4, true, null) === 2.4, "Không ghi nhận thời điểm phản ứng.");
+          assert(captureReactionTime(3.1, false, null) === null, "Đã ghi nhận khi video không chạy.");
+          assert(captureReactionTime(6.5, true, 2.4) === 2.4, "Lần nhấn sau đã ghi đè phản ứng đầu tiên.");
         });
 
         testCase("Giữ hình minh họa cho câu biển báo và tình huống", () => {
