@@ -41,11 +41,29 @@ function updateMeta(selector, content) {
   element.content = content;
 }
 
+function updateCanonical(href) {
+  const element = document.querySelector('link[rel="canonical"]');
+  if (!(element instanceof HTMLLinkElement)) {
+    throw new Error("Thiếu canonical URL cho bài học.");
+  }
+  element.href = href;
+}
+
+function addStructuredData(data) {
+  const element = document.createElement("script");
+  element.type = "application/ld+json";
+  element.textContent = JSON.stringify(data);
+  document.head.append(element);
+}
+
 if (!lesson) {
   document.title = "Không tìm thấy bài học — Nhân Hà 3D Trafficverse";
   updateMeta('meta[name="description"]', "Không tìm thấy bài học an toàn giao thông.");
   updateMeta('meta[property="og:title"]', "Không tìm thấy bài học");
   updateMeta('meta[property="og:description"]', "Không tìm thấy bài học an toàn giao thông.");
+  updateMeta('meta[name="robots"]', "noindex,follow");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical instanceof HTMLLinkElement) canonical.remove();
   notFound.hidden = false;
 } else {
   const title = document.querySelector("[data-lesson-title]");
@@ -80,6 +98,55 @@ if (!lesson) {
   updateMeta('meta[name="description"]', lesson.summary);
   updateMeta('meta[property="og:title"]', lesson.title);
   updateMeta('meta[property="og:description"]', lesson.summary);
+  const canonicalUrl = new URL(
+    `/learning/${encodeURIComponent(lesson.slug)}`,
+    "https://nhanhatrafficverse.vercel.app",
+  );
+  updateCanonical(canonicalUrl.href);
+  updateMeta('meta[property="og:url"]', canonicalUrl.href);
+  addStructuredData({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: lesson.title,
+        description: lesson.summary,
+        url: canonicalUrl.href,
+        inLanguage: "vi-VN",
+        learningResourceType: "Bài học an toàn giao thông",
+        educationalLevel: lesson.level,
+        timeRequired: `PT${lesson.minutes}M`,
+        isPartOf: {
+          "@type": "CreativeWorkSeries",
+          name: "Bài học an toàn giao thông — Nhân Hà 3D Trafficverse",
+          url: "https://nhanhatrafficverse.vercel.app/learning",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Trang chủ",
+            item: "https://nhanhatrafficverse.vercel.app/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Học tập",
+            item: "https://nhanhatrafficverse.vercel.app/learning",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: lesson.title,
+            item: canonicalUrl.href,
+          },
+        ],
+      },
+    ],
+  });
 
   title.textContent = lesson.title;
   summary.textContent = lesson.summary;
