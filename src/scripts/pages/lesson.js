@@ -57,7 +57,7 @@ function addStructuredData(data) {
 }
 
 if (!lesson) {
-  document.title = "Không tìm thấy bài học — Nhân Hà 3D Trafficverse";
+  document.title = "Không tìm thấy bài học — Nhân Hà Trafficverse";
   updateMeta('meta[name="description"]', "Không tìm thấy bài học an toàn giao thông.");
   updateMeta('meta[property="og:title"]', "Không tìm thấy bài học");
   updateMeta('meta[property="og:description"]', "Không tìm thấy bài học an toàn giao thông.");
@@ -94,7 +94,7 @@ if (!lesson) {
     throw new Error("Thiếu thành phần cần thiết để hiển thị bài học.");
   }
 
-  document.title = `${lesson.title} — Nhân Hà 3D Trafficverse`;
+  document.title = `${lesson.title} — Nhân Hà Trafficverse`;
   updateMeta('meta[name="description"]', lesson.summary);
   updateMeta('meta[property="og:title"]', lesson.title);
   updateMeta('meta[property="og:description"]', lesson.summary);
@@ -118,7 +118,7 @@ if (!lesson) {
         timeRequired: `PT${lesson.minutes}M`,
         isPartOf: {
           "@type": "CreativeWorkSeries",
-          name: "Bài học an toàn giao thông — Nhân Hà 3D Trafficverse",
+          name: "Bài học an toàn giao thông — Nhân Hà Trafficverse",
           url: "https://nhanhatrafficverse.vercel.app/learning",
         },
       },

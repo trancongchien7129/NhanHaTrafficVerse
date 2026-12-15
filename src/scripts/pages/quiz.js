@@ -32,7 +32,7 @@ if (quiz) {
 }
 
 function updateMeta(pageTitle, pageDescription) {
-  document.title = `${pageTitle} — Nhân Hà 3D Trafficverse`;
+  document.title = `${pageTitle} — Nhân Hà Trafficverse`;
   const descriptionMeta = document.querySelector('meta[name="description"]');
   const openGraphTitle = document.querySelector('meta[property="og:title"]');
   const openGraphDescription = document.querySelector('meta[property="og:description"]');

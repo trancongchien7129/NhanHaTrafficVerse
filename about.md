@@ -1,4 +1,4 @@
-# Hồ sơ dự án Nhân Hà 3D Trafficverse
+# Hồ sơ dự án Nhân Hà Trafficverse
 
 ## Tổng quan
 
