@@ -42,6 +42,15 @@ Build Command và Install Command, dùng `.` làm Output Directory. Các rewrite
 trang và bài học nằm trong `vercel.json`. Vercel tự nhận diện function trong `api/`;
 Live Server không chạy được endpoint này, dùng Preview hoặc `vercel dev` để kiểm tra.
 
+## SEO
+
+Các trang công khai khai báo canonical và metadata chia sẻ; `sitemap.xml` liệt kê
+trang chính và bài học, còn `robots.txt` ở thư mục gốc trỏ đến sitemap. Trang chủ
+và bài học có structured data JSON-LD. Khi đổi domain production, cập nhật URL
+`https://nhanhatrafficverse.vercel.app` trong các thẻ canonical/`og:url`,
+`src/scripts/pages/lesson.js`, `robots.txt` và `sitemap.xml`.
+Các trang đăng nhập, hỏi đáp và trắc nghiệm được đặt `noindex` vì là trang chức năng.
+
 Xem [hướng dẫn triển khai Vercel](docs/vercel-deployment.md) và
 [checklist kiểm tra Preview](docs/kiem-tra-production.md).
 
