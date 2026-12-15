@@ -86,5 +86,10 @@ Nếu Google báo `redirect_uri_mismatch`, so sánh URI trong thông báo với 
 nhập thành công nhưng không quay lại website, kiểm tra **Site URL** và **Redirect
 URLs** trong Supabase.
 
+Nếu ứng dụng báo Google provider chưa được bật hoặc Supabase trả về
+`Unsupported provider: provider is not enabled`, hãy kiểm tra đúng project Supabase
+mà website đang dùng, bật **Google** tại **Authentication** → **Sign In / Providers**,
+nhập Client ID và Client Secret rồi lưu cấu hình.
+
 Tài liệu tham khảo: [Supabase — Sign in with Google](https://supabase.com/docs/guides/auth/social-login/auth-google),
 [Google Auth Platform — Clients](https://console.cloud.google.com/auth/clients).

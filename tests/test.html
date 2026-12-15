@@ -80,6 +80,7 @@
         safeInternalRedirect,
         setQueryParams,
       } from "../src/scripts/services/url.js";
+      import { getAuthErrorMessage } from "../src/scripts/services/auth-error.js";
       import {
         renderEmpty,
         renderError,
@@ -131,6 +132,20 @@
       test("Từ chối URL ngoài và trả về redirect dự phòng", () => {
         assertEqual(safeInternalRedirect("https://example.com/steal", "/map?q=local"), "/map?q=local");
         assertEqual(safeInternalRedirect("https:example.com"), "/");
+      });
+
+      test("Giải thích lỗi khi Google provider chưa được bật trong Supabase", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("Unsupported provider: provider is not enabled")),
+          "Đăng nhập Google chưa được bật trong Supabase. Hãy bật Google ở Authentication → Sign In / Providers và lưu cấu hình OAuth.",
+        );
+      });
+
+      test("Giữ thông báo lỗi đăng nhập email hiện có", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("Invalid login credentials")),
+          "Email hoặc mật khẩu chưa chính xác. Hãy kiểm tra lại rồi thử lại.",
+        );
       });
 
       test("Từ chối URL bắt đầu bằng // kể cả có khoảng trắng", () => {

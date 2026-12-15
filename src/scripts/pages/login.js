@@ -1,4 +1,6 @@
 import { getQueryParam, safeInternalRedirect } from "../services/url.js";
+import { getAuthErrorMessage } from "../services/auth-error.js";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "../config.js";
 
 const form = document.querySelector("[data-auth-form]");
 
@@ -106,24 +108,6 @@ let mode = "sign-in";
         : "Đăng nhập";
   }
 
-  function getAuthErrorMessage(error) {
-    const message = error instanceof Error ? error.message : String(error);
-    const normalized = message.toLowerCase();
-    if (normalized.includes("invalid login credentials")) {
-      return "Email hoặc mật khẩu chưa chính xác. Hãy kiểm tra lại rồi thử lại.";
-    }
-    if (normalized.includes("email not confirmed")) {
-      return "Email chưa được xác nhận. Hãy kiểm tra hộp thư đến và thư rác.";
-    }
-    if (normalized.includes("already registered") || normalized.includes("already been registered")) {
-      return "Email này đã có tài khoản. Hãy đăng nhập thay vì đăng ký.";
-    }
-    if (normalized.includes("password should be at least") || normalized.includes("weak_password")) {
-      return "Mật khẩu chưa đáp ứng yêu cầu. Hãy chọn mật khẩu dài hơn.";
-    }
-    return "Không thể xác thực tài khoản lúc này. Hãy kiểm tra thông tin và thử lại.";
-  }
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!validateFields()) return;
@@ -196,6 +180,16 @@ let mode = "sign-in";
     setBusy(true, "Đang chuyển đến Google...");
     try {
       const { supabase } = await import("../services/supabase.js");
+      const settingsResponse = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+        headers: { apikey: SUPABASE_ANON_KEY },
+        cache: "no-store",
+      });
+      if (!settingsResponse.ok) throw new Error("Không thể kiểm tra cấu hình đăng nhập Google.");
+      const settings = await settingsResponse.json();
+      if (settings?.external?.google !== true) {
+        throw new Error("Unsupported provider: provider is not enabled");
+      }
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: redirectUrl },
