@@ -62,6 +62,7 @@
       import { QUIZZES } from "../src/data/quizzes.js";
       import { SA_HINH_VIDEO_GROUPS, SA_HINH_VIDEOS } from "../src/data/sa-hinh-videos.js";
       import { captureReactionTime } from "../src/scripts/components/license-sa-hinh.js";
+      import { getSignExplanation } from "../src/scripts/components/license-visual.js";
       import {
         HAZARD_PHOTO_MAX_BYTES,
         createHazardPhotoPath,
@@ -234,6 +235,23 @@
           const sign = licenseData.roadSigns.find((item) => item.id === "B.2");
           assert(licenseData.roadSigns.length === 197, "Số biển báo không phải 197.");
           assert(sign?.code === "P.102" && sign.name === "Cấm đi ngược chiều", "Dữ liệu biển B.2 sai.");
+        });
+
+        testCase("Có giải thích ngắn cho đủ năm nhóm biển báo", () => {
+          const expected = new Map([
+            ["prohibition", "Cấm hoặc hạn chế:"],
+            ["mandatory", "Yêu cầu:"],
+            ["warning", "Cảnh báo:"],
+            ["guide", "Chỉ dẫn:"],
+            ["supplementary", "Bổ sung:"],
+          ]);
+          for (const [group, phrase] of expected) {
+            const sign = licenseData.roadSigns.find((item) => item.group === group);
+            assert(
+              sign && getSignExplanation(sign).includes(phrase) && getSignExplanation(sign).includes(sign.name),
+              `Thiếu giải thích hoặc tên biển của nhóm ${group}.`,
+            );
+          }
         });
 
         testCase("Chấm điểm chỉ tính đáp án đúng và làm tròn điểm đạt", () => {

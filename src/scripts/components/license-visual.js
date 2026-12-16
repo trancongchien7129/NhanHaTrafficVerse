@@ -3,6 +3,17 @@ import { renderLessonVisual } from "./lesson-visual.js";
 
 const GROUP_LABELS = new Map(ROAD_SIGN_GROUPS);
 const SVG_NS = "http://www.w3.org/2000/svg";
+const SIGN_EXPLANATIONS = new Map([
+  ["prohibition", (name) => `Cấm hoặc hạn chế: ${name}. Không thực hiện hành vi hoặc điều khiển phương tiện trái với nội dung biển; chú ý biển phụ nếu có.`],
+  ["mandatory", (name) => `Yêu cầu: ${name}. Người lái phải đi theo hướng hoặc thực hiện đúng chỉ dẫn trên biển.`],
+  ["warning", (name) => `Cảnh báo: ${name}. Biển báo trước tình huống phía trước; giảm tốc độ và chú ý quan sát.`],
+  ["guide", (name) => `Chỉ dẫn: ${name}. Dùng thông tin về hướng đi hoặc địa điểm trên biển để lựa chọn phù hợp.`],
+  ["supplementary", (name) => `Bổ sung: ${name}. Đọc biển này cùng biển chính để biết phạm vi, đối tượng, thời gian hoặc hướng áp dụng.`],
+]);
+
+export function getSignExplanation(sign) {
+  return SIGN_EXPLANATIONS.get(sign.group)?.(sign.name) ?? `Đọc nội dung biển "${sign.name}" và tuân thủ hướng dẫn giao thông tại hiện trường.`;
+}
 
 export function renderChapterIllustration(chapterId, roadSigns, target) {
   if (chapterId === "bien-bao") {
@@ -30,7 +41,7 @@ function renderSignLibrary(roadSigns, target) {
   title.textContent = `Tra cứu ${roadSigns.length} hình biển báo`;
   const note = document.createElement("p");
   note.className = "license-sign-library-note";
-  note.textContent = "Tìm theo số hiệu hoặc tên biển. Hình được trích từ tài liệu quy chuẩn, không phải hình tự vẽ.";
+  note.textContent = "Tìm theo số hiệu hoặc tên biển, rồi chọn một hình để xem ý nghĩa và cách áp dụng.";
   intro.append(eyebrow, title, note);
 
   const search = document.createElement("input");
@@ -54,6 +65,7 @@ function renderSignLibrary(roadSigns, target) {
   const expand = document.createElement("button");
   expand.className = "button button-secondary license-sign-expand";
   expand.type = "button";
+  const signDialog = createSignDialog();
 
   let activeGroup = "all";
   let expanded = false;
@@ -85,7 +97,7 @@ function renderSignLibrary(roadSigns, target) {
     });
     const visible = expanded || query || activeGroup !== "all" ? filtered : filtered.slice(0, 24);
     result.textContent = `Hiển thị ${visible.length}/${filtered.length} hình phù hợp.`;
-    list.replaceChildren(...visible.map(createSignCard));
+    list.replaceChildren(...visible.map((sign) => createSignCard(sign, signDialog.open)));
     empty.hidden = visible.length > 0;
     groupButtons.forEach((button, id) => button.setAttribute("aria-pressed", String(id === activeGroup)));
     expand.hidden = Boolean(query) || activeGroup !== "all" || filtered.length <= 24;
@@ -98,7 +110,7 @@ function renderSignLibrary(roadSigns, target) {
     update();
   });
 
-  section.append(intro, search, filters, result, list, empty, expand);
+  section.append(intro, search, filters, result, list, empty, expand, signDialog.element);
   const footer = document.createElement("p");
   footer.className = "license-sign-library-footer";
   footer.textContent = "Thư viện gồm các hình đã trích xuất và đối chiếu từ quy chuẩn. Khi học thi, cần xem thêm phần ý nghĩa và cách sử dụng trong QCVN 41:2024/BGTVT.";
@@ -107,8 +119,15 @@ function renderSignLibrary(roadSigns, target) {
   update();
 }
 
-function createSignCard(sign) {
+function createSignCard(sign, onSelect) {
   const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.className = "license-sign-card";
+  button.type = "button";
+  button.setAttribute("aria-label", `Xem giải thích biển ${sign.code}: ${sign.name}`);
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-controls", "license-sign-dialog");
+  button.addEventListener("click", () => onSelect(sign));
   const imageFrame = document.createElement("div");
   imageFrame.className = "license-sign-image-frame";
   const image = document.createElement("img");
@@ -124,8 +143,108 @@ function createSignCard(sign) {
   name.textContent = sign.name.trim();
   const details = document.createElement("p");
   details.textContent = `${GROUP_LABELS.get(sign.group) ?? sign.group} · trang ${sign.page}`;
-  item.append(imageFrame, code, name, details);
+  button.append(imageFrame, code, name, details);
+  item.append(button);
   return item;
+}
+
+function createSignDialog() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "license-sign-dialog";
+  dialog.id = "license-sign-dialog";
+  dialog.setAttribute("aria-labelledby", "license-sign-dialog-title");
+  const header = document.createElement("header");
+  header.className = "license-sign-dialog-header";
+  const heading = document.createElement("div");
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "license-sign-dialog-kicker";
+  eyebrow.textContent = "GIẢI THÍCH BIỂN BÁO";
+  const title = document.createElement("h2");
+  title.id = "license-sign-dialog-title";
+  const close = document.createElement("button");
+  close.className = "license-sign-dialog-close";
+  close.type = "button";
+  close.setAttribute("aria-label", "Đóng giải thích biển báo");
+  close.append(createSvg("svg", {
+    viewBox: "0 0 24 24",
+    "aria-hidden": "true",
+    focusable: "false",
+  }));
+  close.firstElementChild.append(createSvg("path", {
+    d: "M6 6 L18 18 M18 6 L6 18",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-linecap": "round",
+    "stroke-width": "2",
+  }));
+  close.addEventListener("click", () => dialog.close());
+  heading.append(eyebrow, title);
+  header.append(heading, close);
+
+  const content = document.createElement("div");
+  content.className = "license-sign-dialog-content";
+  const visual = document.createElement("div");
+  visual.className = "license-sign-dialog-visual";
+  const image = document.createElement("img");
+  image.className = "license-sign-dialog-image";
+  image.width = 240;
+  image.height = 240;
+  visual.append(image);
+  const details = document.createElement("div");
+  const badges = document.createElement("div");
+  badges.className = "license-sign-dialog-badges";
+  const code = document.createElement("span");
+  code.className = "license-sign-dialog-code";
+  const group = document.createElement("span");
+  group.className = "license-sign-dialog-group";
+  badges.append(code, group);
+  const meaning = document.createElement("section");
+  meaning.className = "license-sign-dialog-meaning";
+  meaning.setAttribute("aria-labelledby", "license-sign-meaning-title");
+  const meaningTitle = document.createElement("h3");
+  meaningTitle.id = "license-sign-meaning-title";
+  meaningTitle.textContent = "Ý nghĩa";
+  const explanation = document.createElement("p");
+  explanation.className = "license-sign-dialog-explanation";
+  meaning.append(meaningTitle, explanation);
+  details.append(badges, meaning);
+  const footer = document.createElement("footer");
+  footer.className = "license-sign-dialog-footer";
+  const source = document.createElement("p");
+  source.className = "license-sign-dialog-source";
+  footer.append(source);
+  content.append(visual, details);
+  dialog.append(header, content, footer);
+
+  let opener = null;
+  dialog.addEventListener("close", () => {
+    if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  return {
+    element: dialog,
+    open(sign) {
+      opener = document.activeElement;
+      title.textContent = sign.name.trim();
+      image.src = sign.image;
+      image.alt = `Biển ${sign.code}: ${sign.name}`;
+      code.textContent = sign.code;
+      group.textContent = GROUP_LABELS.get(sign.group) ?? sign.group;
+      explanation.textContent = getSignExplanation(sign);
+      source.textContent = `Nguồn: QCVN 41:2024/BGTVT, trang ${sign.page}.`;
+      dialog.showModal();
+      close.focus();
+    },
+  };
 }
 
 function renderJunction(target) {
