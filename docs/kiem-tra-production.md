@@ -317,3 +317,24 @@ không ghi secret hoặc key vào checklist, mã website hay ảnh chụp.
   JavaScript origins là origin Vercel; Google Authorized redirect URI là callback
   Supabase. Không thay thế lẫn nhau.
 - Sau khi sửa Dashboard, lưu cấu hình rồi mở phiên/cửa sổ mới để kiểm tra lại.
+
+## 9. Quên mật khẩu và đổi mật khẩu
+
+1. Trong Supabase → **Authentication → URL Configuration → Redirect URLs**, xác nhận
+   có URL chính xác của trang reset cho môi trường đang kiểm tra:
+   `http://127.0.0.1:5500/pages/reset-password.html` trên Live Server hoặc
+   `https://<preview-domain>/reset-password` / `https://<production-domain>/reset-password`
+   trên Vercel. Xác nhận Email provider đã bật.
+2. Đăng xuất tài khoản thử nghiệm có hộp thư bạn kiểm soát, mở `/login`, chọn
+   **Quên mật khẩu?**, nhập email rồi gửi yêu cầu. Thông báo trên trang không tiết lộ
+   email đó có tài khoản hay không.
+3. Mở thư reset, dùng liên kết trước khi hết hạn, đặt mật khẩu mới và xác nhận lại.
+   Kết quả đúng: website đăng xuất, quay về trang đăng nhập với thông báo thành công;
+   mật khẩu mới đăng nhập được. Liên kết đã dùng/hết hạn không được phép đổi mật khẩu.
+4. Đăng nhập lại, mở **Đổi mật khẩu** trên thanh điều hướng, đặt mật khẩu khác và xác
+   nhận. Kết quả đúng: mật khẩu được cập nhật, phiên vẫn đăng nhập và trình duyệt quay
+   về trang trước đó.
+
+- Quên mật khẩu: `[ ] Đạt  [ ] Không đạt`
+- Đổi mật khẩu khi đã đăng nhập: `[ ] Đạt  [ ] Không đạt`
+- Ghi chú: `____________________________________________________________`

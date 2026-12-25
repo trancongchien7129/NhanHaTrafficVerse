@@ -13,11 +13,34 @@ export function getAuthErrorMessage(error) {
   if (normalized.includes("email not confirmed")) {
     return "Email chưa được xác nhận. Hãy kiểm tra hộp thư đến và thư rác.";
   }
+  if (
+    normalized.includes("otp_expired") ||
+    normalized.includes("email link is invalid or has expired") ||
+    normalized.includes("token has expired") ||
+    normalized.includes("invalid flow state") ||
+    normalized.includes("invalid token") ||
+    normalized.includes("invalid recovery link")
+  ) {
+    return "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Hãy yêu cầu một liên kết mới.";
+  }
+  if (
+    normalized.includes("rate limit") ||
+    normalized.includes("too many requests") ||
+    normalized.includes("for security purposes")
+  ) {
+    return "Bạn đã gửi yêu cầu quá nhiều lần. Hãy chờ một lúc rồi thử lại.";
+  }
   if (normalized.includes("already registered") || normalized.includes("already been registered")) {
     return "Email này đã có tài khoản. Hãy đăng nhập thay vì đăng ký.";
   }
   if (normalized.includes("password should be at least") || normalized.includes("weak_password")) {
     return "Mật khẩu chưa đáp ứng yêu cầu. Hãy chọn mật khẩu dài hơn.";
   }
-  return "Không thể xác thực tài khoản lúc này. Hãy kiểm tra thông tin và thử lại.";
+  if (
+    normalized.includes("password should be different") ||
+    normalized.includes("same password")
+  ) {
+    return "Mật khẩu mới phải khác mật khẩu hiện tại.";
+  }
+  return "Không thể xác thực hoặc cập nhật tài khoản lúc này. Hãy kiểm tra thông tin và thử lại.";
 }

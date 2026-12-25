@@ -54,6 +54,7 @@ export function renderSiteShell() {
         <div class="nav-account" data-auth-account>
           <a class="nav-login" href="${siteRoot}pages/login.html"${activeLogin} data-auth-login>Đăng nhập</a>
           <span class="nav-account-name" data-auth-name hidden></span>
+          <button class="nav-login" type="button" data-auth-change-password hidden>Đổi mật khẩu</button>
           <button class="nav-login nav-logout" type="button" data-auth-logout hidden>Đăng xuất</button>
           <span class="nav-auth-message" data-auth-message role="status" aria-live="polite" hidden></span>
         </div>
@@ -144,11 +145,13 @@ function initializeThemeToggle(header) {
 function initializeAuthNavigation(header, siteRoot) {
   const loginLink = header.querySelector("[data-auth-login]");
   const accountName = header.querySelector("[data-auth-name]");
+  const changePasswordButton = header.querySelector("[data-auth-change-password]");
   const logoutButton = header.querySelector("[data-auth-logout]");
   const authMessage = header.querySelector("[data-auth-message]");
   if (
     !(loginLink instanceof HTMLAnchorElement) ||
     !(accountName instanceof HTMLElement) ||
+    !(changePasswordButton instanceof HTMLButtonElement) ||
     !(logoutButton instanceof HTMLButtonElement) ||
     !(authMessage instanceof HTMLElement)
   ) {
@@ -162,6 +165,7 @@ function initializeAuthNavigation(header, siteRoot) {
     const user = session?.user ?? null;
     loginLink.hidden = Boolean(user);
     accountName.hidden = !user;
+    changePasswordButton.hidden = !user;
     logoutButton.hidden = !user;
     authMessage.hidden = true;
     authMessage.textContent = "";
@@ -203,6 +207,22 @@ function initializeAuthNavigation(header, siteRoot) {
       logoutButton.disabled = false;
       logoutButton.textContent = "Đăng xuất";
     }
+  });
+
+  changePasswordButton.addEventListener("click", () => {
+    const currentUrl = new URL(window.location.href);
+    if (
+      currentUrl.pathname.endsWith("/pages/login.html") ||
+      currentUrl.pathname.endsWith("/login")
+    ) {
+      currentUrl.searchParams.delete("mode");
+      currentUrl.searchParams.delete("redirect");
+    }
+    const returnPath = `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`;
+    const loginUrl = new URL(`${siteRoot}pages/login.html`, window.location.origin);
+    loginUrl.searchParams.set("mode", "change-password");
+    loginUrl.searchParams.set("redirect", returnPath);
+    window.location.assign(loginUrl.href);
   });
 
   void import("../services/supabase.js")

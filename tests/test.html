@@ -148,6 +148,34 @@
         );
       });
 
+      test("Hướng dẫn yêu cầu liên kết mới khi mã đặt lại mật khẩu hết hạn", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("otp_expired")),
+          "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Hãy yêu cầu một liên kết mới.",
+        );
+      });
+
+      test("Giải thích lỗi giới hạn số lần yêu cầu email", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("For security purposes, you can only request this after 60 seconds")),
+          "Bạn đã gửi yêu cầu quá nhiều lần. Hãy chờ một lúc rồi thử lại.",
+        );
+      });
+
+      test("Hướng dẫn yêu cầu liên kết mới khi mã đặt lại không hợp lệ", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("Invalid token")),
+          "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Hãy yêu cầu một liên kết mới.",
+        );
+      });
+
+      test("Giữ thông báo lỗi mật khẩu yếu cho đăng ký và cập nhật mật khẩu", () => {
+        assertEqual(
+          getAuthErrorMessage(new Error("Password should be at least 8 characters")),
+          "Mật khẩu chưa đáp ứng yêu cầu. Hãy chọn mật khẩu dài hơn.",
+        );
+      });
+
       test("Từ chối URL bắt đầu bằng // kể cả có khoảng trắng", () => {
         assertEqual(safeInternalRedirect("  //evil.example/path  ", "/login"), "/login");
         assertEqual(normalizeInternalUrl("//evil.example/path"), null);

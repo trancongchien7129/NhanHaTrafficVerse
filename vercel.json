@@ -11,6 +11,7 @@
     { "source": "/ask", "destination": "/pages/ask.html" },
     { "source": "/quiz", "destination": "/pages/quiz.html" },
     { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/reset-password", "destination": "/pages/reset-password.html" },
     { "source": "/license", "destination": "/pages/license.html" },
     { "source": "/learning", "destination": "/pages/learning.html" }
   ]

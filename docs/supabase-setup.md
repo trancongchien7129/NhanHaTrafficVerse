@@ -62,11 +62,19 @@ tài khoản mẫu hay người dùng được seed trước.
      `https://ten-mien-cua-ban.vn/**`
 4. Thay `ten-du-an`/`ten-mien-cua-ban.vn` bằng domain thật. Chỉ thêm domain bạn sở hữu,
    rồi bấm **Save changes**.
+5. Đảm bảo URL trang đặt lại mật khẩu nằm trong danh sách Redirect URLs:
+   - Live Server: `http://127.0.0.1:5500/pages/reset-password.html`
+   - Vercel production: `https://ten-du-an.vercel.app/reset-password`
+   - Preview/domain riêng: `https://<domain>/reset-password` trên domain đang kiểm thử.
 
 `Site URL` là địa chỉ mặc định khi Auth cần chuyển hướng; `Redirect URLs` là danh sách
 đích được phép sau đăng nhập/xác nhận email. Cần có URL của đúng môi trường đang thử,
 nếu không Supabase có thể từ chối chuyển hướng. Không dùng `localhost` thay cho
 `127.0.0.1` nếu trang đang được mở bằng địa chỉ `127.0.0.1`.
+
+Khi kiểm thử quên mật khẩu, dùng đúng URL `reset-password` ở môi trường đang mở. Email
+reset mặc định của Supabase sẽ chuyển người dùng về URL này; không đưa service-role key
+vào trình duyệt.
 
 ## 6. Duyệt báo cáo trong Table Editor
 

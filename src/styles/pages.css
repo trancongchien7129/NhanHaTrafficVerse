@@ -2222,6 +2222,12 @@
   gap: 18px;
 }
 
+.auth-form[hidden],
+.auth-field[hidden],
+.auth-mode-toggle[hidden] {
+  display: none;
+}
+
 .auth-field {
   display: grid;
   gap: 8px;

@@ -47,12 +47,12 @@
       <section class="auth-card" aria-labelledby="login-title">
         <p class="page-kicker">Tài khoản</p>
         <h1 class="page-title auth-title" id="login-title" data-login-title>Đăng nhập</h1>
-        <p class="auth-description">Lưu tiến độ học tập và kết quả kiểm tra của bạn.</p>
+        <p class="auth-description" data-auth-description>Lưu tiến độ học tập và kết quả kiểm tra của bạn.</p>
 
         <form class="auth-form" data-auth-form novalidate>
           <div class="auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></div>
 
-          <div class="auth-field">
+          <div class="auth-field" data-auth-email-field>
             <label for="login-email">Email</label>
             <input
               id="login-email"
@@ -67,7 +67,7 @@
             <p class="auth-field-error" id="login-email-error" data-field-error="email" hidden></p>
           </div>
 
-          <div class="auth-field">
+          <div class="auth-field" data-auth-password-field>
             <label for="login-password">Mật khẩu</label>
             <input
               id="login-password"
@@ -82,19 +82,41 @@
             <p class="auth-field-error" id="login-password-error" data-field-error="password" hidden></p>
           </div>
 
+          <div class="auth-field" data-auth-confirmation-field hidden>
+            <label for="login-password-confirmation">Xác nhận mật khẩu mới</label>
+            <input
+              id="login-password-confirmation"
+              name="password-confirmation"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              aria-describedby="login-password-confirmation-error"
+              data-auth-confirmation
+            />
+            <p class="auth-field-error" id="login-password-confirmation-error" data-field-error="password-confirmation" hidden></p>
+          </div>
+
           <button class="auth-button auth-button-primary" type="submit" data-auth-submit>
             Đăng nhập
           </button>
         </form>
 
+        <button class="auth-mode-toggle" type="button" data-auth-forgot>
+          Quên mật khẩu?
+        </button>
+        <button class="auth-mode-toggle" type="button" data-auth-back hidden>
+          Quay lại đăng nhập
+        </button>
         <button class="auth-mode-toggle" type="button" data-auth-mode-toggle>
           Chưa có tài khoản? Đăng ký
         </button>
-        <div class="auth-divider"><span>Hoặc</span></div>
-        <button class="auth-button auth-button-secondary" type="button" data-auth-google>
-          <span class="auth-google-mark" aria-hidden="true">G</span>
-          Tiếp tục với Google
-        </button>
+        <div data-auth-social>
+          <div class="auth-divider"><span>Hoặc</span></div>
+          <button class="auth-button auth-button-secondary" type="button" data-auth-google>
+            <span class="auth-google-mark" aria-hidden="true">G</span>
+            Tiếp tục với Google
+          </button>
+        </div>
       </section>
     </main>
     <div data-site-footer></div>
