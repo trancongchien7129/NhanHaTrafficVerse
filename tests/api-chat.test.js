@@ -68,6 +68,19 @@ test("adds the matching traffic law and source to the system prompt", async () =
   assert.doesNotMatch(prompt, /Điều 9: Các hành vi bị nghiêm cấm/);
 });
 
+test("instructs specific legal answers with grounded citations and limits", async () => {
+  const prompt = await getSystemPrompt("Đỗ xe cách ngã tư bao nhiêu mét?");
+
+  assert.match(prompt, /Trả lời thẳng câu hỏi cụ thể trước/);
+  assert.match(prompt, /Nêu rõ các khác biệt làm thay đổi kết luận/);
+  assert.match(
+    prompt,
+    /Khi dữ liệu luật được cung cấp hỗ trợ câu trả lời, nêu căn cứ và trích đúng tên văn bản, điều\/khoản có trong nguồn/,
+  );
+  assert.match(prompt, /Nếu dữ liệu được cung cấp không đủ để kết luận, nói rõ giới hạn đó/);
+  assert.match(prompt, /không khẳng định đó là quy định hiện hành nếu chưa được xác minh/);
+});
+
 test("uses the explicitly requested article without unrelated laws", async () => {
   const prompt = await getSystemPrompt("Điều 9 cấm những hành vi nào?");
 
@@ -79,4 +92,5 @@ test("does not add law context when no law matches", async () => {
   const prompt = await getSystemPrompt("Làm sao giữ khoảng cách an toàn?");
 
   assert.doesNotMatch(prompt, /DỮ LIỆU LUẬT THAM KHẢO/);
+  assert.match(prompt, /không tự suy đoán số điều, khoản hoặc mức phạt/);
 });

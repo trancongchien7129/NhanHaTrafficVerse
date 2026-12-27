@@ -19,13 +19,39 @@ export const LICENSE_CHAPTERS = [
   {
     id: "luat-co-ban",
     title: "Chương 2 · Quy tắc giao thông cơ bản",
-    summary: "Những quy tắc cốt lõi theo Luật Trật tự, an toàn giao thông đường bộ 2024.",
+    summary: "Những quy tắc cốt lõi theo Luật Trật tự, an toàn giao thông đường bộ 2024, kèm cách xử lý nút giao khi thiếu đèn hoặc biển báo.",
     points: [
       { title: "Thứ tự chấp hành hiệu lệnh", text: "Hiệu lệnh của người điều khiển giao thông → đèn tín hiệu → biển báo → vạch kẻ đường. Khi người điều khiển giao thông ra hiệu, phải làm theo dù đèn đang báo màu khác." },
       { title: "Đèn tín hiệu", text: "Xanh: được đi. Vàng: phải dừng trước vạch dừng, trừ khi đã đi quá vạch. Vàng nhấp nháy: được đi nhưng giảm tốc, nhường đường. Đỏ: cấm đi." },
       { title: "Đi đúng phần đường, làn đường", text: "Đi bên phải theo chiều đi. Xe mô tô, xe gắn máy đi về bên phải; chỉ chuyển làn ở nơi cho phép, phải quan sát và bật xi nhan." },
       { title: "Nồng độ cồn", text: "Nghiêm cấm điều khiển phương tiện khi trong máu hoặc hơi thở có nồng độ cồn — mức cho phép là 0." },
       { title: "Mũ bảo hiểm và độ tuổi", text: "Người lái và người ngồi sau xe mô tô, xe gắn máy phải đội mũ bảo hiểm cài quai. Đủ 16 tuổi được lái xe gắn máy dưới 50 cm³; đủ 18 tuổi được thi GPLX hạng A1, A, B." },
+    ],
+    scenarios: [
+      {
+        title: "Ngã tư ngang hàng, không đèn và không biển báo",
+        situation: "Bạn và một xe khác cùng đến nút giao; xe kia ở bên phải bạn.",
+        action: "Giảm tốc độ, quan sát các hướng và nhường xe bên phải. Chỉ đi tiếp khi nút giao đã thông thoáng và an toàn.",
+        source: "Quy tắc tại Chương 3; đối chiếu câu 93 trong bộ 600 câu sát hạch.",
+      },
+      {
+        title: "Không có đèn, có biển đường ưu tiên",
+        situation: "Bạn đi từ đường nhánh hoặc đường không ưu tiên ra đường được báo hiệu là đường ưu tiên.",
+        action: "Nhường xe đang đi trên đường ưu tiên hoặc đường chính từ mọi hướng tới; không áp dụng máy móc quy tắc nhường bên phải.",
+        source: "Câu 91 trong bộ 600 câu sát hạch.",
+      },
+      {
+        title: "Không có đèn, có báo hiệu vòng xuyến",
+        situation: "Biển báo cho biết nút giao tổ chức đi theo vòng xuyến.",
+        action: "Nhường xe đi đến từ bên trái trước khi đi vào vòng; quan sát và chỉ nhập vào khi an toàn.",
+        source: "Câu 92 trong bộ 600 câu sát hạch.",
+      },
+      {
+        title: "Không có đèn, gặp biển STOP",
+        situation: "Nút giao có biển STOP nhưng không có đèn tín hiệu.",
+        action: "Dừng hẳn trước vạch dừng; quan sát và chỉ đi tiếp khi đã bảo đảm an toàn.",
+        source: "Nội dung biển STOP ở Chương 1.",
+      },
     ],
     quiz: [
       { q: "Đèn đỏ nhưng cảnh sát giao thông ra hiệu cho đi, bạn làm gì?", options: ["Dừng theo đèn đỏ", "Đi theo hiệu lệnh cảnh sát", "Bấm còi xin đường"], answer: 1, explain: "Hiệu lệnh của người điều khiển giao thông có thứ tự ưu tiên cao nhất." },

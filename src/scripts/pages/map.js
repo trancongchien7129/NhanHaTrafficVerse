@@ -407,6 +407,16 @@ function renderResults() {
   renderMapLayers();
 }
 
+function focusArea(areaId) {
+  if (!map) return;
+  if (areaId === "all") {
+    map.fitBounds(osm.boundary, { padding: [24, 24] });
+    return;
+  }
+  const positions = features.filter((feature) => feature.area === areaId).map((feature) => feature.position);
+  if (positions.length) map.fitBounds(L.latLngBounds(positions), { padding: [34, 34], maxZoom: 15 });
+}
+
 function replaceLayer(name, layer, shouldShow = true) {
   const previous = activeLayers.get(name);
   if (previous) map.removeLayer(previous);
@@ -899,6 +909,7 @@ async function initializeMap() {
     elements.loading.hidden = true;
     renderCategoryFilters();
     renderResults();
+    if (state.area !== "all") focusArea(state.area);
     elements.pickReportLocation.disabled = false;
     elements.search.value = state.query;
     setBaseStyle(state.baseStyle);
@@ -1102,6 +1113,8 @@ function bindEvents() {
     state.area = button.dataset.area;
     renderCategoryFilters();
     renderResults();
+    closeSidebar();
+    focusArea(state.area);
   });
   elements.results.addEventListener("click", (event) => {
     const button = event.target.closest("[data-feature-id]");

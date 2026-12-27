@@ -1405,6 +1405,29 @@
   line-height: 1.65;
 }
 
+.license-scenarios {
+  display: grid;
+  gap: 12px;
+}
+
+.license-scenarios > h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.license-scenario h4 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.license-scenario .license-scenario-source {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
 .license-start-practice {
   display: flex;
   align-items: center;

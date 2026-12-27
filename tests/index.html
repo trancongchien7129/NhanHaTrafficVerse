@@ -60,6 +60,7 @@
     <script type="module">
       import { HAZARD_CATEGORIES } from "../src/data/nhanha.js";
       import { QUIZZES } from "../src/data/quizzes.js";
+      import { LICENSE_CHAPTERS } from "../src/data/license-chapters.js";
       import { SA_HINH_VIDEO_GROUPS, SA_HINH_VIDEOS } from "../src/data/sa-hinh-videos.js";
       import { captureReactionTime } from "../src/scripts/components/license-sa-hinh.js";
       import { getSignExplanation } from "../src/scripts/components/license-visual.js";
@@ -192,6 +193,20 @@
             assert(questions?.length === 20, `Chương ${chapter.id} không có đủ 20 câu.`);
             assert(new Set(questions.map((question) => question.sourceNumber)).size === 20, `Chương ${chapter.id} trùng số câu.`);
             assert(questions.every((question) => question.options[question.answer]), `Chương ${chapter.id} có đáp án sai.`);
+          }
+        });
+
+        testCase("Chương 2 có nhiều cách xử lý nút giao và tình huống không có đèn/biển", () => {
+          const chapter = LICENSE_CHAPTERS.find((item) => item.id === "luat-co-ban");
+          const scenarios = chapter?.scenarios;
+          assert(scenarios?.length >= 4, "Chương 2 cần có nhiều tình huống thực hành.");
+          const unmarked = scenarios.find((scenario) => scenario.title.includes("không đèn và không biển báo"));
+          assert(unmarked?.action.includes("bên phải"), "Thiếu cách nhường xe tại nút giao không có báo hiệu.");
+          for (const questionNumber of [91, 92, 93]) {
+            assert(
+              scenarios.some((scenario) => scenario.source.toLowerCase().includes(`câu ${questionNumber}`)),
+              `Thiếu đối chiếu câu ${questionNumber} trong bộ câu hỏi GPLX.`,
+            );
           }
         });
 

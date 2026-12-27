@@ -268,6 +268,32 @@ function initialize(data) {
         points.append(card);
       });
       target.append(illustration, points);
+
+      if (Array.isArray(chapter.scenarios) && chapter.scenarios.length) {
+        const scenarios = createElement("section", "license-scenarios");
+        scenarios.setAttribute("aria-label", "Tình huống khi thiếu đèn tín hiệu hoặc biển báo");
+        scenarios.append(createElement("h3", "", "Thực hành: khi không có đèn hoặc biển báo"));
+
+        const scenarioCards = createElement("div", "license-points license-scenario-grid");
+        chapter.scenarios.forEach((scenario) => {
+          const card = createElement("article", "license-point license-scenario");
+          const situation = createElement("p", "license-scenario-situation");
+          situation.append(createElement("strong", "", "Tình huống: "), document.createTextNode(scenario.situation));
+          const action = createElement("p", "license-scenario-action");
+          action.append(createElement("strong", "", "Cách xử lý: "), document.createTextNode(scenario.action));
+          const source = createElement("p", "license-scenario-source");
+          source.append(createElement("strong", "", "Nguồn đối chiếu: "), document.createTextNode(scenario.source));
+          card.append(
+            createElement("h4", "", scenario.title),
+            situation,
+            action,
+            source,
+          );
+          scenarioCards.append(card);
+        });
+        scenarios.append(scenarioCards);
+        target.append(scenarios);
+      }
     }
 
     const start = createElement("section", "license-start-practice");

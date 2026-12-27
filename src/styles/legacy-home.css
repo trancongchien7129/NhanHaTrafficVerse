@@ -47,7 +47,7 @@ body[data-page="home"] .site-nav[data-open="true"] {
   align-items: center;
   grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.75fr);
   gap: clamp(48px, 8vw, 112px);
-  padding: 72px 0 84px;
+  padding: 44px 0 84px;
 }
 
 .home-kicker,
@@ -311,7 +311,7 @@ body[data-page="home"] .site-nav[data-open="true"] {
     min-height: auto;
     grid-template-columns: 1fr;
     gap: 48px;
-    padding: 64px 0 54px;
+    padding: 42px 0 54px;
   }
 
   .home-intro h1 {
@@ -343,7 +343,7 @@ body[data-page="home"] .site-nav[data-open="true"] {
 
   .home-hero {
     gap: 42px;
-    padding: 48px 0 42px;
+    padding: 34px 0 42px;
   }
 
   .home-intro h1 {
