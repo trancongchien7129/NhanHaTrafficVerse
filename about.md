@@ -41,10 +41,10 @@ chạy. Mở `index.html` bằng Live Server để phát triển; dùng các fil
 
 ## Mô phỏng 3D
 
-Mã logic mô phỏng giao thông được giữ tại `src/scripts/sim/traffic.ts`; các manifest
-mô hình nằm trong `src/assets/models/`. Đây là tài nguyên tham khảo chưa được nối vào
-trang chạy hiện tại. Chưa có trang mô phỏng 3D hoạt động; cần kiểm tra nguồn mô hình
-và cách tải thư viện phù hợp với kiến trúc tĩnh trước khi triển khai tính năng này.
+Các manifest mô hình nằm trong `src/assets/models/`. Đây là tài nguyên tham khảo chưa
+được nối vào trang chạy hiện tại. Chưa có trang mô phỏng 3D hoạt động; cần kiểm tra
+nguồn mô hình và cách tải thư viện phù hợp với kiến trúc tĩnh trước khi triển khai
+tính năng này.
 
 ## Bắt đầu và vận hành
 

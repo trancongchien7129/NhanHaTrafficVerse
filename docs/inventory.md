@@ -35,7 +35,6 @@ Không có trang admin. `tests/test.html` và `health.html` dùng để kiểm t
 | `src/styles/` | CSS nền, layout, trang và bản đồ |
 | `src/assets/gplx/` | 197 ảnh biển báo và 40 ảnh câu hỏi GPLX |
 | `src/assets/models/` | Manifest metadata mô hình |
-| `src/scripts/sim/traffic.ts` | Logic mô phỏng được giữ làm tài liệu tham khảo; chưa được trang hiện tại nạp |
 
 Ứng dụng không dùng npm/Bun để chạy. Supabase JS được nạp từ CDN trong
 `src/scripts/services/supabase.js`; Leaflet được nạp ở trang bản đồ.
@@ -67,6 +66,6 @@ trên Preview Vercel.
 
 ## 5. Tài nguyên mô phỏng và giới hạn
 
-Chưa có route hoặc scene 3D hoạt động. Logic mô phỏng ở `src/scripts/sim/traffic.ts` và
-13 manifest trong `src/assets/models/` được giữ để tham khảo. Cần xác minh nguồn các
-binary mô hình và cách tải thư viện phù hợp trước khi triển khai mô phỏng.
+Chưa có route hoặc scene 3D hoạt động. 13 manifest trong `src/assets/models/` được giữ
+để tham khảo. Cần xác minh nguồn các binary mô hình và cách tải thư viện phù hợp trước
+khi triển khai mô phỏng.

@@ -45,9 +45,9 @@ vercel.json             # Rewrite và cấu hình hosting tĩnh
 api/ask.js              # Vercel Function hỏi đáp, gọi xKiro bằng secret phía server
 ```
 
-`src/scripts/sim/traffic.ts` và các manifest trong `src/assets/models/` được giữ
-làm tài nguyên tham khảo cho mô phỏng tương lai; website hiện không nạp chúng và
-chưa có trang 3D hoạt động. Ảnh GPLX được đặt trong `src/assets/gplx/`.
+Các manifest trong `src/assets/models/` được giữ làm tài nguyên tham khảo cho mô phỏng
+tương lai; website hiện không nạp chúng và chưa có trang 3D hoạt động. Ảnh GPLX được
+đặt trong `src/assets/gplx/`.
 
 ## 4. Phát triển và kiểm thử
 
