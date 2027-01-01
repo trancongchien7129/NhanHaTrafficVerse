@@ -1385,6 +1385,25 @@
   gap: 12px;
 }
 
+.license-learning-block,
+.license-scenarios {
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.license-learning-block {
+  display: grid;
+  gap: 14px;
+}
+
+.license-learning-block > h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
 .license-point {
   min-width: 0;
   padding: 16px;
@@ -1416,7 +1435,65 @@
   line-height: 1.5;
 }
 
-.license-scenario h4 {
+.license-scenarios-hint {
+  margin: -6px 0 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.license-scenario-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.license-scenario-group {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--color-surface) 75%, transparent);
+}
+
+.license-scenario-group > h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.license-scenario-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.license-scenario-button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.license-scenario-button:hover,
+.license-scenario-button[aria-pressed="true"] {
+  border-color: color-mix(in oklch, var(--color-primary) 55%, transparent);
+}
+
+.license-scenario-button[aria-pressed="true"] {
+  background: color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.license-scenario h5 {
   margin: 0;
   color: var(--color-primary);
   font-size: 0.95rem;
@@ -1429,6 +1506,7 @@
 }
 
 .license-start-practice {
+  min-height: 104px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2561,6 +2639,10 @@
   .license-points,
   .license-sign-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .license-scenario-buttons {
+    grid-template-columns: 1fr;
   }
 
   .license-start-practice {

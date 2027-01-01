@@ -267,31 +267,71 @@ function initialize(data) {
         card.append(createElement("h3", "", point.title), createElement("p", "", point.text));
         points.append(card);
       });
-      target.append(illustration, points);
+      if (chapter.id === "luat-co-ban") {
+        const theory = createElement("section", "license-learning-block");
+        theory.setAttribute("aria-label", "Lý thuyết trọng tâm");
+        theory.append(createElement("h3", "", "Lý thuyết trọng tâm"), illustration, points);
+        target.append(theory);
+      } else {
+        target.append(illustration, points);
+      }
 
       if (Array.isArray(chapter.scenarios) && chapter.scenarios.length) {
         const scenarios = createElement("section", "license-scenarios");
-        scenarios.setAttribute("aria-label", "Tình huống khi thiếu đèn tín hiệu hoặc biển báo");
-        scenarios.append(createElement("h3", "", "Thực hành: khi không có đèn hoặc biển báo"));
+        scenarios.setAttribute("aria-label", "Chọn tình huống giao thông muốn xem");
+        scenarios.append(
+          createElement("h3", "", "Thực hành tình huống giao thông"),
+          createElement("p", "license-scenarios-hint", `${chapter.scenarios.length} tình huống · Chọn một mục để xem cách xử lý.`),
+        );
 
-        const scenarioCards = createElement("div", "license-points license-scenario-grid");
-        chapter.scenarios.forEach((scenario) => {
-          const card = createElement("article", "license-point license-scenario");
-          const situation = createElement("p", "license-scenario-situation");
-          situation.append(createElement("strong", "", "Tình huống: "), document.createTextNode(scenario.situation));
-          const action = createElement("p", "license-scenario-action");
-          action.append(createElement("strong", "", "Cách xử lý: "), document.createTextNode(scenario.action));
-          const source = createElement("p", "license-scenario-source");
-          source.append(createElement("strong", "", "Nguồn đối chiếu: "), document.createTextNode(scenario.source));
-          card.append(
-            createElement("h4", "", scenario.title),
-            situation,
-            action,
-            source,
-          );
-          scenarioCards.append(card);
-        });
-        scenarios.append(scenarioCards);
+        const scenarioGroups = new Map();
+        for (const scenario of chapter.scenarios) {
+          const group = scenarioGroups.get(scenario.group) ?? [];
+          group.push(scenario);
+          scenarioGroups.set(scenario.group, group);
+        }
+
+        const groupList = createElement("div", "license-scenario-groups");
+        for (const [groupTitle, groupScenarios] of scenarioGroups) {
+          const groupSection = createElement("section", "license-scenario-group");
+          groupSection.append(createElement("h4", "", groupTitle));
+          const scenarioButtons = createElement("div", "license-scenario-buttons");
+          scenarioButtons.setAttribute("role", "group");
+          scenarioButtons.setAttribute("aria-label", `Tình huống: ${groupTitle}`);
+          const scenarioDetail = createElement("article", "license-point license-scenario");
+          scenarioDetail.setAttribute("aria-live", "polite");
+
+          const showScenario = (selectedScenario) => {
+            for (const button of scenarioButtons.querySelectorAll("button")) {
+              button.setAttribute("aria-pressed", String(button.dataset.scenarioTitle === selectedScenario.title));
+            }
+            const situation = createElement("p", "license-scenario-situation");
+            situation.append(createElement("strong", "", "Tình huống: "), document.createTextNode(selectedScenario.situation));
+            const action = createElement("p", "license-scenario-action");
+            action.append(createElement("strong", "", "Cách xử lý: "), document.createTextNode(selectedScenario.action));
+            const source = createElement("p", "license-scenario-source");
+            source.append(createElement("strong", "", "Nguồn đối chiếu: "), document.createTextNode(selectedScenario.source));
+            scenarioDetail.replaceChildren(
+              createElement("h5", "", selectedScenario.title),
+              situation,
+              action,
+              source,
+            );
+          };
+
+          groupScenarios.forEach((scenario, index) => {
+            const button = createElement("button", "license-scenario-button", `${index + 1}. ${scenario.title}`);
+            button.type = "button";
+            button.dataset.scenarioTitle = scenario.title;
+            button.setAttribute("aria-pressed", "false");
+            button.addEventListener("click", () => showScenario(scenario));
+            scenarioButtons.append(button);
+          });
+          groupSection.append(scenarioButtons, scenarioDetail);
+          groupList.append(groupSection);
+          showScenario(groupScenarios[0]);
+        }
+        scenarios.append(groupList);
         target.append(scenarios);
       }
     }
@@ -299,7 +339,7 @@ function initialize(data) {
     const start = createElement("section", "license-start-practice");
     const copy = createElement("div");
     copy.append(
-      createElement("h3", "", "Đã đọc phần lý thuyết?"),
+      createElement("h3", "", chapter.id === "luat-co-ban" ? "Đã học xong lý thuyết?" : "Đã đọc phần lý thuyết?"),
       createElement("p", "", "Chuyển sang 20 câu có chấm điểm để ghi nhớ lâu hơn."),
     );
     const button = createElement("button", "button button-primary", "Bắt đầu luyện tập");

@@ -199,15 +199,20 @@
         testCase("Chương 2 có nhiều cách xử lý nút giao và tình huống không có đèn/biển", () => {
           const chapter = LICENSE_CHAPTERS.find((item) => item.id === "luat-co-ban");
           const scenarios = chapter?.scenarios;
-          assert(scenarios?.length >= 4, "Chương 2 cần có nhiều tình huống thực hành.");
+          assert(scenarios?.length >= 14, "Chương 2 cần có thêm tình huống thực hành.");
           const unmarked = scenarios.find((scenario) => scenario.title.includes("không đèn và không biển báo"));
           assert(unmarked?.action.includes("bên phải"), "Thiếu cách nhường xe tại nút giao không có báo hiệu.");
-          for (const questionNumber of [91, 92, 93]) {
+          for (const questionNumber of [81, 83, 84, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 98, 99]) {
             assert(
               scenarios.some((scenario) => scenario.source.toLowerCase().includes(`câu ${questionNumber}`)),
               `Thiếu đối chiếu câu ${questionNumber} trong bộ câu hỏi GPLX.`,
             );
           }
+          assert(
+            scenarios.every((scenario) => scenario.group && scenario.title && scenario.situation && scenario.action && scenario.source),
+            "Mỗi tình huống cần có nhóm, mô tả, cách xử lý và nguồn đối chiếu.",
+          );
+          assert(new Set(scenarios.map((scenario) => scenario.group)).size >= 4, "Chương 2 cần chia tình huống thành các nhóm riêng.");
         });
 
         testCase("Chương 4 có 33 video sa hình và giữ 20 câu luyện tập", () => {
